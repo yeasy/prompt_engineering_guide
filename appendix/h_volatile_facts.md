@@ -40,8 +40,11 @@
 
 ## 其他快变事实
 
+<!-- volatile-status: id=kimi-api-context status=current -->
+
 | 类别 | 当前维护口径 | 权威入口 | 编辑要求 |
 | --- | --- | --- | --- |
+| Kimi API 上下文 | 按 API 模型系列核对窗口上限；第 2.4 节分列 K3 与 K2。 | [Kimi 模型规格](https://platform.kimi.com/docs/pricing/chat) | 模型更新或退役时同步修订第 2.4 节。 |
 | MCP | MCP prompt、resource、tool 与 server 的语义以当前规范为准。 | [MCP Specification](https://modelcontextprotocol.io/specification) | token 节省等数字必须有来源或标为示意。 |
 | 评估与成本 | PromptOps、A/B eval、token 成本与 benchmark 只作为 dated snapshot。 | 官方 pricing、eval 工具文档和论文 | 不能把示例数据写成通用收益。 |
 
