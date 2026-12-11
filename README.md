@@ -71,9 +71,8 @@
 安装 [mdPress](https://github.com/yeasy/mdpress) 后，在仓库根目录启动本地预览，再打开 `http://localhost:9000`。
 
 ```bash
-brew tap yeasy/tap
-brew install --cask mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 [默认分支 PDF 预览版](https://github.com/yeasy/prompt_engineering_guide/releases/download/preview-pdf/prompt_engineering_guide.pdf)随主线更新，正式版本以发布页为准。
