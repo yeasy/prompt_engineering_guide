@@ -15,6 +15,7 @@ WORKFLOWS = ROOT / ".github/workflows"
 EXPECTED = ("ci.yaml", "preview-pdf.yml", "auto-release.yml", "dependabot-automerge.yml")
 PUBLICATION_WORKFLOWS = ("ci.yaml", "preview-pdf.yml", "auto-release.yml")
 FULL_SHA = re.compile(r"^[^@\s]+@[0-9a-f]{40}$")
+DEPENDENCY_AUTOMERGE = "yeasy/AgentGo/.github/actions/dependency-automerge"
 STEPS = ("Synchronize mutable preview tag", "Create or update preview release", "Replace preview assets")
 
 
@@ -71,8 +72,17 @@ class WorkflowSafetyTests(unittest.TestCase):
             lines = self.text(name).splitlines()
             for number, line in enumerate(lines, 1):
                 match = re.search(r"\buses:\s*([^\s#]+)(?:\s+#\s*(\S+))?", line)
-                if match and (not FULL_SHA.fullmatch(match.group(1)) or not (match.group(2) or "").startswith("v")):
-                    failures.append(f"{name}:{number}:{line.strip()}")
+                if match:
+                    action, version = match.groups()
+                    untagged_automerge = (
+                        name == "dependabot-automerge.yml"
+                        and action.partition("@")[0] == DEPENDENCY_AUTOMERGE
+                        and version is None
+                    )
+                    if not FULL_SHA.fullmatch(action) or not (
+                        untagged_automerge or (version or "").startswith("v")
+                    ):
+                        failures.append(f"{name}:{number}:{line.strip()}")
                 if "uses: actions/checkout@" in line:
                     self.assertIn("persist-credentials: false", "\n".join(lines[number - 1 : number + 8]))
         self.assertEqual(failures, [])
@@ -208,20 +218,26 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertIn("`feature/release-notes`", notes)
         self.assertIn("https://github.com/owner/repo/commit/8279d934", notes)
 
-    def test_dependabot_automerge_is_gated_and_does_not_self_approve(self):
-        # The in-workflow "confirm required checks" probe was removed: it read branch
-        # protection, which GITHUB_TOKEN cannot do (403), and its integer test then
-        # fell through inside an `if` condition -- i.e. it failed OPEN. The gate is now
-        # branch protection itself, which requires check-commit-identity AND CI before
-        # auto-merge can complete. What this workflow must still guarantee:
+    def test_dependabot_automerge_passes_required_checks_to_the_pinned_action(self):
+        # The composite action validates the dependency update and the current head's checks.
         text = self.text("dependabot-automerge.yml")
-        # 1. it must never try to self-approve -- GitHub Actions is not permitted to
-        #    approve pull requests, so that step could only ever fail the job.
         self.assertNotIn("pr review --approve", text)
-        # 2. auto-merge must stay restricted to low-risk update types.
-        merge = text.index("gh pr merge --auto")
-        allowlist = text.index("version-update:semver-patch")
-        self.assertLess(allowlist, merge)
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", text)
+        self.assertRegex(text, r"(?m)^      dry_run:\n(?:        [^\n]+\n)*?        default: true$")
+        steps = text.split("    steps:\n", 1)[1]
+        step_headers = re.findall(r"(?m)^      - .+$", steps)
+        self.assertEqual(len(step_headers), 1)
+        self.assertRegex(
+            step_headers[0],
+            rf"^      - uses: {re.escape(DEPENDENCY_AUTOMERGE)}@[0-9a-f]{{40}}(?:\s+#.*)?$",
+        )
+        checks = re.search(r"(?m)^          required-checks: '([^'\n]+)'\s*$", steps)
+        self.assertIsNotNone(checks)
+        self.assertCountEqual(json.loads(checks.group(1)), ["check-commit-identity", "build"])
+        self.assertIn(
+            "dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}",
+            steps,
+        )
 
 
 if __name__ == "__main__":
