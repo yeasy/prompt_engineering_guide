@@ -2,7 +2,7 @@
 
 从写出第一条结构化提示词，到构建可评测、可维护的 AI 应用。
 
-**[在 GitBook 阅读第一章 · 提示词工程概述](https://yeasy.gitbook.io/prompt_engineering_guide/di-yi-bu-fen-ji-chu-pian/01_introduction)**
+**[在线阅读](https://baohua.ai/books/prompt_engineering_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/prompt_engineering_guide/di-yi-bu-fen-ji-chu-pian/01_introduction)
 
 [全书目录（GitHub）](https://github.com/yeasy/prompt_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/prompt_engineering_guide/releases/latest)
 
