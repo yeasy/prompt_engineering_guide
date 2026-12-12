@@ -15,7 +15,7 @@
 
 ### 核心要点
 
-1. **OpenAI GPT 系列（GPT-6.2 Astra / GPT-6.2 Sol / GPT-6.1 Terra / GPT-6 Luna，上一代 GPT-5.6 Sol / Terra / Luna，以及兼容期模型）**
+1. **OpenAI GPT 系列（GPT-6.3 Astra / GPT-6.2 Sol / GPT-6.1 Terra / GPT-6 Luna，上一代 GPT-5.6 Sol / Terra / Luna，以及兼容期模型）**
    - **Markdown 亲和**：对 Markdown 的层级结构理解最佳，极其适合使用带有 `##` 和代码块的结构化提示词。
    - **JSON Schema 与结构化输出**：拥有最成熟和严格的 Structured Outputs（结构化输出）机制。
    - **系统提示词服从度极高**：对 `system` 角色的指令具有最高的服从性，适合放置极其严厉的行为约束。
