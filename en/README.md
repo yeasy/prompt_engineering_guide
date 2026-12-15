@@ -6,7 +6,7 @@ How to write structured prompts and build AI applications you can evaluate and m
 
 [Contents on GitHub](https://github.com/yeasy/prompt_engineering_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/prompt_engineering_guide/releases/latest)
 
-<img src="../_images/cover.jpg" width="210" alt="Prompt Engineering Guide cover">
+<img src="cover.png" width="210" alt="Prompt Engineering Guide cover">
 
 ## About This Book
 
