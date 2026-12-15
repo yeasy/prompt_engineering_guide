@@ -37,6 +37,12 @@ ACTIVE_MODEL_GUIDANCE_RE = re.compile(
     r"当前(?:默认|前沿|旗舰)|默认(?:候选|模型|使用)|优先(?:评估|选择|使用)|"
     r"首选|推荐(?:用于|使用|选择)?|升级到|高复杂度任务"
 )
+EN_LEGACY_CONTEXT_RE = re.compile(
+    r"\b(?:historical model|legacy migration|migration baselines?)\b", re.IGNORECASE
+)
+EN_ACTIVE_GUIDANCE_RE = re.compile(
+    r"\b(?:default|recommend\w*|prefer\w*|use|choose|upgrade to|first choice)\b", re.IGNORECASE
+)
 VERIFICATION_DATE_RES = (
     re.compile(r"(?:核验日期|验证日期)\s*[：:=]\s*(\d{4}-\d{2}-\d{2})"),
     re.compile(r"\bverified_at=(\d{4}-\d{2}-\d{2})\b"),
@@ -345,10 +351,12 @@ def check_retired_model_recommendations(root: Path = ROOT) -> list[str]:
         for line_no, line in enumerate(text.splitlines(), 1):
             if not RETIRED_GPT_55_RE.search(line):
                 continue
-            if (
-                EXPLICIT_LEGACY_CONTEXT_RE.search(line)
-                and not ACTIVE_MODEL_GUIDANCE_RE.search(line)
-            ):
+            legacy = EXPLICIT_LEGACY_CONTEXT_RE.search(line)
+            active = ACTIVE_MODEL_GUIDANCE_RE.search(line)
+            if path.relative_to(root).parts[0] == "en":
+                legacy = legacy or EN_LEGACY_CONTEXT_RE.search(line)
+                active = active or EN_ACTIVE_GUIDANCE_RE.search(line)
+            if legacy and not active:
                 continue
             issues.append(
                 f"{path.relative_to(root)}:{line_no}: ambiguous GPT-5.5 active guidance: "

@@ -325,6 +325,20 @@ class VolatileFactsContractTests(unittest.TestCase):
             issues = check(root=root)
         self.assertTrue(any("当前默认候选" in issue for issue in issues), issues)
 
+    def test_english_migration_notes_cannot_recommend_a_retired_model(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "en").mkdir()
+            (root / "en/chapter.md").write_text(
+                "GPT-5.5 was the migration baseline.\n"
+                "Historical GPT-5.5 is the default for this task.\n"
+                "We recommend GPT-5.5 for migration.\n"
+                "GPT-5.5 for new projects.\n",
+                encoding="utf-8",
+            )
+            issues = rules.check_retired_model_recommendations(root=root)
+        self.assertEqual([line.split(":")[1] for line in issues], ["2", "3", "4"])
+
     def test_repository_has_no_ambiguous_gpt_5_5_active_guidance(self):
         check = getattr(
             rules,
