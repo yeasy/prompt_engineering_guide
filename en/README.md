@@ -4,7 +4,7 @@ How to write structured prompts and build AI applications you can evaluate and m
 
 **[Read online](https://baohua.ai/books/prompt_engineering_guide/en/)** · [Chinese edition](https://baohua.ai/books/prompt_engineering_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/prompt_engineering_guide/di-yi-bu-fen-ji-chu-pian/01_introduction)
 
-[Contents on GitHub](https://github.com/yeasy/prompt_engineering_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/prompt_engineering_guide/releases/latest)
+[Contents on GitHub](https://github.com/yeasy/prompt_engineering_guide/blob/main/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/prompt_engineering_guide/releases/download/preview-pdf/prompt_engineering_guide-en.pdf)
 
 <img src="cover.png" width="210" alt="Prompt Engineering Guide cover">
 
@@ -75,7 +75,7 @@ brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-The [preview PDF for the default branch](https://github.com/yeasy/prompt_engineering_guide/releases/download/preview-pdf/prompt_engineering_guide.pdf) tracks changes to the main branch. See the releases page for official editions.
+The [preview PDF for the default branch](https://github.com/yeasy/prompt_engineering_guide/releases/download/preview-pdf/prompt_engineering_guide-en.pdf) tracks changes to the main branch. See the releases page for official editions.
 
 </details>
 
