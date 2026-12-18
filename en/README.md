@@ -44,19 +44,19 @@ Each chapter ends with a summary. The appendices include [common prompt template
 
 ## Further Reading
 
-- [AI for Beginners](https://yeasy.gitbook.io/ai_beginner_guide/) · An introduction to basic AI concepts and everyday applications. A good starting point before reading this book.
-- [The Definitive Guide to Context Engineering for Language Models](https://yeasy.gitbook.io/context_engineering_guide/) · Learn how to organize retrieval results, historical information, and other task context for a model.
-- [The Definitive Guide to Language Model Security](https://yeasy.gitbook.io/ai_security_guide/) · Explore prompt injection defenses and secure design in depth.
+- [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) · An introduction to basic AI concepts and everyday applications. A good starting point before reading this book.
+- [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/) · Learn how to organize retrieval results, historical information, and other task context for a model.
+- [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) · Explore prompt injection defenses and secure design in depth.
 
 <details>
 
 <summary>More Books in the Series</summary>
 
-- [Claude Technical Guide](https://yeasy.gitbook.io/claude_guide/) · Practice prompting techniques on the Claude platform.
-- [The Definitive Guide to Agentic AI](https://yeasy.gitbook.io/agentic_ai_guide/) · Learn about agent system design and collaboration.
-- [Mastering OpenClaw](https://yeasy.gitbook.io/openclaw_guide/) · Get hands-on experience with an open-source agent framework.
-- [Language Model Principles and Architectures](https://yeasy.gitbook.io/llm_internals/) · Explore large language model training, architecture, and inference in depth.
-- [Agent Harness Engineering Guide](https://yeasy.gitbook.io/harness_engineering_guide/) · Learn how to manage agent runtime environments and govern their outputs.
+- [Claude Technical Guide](https://baohua.ai/books/claude_guide/en/) · Practice prompting techniques on the Claude platform.
+- [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) · Learn about agent system design and collaboration.
+- [OpenClaw Guide](https://baohua.ai/books/openclaw_guide/en/) · Get hands-on experience with an open-source agent framework.
+- [LLM Internals](https://baohua.ai/books/llm_internals/en/) · Explore large language model training, architecture, and inference in depth.
+- [Harness Engineering Guide](https://baohua.ai/books/harness_engineering_guide/en/) · Learn how to manage agent runtime environments and govern their outputs.
 
 </details>
 

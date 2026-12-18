@@ -44,19 +44,19 @@
 
 ## 延伸阅读
 
-- [《零基础学 AI》](https://yeasy.gitbook.io/ai_beginner_guide/) · 了解 AI 基本概念和日常用法，适合作为前置阅读。
-- [《大模型上下文工程权威指南》](https://yeasy.gitbook.io/context_engineering_guide/) · 学习如何为模型组织检索结果、历史信息和其他任务上下文。
-- [《大模型安全权威指南》](https://yeasy.gitbook.io/ai_security_guide/) · 深入学习提示词注入防御与安全设计。
+- [《零基础学 AI》](https://baohua.ai/books/ai_beginner_guide/) · 了解 AI 基本概念和日常用法，适合作为前置阅读。
+- [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/) · 学习如何为模型组织检索结果、历史信息和其他任务上下文。
+- [《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) · 深入学习提示词注入防御与安全设计。
 
 <details>
 
 <summary>更多系列图书</summary>
 
-- [《Claude 技术指南》](https://yeasy.gitbook.io/claude_guide/) · 在 Claude 平台上实践提示词技术。
-- [《智能体 AI 权威指南》](https://yeasy.gitbook.io/agentic_ai_guide/) · 学习智能体系统设计与协作。
-- [《OpenClaw 从入门到精通》](https://yeasy.gitbook.io/openclaw_guide/) · 在开源智能体框架中实践。
-- [《大模型原理与架构》](https://yeasy.gitbook.io/llm_internals/) · 深入理解大语言模型的训练、架构与推理。
-- [《智能体 Harness 工程指南》](https://yeasy.gitbook.io/harness_engineering_guide/) · 学习智能体运行环境与输出治理。
+- [《Claude 技术指南》](https://baohua.ai/books/claude_guide/) · 在 Claude 平台上实践提示词技术。
+- [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) · 学习智能体系统设计与协作。
+- [《OpenClaw 入门到精通》](https://baohua.ai/books/openclaw_guide/) · 在开源智能体框架中实践。
+- [《大模型原理与架构》](https://baohua.ai/books/llm_internals/) · 深入理解大语言模型的训练、架构与推理。
+- [《智能体 Harness 工程指南》](https://baohua.ai/books/harness_engineering_guide/) · 学习智能体运行环境与输出治理。
 
 </details>
 

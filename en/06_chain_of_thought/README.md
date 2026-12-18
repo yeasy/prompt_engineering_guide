@@ -32,4 +32,4 @@ This chapter covers the principles, variants, and advanced applications of chain
 
 ---
 
-> **📚 Further Reading**: For details on how prompts are assembled automatically in an agent loop, see [Section 10.3 of *OpenClaw: From Beginner to Expert*](https://yeasy.gitbook.io/openclaw_guide). For a discussion of how context window management affects prompt effectiveness, see [*The Definitive Guide to Context Engineering for Language Models*](https://yeasy.gitbook.io/context_engineering_guide).
+> **📚 Further Reading**: For details on how prompts are assembled automatically in an agent loop, see [Section 10.4 of *OpenClaw Guide*](https://baohua.ai/books/openclaw_guide/en/10_agent_loop/10.4_prompt_assembly.html). For a discussion of how context window management affects prompt effectiveness, see [*Context Engineering Guide*](https://baohua.ai/books/context_engineering_guide/en/).
