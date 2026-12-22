@@ -1,97 +1,24 @@
 ## 本章小结
 
-本章介绍了思维链及其变体技术，它们引导模型展示推理过程，显著提升了模型在复杂任务上的表现。要点如下。
+**让模型多推理，对数学、逻辑等多步任务通常有效，对其他任务收益有限；用提示词引导还是用推理模型，应由同一组样本上的准确率、延迟和费用决定。**
 
-### 关键概念
-
-- **思维链**：引导模型展示中间推理步骤的技术
-- **零样本 CoT**：通过触发语激发推理，无需示例
-- **少样本 CoT**：通过推理示例展示推理模式
-- **自一致性**：多路径采样 + 多数投票
-- **思维树**：树形结构的探索性推理
-
-### 核心要点
-
-1. **思维链的原理与价值**
-   - 分解复杂问题为简单子步骤
-   - 利用中间结果进行后续推理
-   - 激活模型训练中的推理模式
-   - 以生成长度换取计算深度，将单次压缩推理分散为多步
-   - 大模型上效果更显著
-
-2. **零样本与少样本 CoT 对比**
-
-   | 特征 | 零样本 CoT | 少样本 CoT |
-   |------|-----------|-----------|
-   | 使用方式 | 触发语 | 推理示例 |
-   | Token 消耗 | 低 | 较高 |
-   | 格式控制 | 较弱 | 较强 |
-   | 通用性 | 高 | 需要设计示例 |
-
-3. **自一致性技术**
-   - 多次采样生成不同推理路径
-   - 多数投票选择最终答案
-   - 提供置信度指标
-   - 原论文报告的绝对提升为 +3.9%~+17.9%（随基准与模型变化）
-
-4. **高级推理策略**
-   - 思维树：探索多个分支路径
-   - 递归自我改进：反复审视和优化
-   - 分解-组合：拆解后分别处理
-   - 多视角推理：从不同角度分析
-
-5. **Reasoning 模型策略**
-   - 范式转换：模型内置思考环节，外部提示可以精简
-   - 设计要点：限制条件要清晰、目标明确、舍弃显式思维链引导
-   - 预算管理：控制 Thinking Token 的耗时和成本
-   - 架构应用：路由网关 (Router) 分发难易请求
-
-### 推理策略选择指南
-
-| 任务特点 | 推荐策略 |
-|----------|----------|
-| 标准推理任务 | 零样本 CoT |
-| 要求特定格式 | 少样本 CoT |
-| 要求高准确性 | 自一致性 |
-| 探索性问题 | 思维树 |
-| 可迭代优化 | 递归自我改进 |
-| 可以拆解的大问题 | 分解-组合 |
-
-### 实践技巧
-
-1. **触发语选择**：“让我们一步一步思考”简单有效；在对外输出时可要求“只列关键步骤/核对点”，避免冗长推理
-2. **Temperature 设置**：自一致性用 0.7 左右（推荐范围 0.5-0.8）
-3. **步骤控制**：可要求“用 3-5 个步骤”避免过于冗长
-4. **答案提取**：确保能从推理输出中准确提取答案
+- **思维链的原理与局限（6.1）**：步骤要写在答案之前，后面的步骤才能利用中间结果；写出的推理未必是模型得出答案的真实原因，不能作为审计证据。
+- **零样本与少样本（6.2）**：先试触发语，需要固定步骤或格式时再加示例；验算要写明方法，不要只说“再检查一遍”。
+- **自洽性（6.3）**：独立采样多次再投票，解析失败的回复留在分母中，平票或共识不足时不返回答案。
+- **思维树（6.4）**：适合需要试探且中间状态可以评估的问题，搜索和终点判断由程序负责；没有外部反馈的自我修订可能降低准确率。
+- **推理模型（6.5）**：写清目标、约束和交付内容，用接口参数控制推理深度，并检查回复是否被截断。
+- **选型与升级（6.6）**：先确认错误确实来自推理，再选择达标配置中最便宜的一个；结果能用程序检查时，可以先用快速模型，未通过再升级。
 
 配套练习：在书稿仓库根目录运行 `python3 examples/03_chain_of_thought.py`。阅读鸡兔同笼示例，自己列出两个方程，并用头数和腿数检查答案。[示例源码](https://github.com/yeasy/prompt_engineering_guide/blob/main/examples/03_chain_of_thought.py)使用本地模拟响应，无需 API 密钥。
 
 ### 延伸阅读
 
-#### 6.1 思维链基础
-
-- [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903) - 思维链原始论文
-- [Large Language Models are Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916) - 零样本思维链研究
-- [Towards Understanding Chain-of-Thought Prompting](https://arxiv.org/abs/2212.10001) - 思维链原理深入分析
-
-#### 6.2 零样本与少样本
-
-- [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903) - 思维链原始论文
-- [Prompting Guide CoT](https://www.promptingguide.ai/techniques/cot) - 思维链技术详解
-
-#### 6.3 进阶技术
-
-- [Self-Consistency Improves Chain of Thought Reasoning](https://arxiv.org/abs/2203.11171) - 自一致性原始论文
-- [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) - 思维树原始论文
-
-### 下一章预告
-
-[第七章](../07_prompt_chaining/README.md)将介绍提示词链与任务分解技术：如何将复杂工作流分解为多个相互连接的提示词调用，实现更强的自动化能力。
+- [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)：思维链的原始论文
+- [To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning](https://arxiv.org/abs/2409.12183)：思维链在哪些任务上有效
+- [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171)：自洽性的原始论文
+- [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601)：思维树论文
+- [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410)：推理模型的思维链是否忠实
 
 ---
 
 [下一章：提示词链与任务分解 →](../07_prompt_chaining/README.md)
-
----
-
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/prompt_engineering_guide/issues) 或 [PR](https://github.com/yeasy/prompt_engineering_guide/pulls)。
