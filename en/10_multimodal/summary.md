@@ -4,7 +4,7 @@
 <!-- volatile-ref: anthropic-sonnet-5 -->
 <!-- volatile-ref: google-gemini-models -->
 
-This chapter examined prompts for visual and audio tasks across models including the GPT-6 and GPT-5.6 families, Gemini 3.8 Flash / Gemini 3.1 Pro Preview, and Claude Opus 5.5. Effective multimodal prompts specify which features to examine and how they relate to the written instructions.
+This chapter examined prompts for visual and audio tasks across models including the GPT-6 and GPT-5.6 families, Gemini 3.8 Flash / Gemini 3.1 Pro Preview, and Claude Opus 5.6. Effective multimodal prompts specify which features to examine and how they relate to the written instructions.
 
 ### Key Concepts
 

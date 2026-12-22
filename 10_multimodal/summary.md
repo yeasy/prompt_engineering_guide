@@ -4,7 +4,7 @@
 <!-- volatile-ref: anthropic-sonnet-5 -->
 <!-- volatile-ref: google-gemini-models -->
 
-本章讨论了涉及视觉和听觉内容的多模态大模型（如 GPT-6 与 GPT-5.6 系列、Gemini 3.8 Flash / Gemini 3.1 Pro Preview、Claude Opus 5.5）的提示词技术。与纯文本相比，多模态提示工程既要传递文字指令，也要精准引导模型将视觉特征与文本逻辑锚定和对齐。
+本章讨论了涉及视觉和听觉内容的多模态大模型（如 GPT-6 与 GPT-5.6 系列、Gemini 3.8 Flash / Gemini 3.1 Pro Preview、Claude Opus 5.6）的提示词技术。与纯文本相比，多模态提示工程既要传递文字指令，也要精准引导模型将视觉特征与文本逻辑锚定和对齐。
 
 ### 关键概念
 

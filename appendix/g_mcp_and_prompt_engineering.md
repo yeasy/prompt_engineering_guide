@@ -274,7 +274,7 @@ MCP 不会自动减少 Token。工具定义交给模型后照样占用上下文�
 提示词缓存按前缀匹配，稳定的内容应放在前面，变化的内容放在后面。与 MCP 配合时注意以下几点：
 
 - **固定工具定义**：Claude 请求的缓存前缀依次为工具、系统提示词和消息，修改顶层的 `tools` 定义后，需要重新建立整个前缀的缓存。MCP 规范也建议服务器[以固定顺序返回工具列表](https://modelcontextprotocol.io/specification/latest/server/tools)，以提高缓存命中率。按任务切换工具集之前，应比较省下的 Token 与失去的缓存。
-- **缓存系统提示词**：连同前面的工具定义，前缀必须达到目标模型的最小可缓存长度，否则标了 `cache_control` 也不会缓存，而且不会报错。Anthropic 各型号的要求从 512 到 4,096 tokens 不等，例如 Opus 5.5 为 512，Haiku 4.5 为 4,096，见 [官方提示词缓存文档](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)。
+- **缓存系统提示词**：连同前面的工具定义，前缀必须达到目标模型的最小可缓存长度，否则标了 `cache_control` 也不会缓存，而且不会报错。Anthropic 各型号的要求从 512 到 4,096 tokens 不等，例如 Opus 5.6 为 512，Haiku 4.5 为 4,096，见 [官方提示词缓存文档](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)。
 - **动态内容放在缓存断点之后**：读取的资源和工具结果每次不同，应放在消息部分。
 
 命中率取决于前缀是否稳定和服务商的缓存策略，应以接口返回的缓存统计为准。
