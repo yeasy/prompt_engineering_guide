@@ -1,223 +1,218 @@
 # Appendix B: Glossary
 
-This appendix defines common terms in prompt engineering and large language models.
+This appendix lists common terms in prompt engineering and large language models in alphabetical order.
 
 ## A
 
+**A2A Protocol (Agent2Agent Protocol)**
+An open protocol for communication between agents, released by Google in 2025 and now managed by the Agentic AI Foundation. It defines how agents publish their capabilities, exchange messages, and deliver task results. See [Section 14.2](../14_future/14.2_multi_agent.md).
+
 **Adaptive Thinking**
-A reasoning mode (`type: "adaptive"`) in which the model automatically adjusts the depth of its reasoning to the complexity of the task. Supported models include Claude Fable 5.2 / Fable 5.1 / Fable 5 / Mythos 5 and Claude Opus 5.6 / Sonnet 5.6 / Opus 5.5 (always on and cannot be disabled), Claude Sonnet 5.5 (on by default, with `between_tools` as the lowest setting), Claude Haiku 5.5, Claude Opus 5 (on by default, with restrictions on `effort` when disabled), Claude Sonnet 5 (on by default), Opus 4.8, Opus 4.7, Opus 4.6, and Sonnet 4.6. Access to Fable 5 / Mythos 5 was restored on 2026-07-01. Mythos 5 remains available only to approved customers. Sonnet 5 and Opus 4.8 / 4.7 do not support manual Extended Thinking. Manual Extended Thinking is deprecated on Opus 4.6 and Sonnet 4.6.
+A Claude reasoning mode (`type: "adaptive"`) in which the model decides whether and how deeply to think based on the task. You can adjust it with `effort`. The default setting, and whether it can be turned off, vary by model; see [Appendix H](h_volatile_facts.md).
 
 **Agent**
-An AI system that can autonomously perceive its environment, make decisions, and act. Agents typically can plan, execute tasks, and reflect on their actions.
+A system in which a model decides its next action based on the goal and the results so far, calling tools repeatedly until the task is done or a stopping condition is met.
 
 **Agentic RAG**
-Agent-driven retrieval-augmented generation that supports multiple rounds of adaptive retrieval and reasoning, allowing more flexibility in how the two alternate.
+RAG in which an agent decides whether to retrieve, what to retrieve, and whether to continue, possibly over several rounds.
+
+**APE (Automatic Prompt Engineer)**
+A method in which a model generates candidate prompts, which are then selected and improved based on evaluation results. See [Section 12.1](../12_automated_pe/12.1_auto_generation.md).
 
 **API (Application Programming Interface)**
-An interface that allows applications to communicate with one another. Large language models typically provide services through APIs.
-
-**APE (Automatic Prompt Engineering)**
-A technique that uses AI to generate and optimize prompts automatically.
+An interface through which programs call one another. Large language models are usually offered through APIs.
 
 **Attention Mechanism**
-A core mechanism of the Transformer architecture that allows the model to focus on different parts of the input sequence.
+The core mechanism of the Transformer. It computes how strongly the tokens in an input sequence relate to one another.
 
 ## B
 
 **Beam Search**
-A text generation strategy that retains multiple candidate sequences at each step to balance quality and diversity.
+A decoding strategy that keeps several of the most probable candidate sequences at each step and finally selects the one with the highest overall probability. It is common in machine translation, while chat models more often use sampling.
 
 **Bias**
-A systematic tendency in model outputs that may stem from the training data or model design.
+A systematic tendency in model output that may come from training data, labeling, or product design.
 
 ## C
 
 **Chain-of-Thought**
-A prompting technique that improves performance on complex tasks by guiding the model to show its reasoning steps. Abbreviated as CoT. See [Chapter 6](../06_chain_of_thought/README.md).
+Abbreviated as CoT. A prompting technique that has the model write out intermediate steps before the answer, used mainly for multistep tasks such as math and logic. See [Chapter 6](../06_chain_of_thought/README.md).
 
 **ChatML**
-A markup language for formatting conversations. Some open-source models use this format.
+A format that marks speaker roles and message boundaries in a conversation, used by some open-source models.
 
 **Chunk**
-A smaller segment of a long document that a RAG system creates to simplify retrieval and processing.
+A smaller segment that a RAG system creates by splitting a long document. It is the basic unit of retrieval.
 
 **Context Engineering**
-An engineering approach broader in scope than prompt engineering. It focuses on dynamically assembling and managing the full input context for an LLM, including system instructions, retrieved content, and memory state.
+The practice of managing which information goes into each request, how it is arranged, and when it is cleared. It covers system instructions, retrieved content, tool results, memory, and more. See [Section 14.1](../14_future/14.1_context_engineering.md).
+
+**Context Rot**
+The decline in a model's ability to use information accurately as the input grows, even before it exceeds the window. See [Section 2.4](../02_llm_basics/2.4_context_window.md).
 
 **Context Window**
-The maximum number of tokens a model can process at once. It limits the combined length of the input and output.
-
-**CoT**
-Abbreviation for Chain-of-Thought. See Chain-of-Thought.
+The total number of tokens a model can process in one request, including input, thinking, and output.
 
 ## D
 
 **Delimiter**
-A marker that separates parts of a prompt, such as triple quotation marks or XML tags.
+A marker that separates the parts of a prompt, such as triple quotation marks or XML tags.
 
 ## E
 
 **Embedding**
-The process of converting text into a vector representation to compute semantic similarity.
+A conversion of text or other content into a vector so that items with similar meanings are close together in vector space. Often used for retrieval.
+
+**Extended Thinking**
+A Claude feature that lets the model reason before answering. On earlier models, developers set a token budget for thinking with `budget_tokens`. Newer models use adaptive thinking instead. For support by model, see [Appendix H](h_volatile_facts.md).
 
 ## F
 
 **Few-Shot Learning**
-A technique that supplies a small number of examples in a prompt to help the model learn the task pattern. See [Chapter 5](../05_few_shot/README.md).
+Providing a small number of examples in the prompt so the model can work out the task and the output format. See [Chapter 5](../05_few_shot/README.md).
 
 **Fine-tuning**
-Further training a pretrained model on specific data to adapt it to a particular task.
+Continuing to train a pretrained model on specific data to adapt it to a type of task.
 
 **Function Calling**
-A model’s ability to generate structured function call requests to invoke external tools or APIs.
+Also called tool calling. The model generates a structured call request from the tool definitions it is given, and the application executes the call and returns the result. See [Section 8.2](../08_react_tools/8.2_function_calling.md).
 
 ## G
 
 **Generative AI**
-Artificial intelligence technology that can create new content, such as text, images, and audio.
+Artificial intelligence that can create new content such as text, images, and audio.
 
 **Grounding**
-Basing model outputs on reliable external knowledge sources to reduce hallucinations and improve accuracy.
+Having a model answer from external sources that can be checked, in order to reduce hallucinations.
 
 ## H
 
-**Harness Engineering**
-The practice of building an execution control layer around an LLM. This layer provides infrastructure for the application, including tool management, safety controls, and observability.
-
 **Hallucination**
-Plausible but incorrect or fabricated information generated by a model.
+Model output that sounds plausible but is wrong or unsupported. See [Section 11.2](../11_safety_reliability/11.2_hallucination.md).
+
+**Harness Engineering**
+The practice of building the runtime environment for an agent, including tools and permissions, context management, error recovery, safety checks, persistent state, and observability. See [Section 14.1.7](../14_future/14.1_context_engineering.md).
+
+**HITL (Human-in-the-Loop)**
+Having a person check high-risk operations or uncertain results before they are executed or published.
 
 ## I
 
 **In-Context Learning**
-The process by which a model “learns” a task from examples in a prompt without changing its parameters.
+A model's ability to perform a new task from the instructions and examples in a prompt without updating its parameters.
 
 **Instruction Tuning**
-Training a model on a large number of instruction-response pairs to improve its ability to follow instructions.
+Training a model on many instruction-response pairs to improve its ability to follow instructions.
 
 ## J
 
 **JSON (JavaScript Object Notation)**
-A lightweight data interchange format commonly used for structured output.
+A lightweight data interchange format, often used for structured output.
 
 ## L
 
-**LLM (Large Language Model)**
-A generative language model trained on large volumes of text.
-
 **LangChain**
-A framework for building LLM applications that supports prompt management, chained calls, and other features.
+An open-source framework for building LLM applications and agents.
+
+**LLM (Large Language Model)**
+A language model trained on large volumes of text.
 
 ## M
 
 **MCP (Model Context Protocol)**
-A protocol introduced by Anthropic that standardizes how LLMs connect to external tools and data sources.
+An open protocol that defines how AI applications connect to external tools, data, and prompt templates. Anthropic released it in 2024, and it is now managed by the Agentic AI Foundation. See [Appendix G](g_mcp_and_prompt_engineering.md).
 
 **Meta-Prompting**
-A technique that uses prompts to generate or optimize other prompts.
+Using a prompt to generate or improve other prompts.
+
+**MoE (Mixture of Experts)**
+A model architecture that activates only some of its expert networks for each token, reducing computation.
 
 **Multimodal**
-Describes a model that can process and generate multiple types of data, such as text, images, and audio.
+Able to process or generate several types of data, such as text, images, and audio.
 
 ## O
 
 **One-Shot Learning**
-A technique that provides a single example in a prompt to guide the model.
+Providing a single example in the prompt.
 
 ## P
 
 **Parameter**
-A learnable weight within a model. Parameter count is a common measure of model size.
+A weight that a model learns during training. The number of parameters is often used to describe model size.
 
 **Prefill**
-Supplying the beginning of a response in advance to guide the model to continue in a specific format.
+Writing the beginning of the model's response in advance so that it continues in a specific format. Current Claude models no longer support this, so use structured output instead. See [Section 13.2](../13_platform_specific/13.2_anthropic_claude.md).
 
 **Prompt**
-Input text sent to a language model to guide it toward the desired output.
+The input sent to a model, describing the task, background, and requirements. It may include text, images, and other content.
+
+**Prompt Caching**
+A feature in which the provider stores a prompt prefix it has already processed and reuses it when a later request begins with the same prefix, reducing cost and latency. See [Section 12.5](../12_automated_pe/12.5_promptops_cost_management.md).
 
 **Prompt Engineering**
-The techniques and practices used to design and optimize prompts to improve the quality of model outputs.
+Methods for designing, testing, and improving prompts so that a model performs a task reliably.
 
 **Prompt Injection**
-A security attack that uses malicious input to try to manipulate model behavior.
+An attack that hides instructions in user input or external material to divert a model from its intended task. See [Chapter 11](../11_safety_reliability/README.md).
 
 **PromptOps**
-The practice of applying DevOps principles to prompt lifecycle management.
+Managing prompts with software operations practices, including version control, evaluation, release, monitoring, and rollback.
 
 ## R
 
 **RAG (Retrieval-Augmented Generation)**
-An architecture that combines information retrieval with text generation. See [Chapter 9](../09_rag/README.md).
+Retrieving relevant material first and then having the model generate an answer from it. See [Chapter 9](../09_rag/README.md).
 
 **ReAct**
-Short for Reasoning and Acting. An agent framework that alternates between reasoning and action. See [Chapter 8](../08_react_tools/README.md).
+Short for Reasoning and Acting. A method in which the model alternates between reasoning and action, using the result of each action in its next reasoning step. See [Chapter 8](../08_react_tools/README.md).
 
 **RLHF (Reinforcement Learning from Human Feedback)**
-A training method that uses human feedback to improve model behavior.
+A method of training a model on human preferences about its output.
 
 **Role**
-An identity or area of expertise assigned to a model that influences the style and perspective of its responses.
+The identity or area of expertise a prompt assigns to the model, which affects the style and perspective of its responses. In an API, "role" instead identifies the sender of a message, such as system or user.
 
 ## S
 
 **Self-Consistency**
-A technique that improves reasoning accuracy by sampling multiple reasoning paths and voting on the results.
+Sampling several responses to the same question and voting on the final answer to improve reasoning accuracy. See [Section 6.3](../06_chain_of_thought/6.3_self_consistency.md).
+
+**Structured Outputs**
+A platform feature that guarantees output conforms to a specified JSON Schema. Programs still need to handle refusals, truncation, and incorrect content. See [Section 3.5](../03_prompt_structure/3.5_structured_output.md).
 
 **System Prompt**
-A prompt that sets the model’s overall behavior and rules, typically provided at the start of a conversation.
+The overall rules and behavior set by the application developer, usually placed at the start of a conversation.
 
 ## T
 
 **Temperature**
-A parameter that controls randomness in generation. Higher values make outputs more random, and lower values make them more deterministic.
+A parameter that controls randomness in sampling. Lower values make output more stable. Some reasoning models don't let you change it; see [Section 2.3](../02_llm_basics/2.3_parameters.md).
 
 **Token**
-The basic unit of text a model processes. A token can be a word, part of a word, or a punctuation mark.
-
-**Token Limit**
-The size limit of the context window, which determines the maximum combined number of input and output tokens.
+The basic unit of text a model processes. It can be a word, part of a word, or a punctuation mark.
 
 **Top-k Sampling**
-A strategy that samples only from the k most probable tokens at each generation step.
+Sampling at each step only from the k most probable tokens.
 
 **Top-p Sampling (Nucleus Sampling)**
-A strategy that samples at each generation step from the smallest set of highest-probability tokens whose cumulative probability reaches p.
+Sampling at each step only from the smallest set of tokens whose cumulative probability reaches p.
 
 **ToT (Tree of Thoughts)**
-An advanced reasoning strategy that organizes the reasoning process into a tree structure.
+A method that organizes reasoning as a tree and evaluates, expands, and backtracks among intermediate states. See [Section 6.4](../06_chain_of_thought/6.4_tree_of_thought.md).
 
 **Transformer**
-The attention-based architecture underlying modern large language models.
+A neural network architecture built around attention. Most large language models are based on it.
 
 ## V
 
 **Vector Database**
-A database designed to store and retrieve vector embeddings. It is a core component of RAG systems.
+A database that stores vectors and retrieves them by similarity, often used for RAG.
 
 **VLM (Vision-Language Model)**
-A multimodal model that can understand images and text.
+A model that can understand both images and text.
 
 ## Z
 
 **Zero-Shot Learning**
-A technique that asks a model to complete a task using only instructions that describe it, without examples. See [Chapter 5](../05_few_shot/README.md).
-
----
-
-## New Terms (2025–2026 Updates)
-
-**A2A Protocol (Agent-to-Agent Protocol)**
-A standardized protocol for communication between agents, introduced by Google. It defines message formats and interaction patterns for multi-agent systems.
-
-**Extended Thinking**
-A feature in Claude and other models that allows deeper internal reasoning before answering. The `budget_tokens` parameter for controlling the reasoning budget is deprecated on Opus 4.6 / Sonnet 4.6 and has been removed from Opus 5, Opus 4.8 / 4.7, and Sonnet 5. Fable 5 / Mythos 5 offer only always-on Adaptive Thinking. Access to both models was restored on 2026-07-01.
-
-**MoE (Mixture of Experts)**
-A model architecture that uses a routing mechanism to activate a subset of parameters dynamically, enabling efficient inference in large models.
-
-**Structured Outputs**
-A feature offered by OpenAI and other platforms that ensures model outputs strictly conform to a specified JSON Schema. Services should still validate the schema at their boundaries and provide a fallback for failures.
-
----
-
-**Note**: This glossary will be updated as the technology evolves to include new terms.
+Describing a task in words without giving examples. See [Chapter 5](../05_few_shot/README.md).

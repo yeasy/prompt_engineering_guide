@@ -18,9 +18,9 @@
 
 ## 从哪里开始
 
-- **先写一条结构化提示词** · 参照[提示词的核心组成要素](https://yeasy.gitbook.io/prompt_engineering_guide/di-yi-bu-fen-ji-chu-pian/03_prompt_structure/3.1_core_elements)，把“总结这份会议纪要”改成一条提取待办事项的提示词。指定输出“事项、负责人、截止日期”三列表格，缺失的信息填“未注明”。用同一份纪要测试两版提示词：“小林周五前发出报价。小陈负责核对地址，日期待定。”检查两项待办是否齐全、负责人是否正确，以及第二项截止日期是否填为“未注明”。
+- **先写一条结构化提示词** · 参照[提示词的核心组成要素](https://yeasy.gitbook.io/prompt_engineering_guide/di-yi-bu-fen-ji-chu-pian/03_prompt_structure/3.1_core_elements)，把“总结这份会议纪要”改成一条提取待办事项的提示词。指定输出“事项、负责人、截止日期”三列表格，没有写明或尚未确定的信息填“未注明”。用同一份纪要测试两版提示词：“小林周五前发出报价。小陈负责核对地址，日期待定。”检查两项待办是否齐全、负责人是否正确，以及第二项截止日期是否填为“未注明”。
 - **系统学习提示词工程** · 从[第一章](https://yeasy.gitbook.io/prompt_engineering_guide/di-yi-bu-fen-ji-chu-pian/01_introduction)开始，读完第 1–4 章掌握模型基础、提示词结构和迭代方法，再按下方的全书结构继续阅读。
-- **把提示词用到生产系统** · 从[附录 I · 生产落地脊柱](appendix/i_production_spine.md)开始，先明确输入、输出和失败处理，再建立评测用例。根据任务需要，按附录的验收标准逐步扩展到上下文、确定性工作流、单智能体和多智能体。
+- **把提示词用到生产系统** · 从[附录 I · 生产落地路径](appendix/i_production_spine.md)开始，先明确输入、输出和失败处理，再建立评测用例。根据任务需要，按附录的验收标准逐步扩展到上下文、确定性工作流、单智能体和多智能体。
 
 <details>
 
@@ -28,8 +28,8 @@
 
 - **AI 初学者** · 读第 1–5 章，练习提示词结构、指令设计和少样本示例。
 - **开发与数据实践** · 读第 1–3 章和第 6–10 章，学习推理策略、任务分解、工具调用、检索增强和多模态提示。需要测试和评估时可查阅[第 12 章](https://yeasy.gitbook.io/prompt_engineering_guide/di-si-bu-fen-jin-jie-yu-zhan-wang/12_automated_pe)。
-- **内容创作与知识工作** · 先读第 1–3 章，再读[第 10 章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/10_multimodal)的多模态提示和[第 14 章](https://yeasy.gitbook.io/prompt_engineering_guide/di-si-bu-fen-jin-jie-yu-zhan-wang/14_future)的行业案例。
-- **产品与企业应用** · 先读第 1–3 章，再从[第 11 章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/11_safety_reliability)读到第 13 章，了解安全治理、提示词运维和跨平台适配。
+- **内容创作与知识工作** · 先读第 1–3 章，再读[第十章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/10_multimodal)的多模态提示和[第 14 章](https://yeasy.gitbook.io/prompt_engineering_guide/di-si-bu-fen-jin-jie-yu-zhan-wang/14_future)的行业案例。
+- **产品与企业应用** · 先读第 1–3 章，再从[第十一章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/11_safety_reliability)读到第 13 章，了解安全治理、提示词运维和跨平台适配。
 
 </details>
 

@@ -1,357 +1,180 @@
 # Appendix F: Decision Tree for Prompting Techniques
 
-When you face a new task, you may wonder, “Which technique should I use? Zero-shot or few-shot prompting? Do I need chain-of-thought prompting?”
-
-This appendix provides a practical decision tree to help you quickly choose a suitable prompt engineering technique.
+The basic method for choosing a technique is to start with the simplest prompt as a baseline, then add techniques one at a time based on the errors you find in testing.
 
 ## Quick Reference Decision Tree
 
 ```mermaid
-graph TD
-    A["🎯 Start task"] --> B{"Is there a clear<br/>correct answer?"}
+flowchart TD
+    Start["Start: Define the task and acceptance criteria"] --> Need{"Missing information,<br/>or an operation to perform?"}
 
-    B -->|Yes| C{"Does the task require<br/>complex reasoning?"}
-    B -->|No| D{"Do you need to generate<br/>structured content?"}
+    Need -->|Missing information| RAG["RAG"]
+    Need -->|Operation| Tool["Tool calling"]
+    Need -->|Neither| Format{"Will a program<br/>parse the output?"}
+    RAG --> Format
+    Tool --> Format
 
-    C -->|Yes| E{"Does it involve<br/>multiple steps?"}
-    C -->|No| F{"Are the output format<br/>requirements strict?"}
+    Format -->|Yes| Schema["Structured output"]
+    Format -->|No| Test{"Does a zero-shot<br/>prompt pass testing?"}
+    Schema --> Test
 
-    E -->|Yes| G["✅ Chain of thought<br/>+ prompt chaining"]
-    E -->|No| H["✅ Zero-shot<br/>chain of thought"]
+    Test -->|Yes| Done["Done; retest regularly"]
+    Test -->|No| Error{"What is the main<br/>type of error?"}
 
-    F -->|Yes| I{"Do you have<br/>reference examples?"}
-    F -->|No| J["✅ Zero-shot<br/>prompting"]
+    Error -->|Format or criteria| FewShot["Few-shot"]
+    Error -->|Reasoning| CoT["Chain of thought or reasoning model"]
+    Error -->|Missed requirements| Chain["Prompt chain"]
+    Error -->|Inconsistent answers| Vote["Self-consistency or verification chain"]
 
-    I -->|Yes| K["✅ Few-shot<br/>learning"]
-    I -->|No| L["✅ Few-shot prompting<br/>+ format template"]
+    FewShot --> Retest["Retest. If still not good enough,<br/>reassess the error type"]
+    CoT --> Retest
+    Chain --> Retest
+    Vote --> Retest
 
-    D -->|Yes| M{"Do you need<br/>external knowledge?"}
-    D -->|No| N["✅ Free-form generation<br/>+ role assignment"]
-
-    M -->|Yes| O{"Does the model need<br/>to take action?"}
-    M -->|No| P["✅ Prompting alone"]
-
-    O -->|Yes| Q["✅ ReAct<br/>+ tool calling"]
-    O -->|No| R["✅ RAG<br/>+ verification"]
-
-    style G fill:#c8e6c9
-    style H fill:#c8e6c9
-    style J fill:#c8e6c9
-    style K fill:#c8e6c9
-    style L fill:#c8e6c9
-    style N fill:#c8e6c9
-    style P fill:#c8e6c9
-    style Q fill:#c8e6c9
-    style R fill:#c8e6c9
+    style Done fill:#c8e6c9
+    style RAG fill:#e3f2fd
+    style Tool fill:#e3f2fd
+    style Schema fill:#e3f2fd
+    style FewShot fill:#fff3e0
+    style CoT fill:#fff3e0
+    style Chain fill:#fff3e0
+    style Vote fill:#fff3e0
 ```
+
+You can combine techniques. A customer service system that answers warranty questions, for example, may need RAG, structured output, and a few examples.
 
 ## Detailed Decision Guide
 
-### Level 1: Identify the Task Type
+### Step 1: Check for Information and Operations
 
-**Question: What type of task is this?**
+If the model doesn't know something, no wording will supply it. First decide whether the task needs either of the following:
 
-#### Tasks with Clear Answers
+- **Current or private information**, such as company policies, product descriptions, or today's news: Use RAG, and require answers to be based on the retrieved documents and to cite them. See [Chapter 9](../09_rag/README.md).
+- **System queries, exact calculations, or operations**: Use tool calling. The model makes the request and a program executes it. See [Chapter 8](../08_react_tools/README.md). For “What should I wear in Boston tomorrow?”, call a weather API first, then give advice based on the result.
 
-These include classification, information extraction, factual question answering, and code conversion. Examples are “Is the sentiment of this review positive or negative?”, “Extract people's names from the text,” and “Convert this function from JavaScript to Python.” They have a reference answer or a verifiable result, so test cases are easy to write and automated metrics can measure performance.
+Tasks such as explaining a concept, translating, or rewriting text the user supplies usually don't need outside information.
 
-#### Open-Ended Generation Tasks
+### Step 2: Decide on the Output Format
 
-These include creative writing, brainstorming, marketing copy, and open conversation. Examples are “Write marketing copy for this product” and “Brainstorm 10 new product concepts.” There is no single “correct” answer. Quality assessments are more subjective, value creativity and variety, and usually require human review or a scoring rubric.
+If a program will parse the output, use [structured output](../03_prompt_structure/3.5_structured_output.md) to guarantee the format instead of relying on examples alone. If a person will read it, describing the structure and length in the prompt is enough.
 
-### Level 2: Assess Complexity
+### Step 3: Test a Zero-Shot Prompt
 
-**Question: How complex is the reasoning the task requires?**
+State the task, material, and requirements clearly, without examples, and test with 10–20 representative inputs. How you evaluate depends on the type of task:
 
-#### Simple Tasks → Zero-Shot Prompting
+- **Tasks with clear answers**, such as classification, information extraction, and code conversion: Compare with reference answers or run tests.
+- **Open-ended tasks**, such as marketing copy and brainstorming: Write scoring criteria first, then have people or a model do the grading.
 
-If the task takes a single step, the instruction is clear, and the formatting requirements are simple, write the instruction directly:
+### Step 4: Add Techniques by Error Type
 
-```text
-Translate the following sentence into French:
-"I like this movie."
-```
+Look at the failed samples, identify the main type of error, and add only one technique at a time:
 
-Simple translations are generally consistent, but you should still spot-check them against the quality standards for the target language.
+| Error type | What you see | What to do |
+|----------|----------|----------|
+| Format or criteria | Inconsistent style; different judgments on edge cases | Add 3–5 examples that cover cases likely to be confused; see [Chapter 5](../05_few_shot/README.md) |
+| Reasoning | Wrong calculations, overlooked conditions, conclusions that don't follow | Ask for the steps before the answer, or use a reasoning model; see [Chapter 6](../06_chain_of_thought/README.md) |
+| Missed requirements | Some instructions are skipped when there are many | Remove less important requirements or split the task into a prompt chain; see [Chapter 7](../07_prompt_chaining/README.md) |
+| Inconsistent answers | The same input gives different results | Sample several times and vote, or add a verification step; see [Section 6.3](../06_chain_of_thought/6.3_self_consistency.md) |
+| Factual errors | Content has no supporting evidence | Go back to Step 1 and check whether the right material was retrieved |
 
-#### Moderately Complex Tasks → Few-Shot Prompting + Chain of Thought
+Consider a more capable model or fine-tuning only if none of these work.
 
-When the output format is unusual or the rules are hard to put into words, use examples to show how inputs map to outputs. If the task also needs simple reasoning, write out the reasoning steps in the examples.
-
-```text
-Extract entities from the text. Use JSON format.
-
-Examples:
-Input: Zhang San is a doctor who lives in Beijing.
-Output: {"name": "Zhang San", "occupation": "doctor", "location": "Beijing"}
-
-Input: Li Si works in Shanghai and is a lawyer.
-Output: {"name": "Li Si", "occupation": "lawyer", "location": "Shanghai"}
-
-Input: Wang Wu is a programmer who works at an internet company in Hangzhou.
-Output:
-```
-
-The quality of the examples directly affects the results. Evaluate performance on a representative sample set before deployment.
-
-#### Complex Tasks → Chain of Thought
-
-When the answer can't be reached in one step and intermediate steps affect the conclusion, break the problem down:
+This problem suits chain-of-thought prompting because the answer depends on an intermediate step:
 
 ```text
 Two trains are 100 km apart and travel toward each other at 60 km/h and 40 km/h.
 A bird flies back and forth between the trains at 120 km/h until the trains meet.
 How far does the bird fly?
 
-Think step by step:
-1. First, calculate the relative speed of the two trains.
-2. Then, calculate the time until they meet.
-3. Finally, use that time and the bird's speed to calculate the distance.
-
-Answer:
+First calculate how long it takes the trains to meet, then calculate the distance the bird flies. Write the final answer on its own line.
 ```
 
-Compare results on the same test set to see whether this helps. Reasoning models work through the steps on their own and usually don't need to be asked to think step by step. See [6.5 Reasoning Models](../06_chain_of_thought/6.5_reasoning_models.md).
+The trains meet after 1 hour, so the bird flies 120 km. Reasoning models work this out on their own and usually don't need the steps spelled out; see [Section 6.5](../06_chain_of_thought/6.5_reasoning_models.md).
 
-### Level 3: Determine Whether External Knowledge Is Needed
+## Decision Table for Common Scenarios
 
-**Question: Does the task require information beyond the model’s training data?**
+| Task | Where to start | If results fall short |
+|------|--------|--------|
+| Sentiment analysis, classification | Zero-shot, listing every category and its criteria | Add examples of edge cases such as sarcasm and mixed sentiment |
+| Information extraction | Structured output, with instructions for missing values | Add examples that show where each field begins and ends |
+| Factual question answering | RAG, with answers based on the documents | Improve retrieval and add citation checks |
+| Math and logic problems | A reasoning model, or zero-shot chain of thought | Self-consistency; verify calculations with a program |
+| Code generation | Provide the relevant code, dependencies, and tests | Feed test results back to the model for revision |
+| Marketing copy | State the audience, facts, and tone | Add examples in the brand's style |
+| Format conversion | Use a program for fixed rules and few-shot prompting for the rest | Add edge cases to the examples |
+| Multistep operations | Tool calling, with limits on turns and permissions | Break the work into a fixed workflow |
 
-#### No External Knowledge Needed → Prompting Alone
-
-The model's existing knowledge is enough to explain concepts, write general-purpose code, translate between languages, and answer general knowledge questions. You don't need up-to-date information or a proprietary knowledge base.
-
-#### External Knowledge Needed → Retrieval-Augmented Generation (RAG)
-
-Use retrieval-augmented generation when you need up-to-date information (news, stock prices), proprietary material (company documents, product descriptions), or accurate source citations. For a question such as “What is our latest product policy?”, the workflow is as follows:
-
-1. The system uses the question to retrieve relevant documents from the knowledge base.
-2. It passes the retrieved documents to the model as context.
-3. The model answers from those documents and cites its sources.
-
-RAG usually reduces factual errors. Measure actual accuracy on an evaluation set specific to your business.
-
-### Level 4: Interaction and Action
-
-**Question: Does the model need to perform operations or call external systems?**
-
-#### Information Generation Only → Standard Prompting
-
-Question answering, content generation, and analysis need only text output, so no tools are required. An example is “Analyze this financial statement and summarize the key findings.”
-
-#### Action Required → ReAct + Tool Calling
-
-To query APIs, perform calculations, access systems, or complete multistep workflows, list the available tools and let the model decide when to call them in a thought-action-observation loop:
-
-```text
-You are an assistant with access to the following tools:
-- search_api(query): Search the web
-- calculator(expression): Evaluate a mathematical expression
-- get_weather(city): Get weather information
-
-Task: Tell me what the weather will be like in Beijing tomorrow and suggest what I should wear.
-
-Process:
-Thought: I need to get the weather forecast for Beijing.
-Action: get_weather("Beijing")
-Observation: [Result returned by the tool]
-Thought: Recommend clothing based on the weather conditions.
-Action: Generate recommendations directly without calling a tool.
-```
-
-## Decision Tables for Common Use Cases
-
-This table gives a starting approach for each type of task. Sample prompts follow.
-
-| Task | Zero-shot | Few-shot | Other techniques | Recommendation |
-|------|--------|--------|----------|----------|
-| Sentiment analysis | Suits simple positive/negative/neutral classification | Suits mixed feelings and sarcasm | Chain of thought is usually unnecessary | Start with zero-shot and add examples if accuracy falls short |
-| Named entity recognition | Suits only obvious entities | Examples define entity types | Chain of thought when relationships between entities are complex | Few-shot with JSON output |
-| Factual QA | Works for common questions | Keeps formatting consistent | RAG | RAG, with answers based on the documents |
-| Open-ended QA | Works for general knowledge | Helpful but optional | Chain of thought | Chain of thought |
-| Code generation | Works for simple cases | Examples show the coding style | A model that is strong at code | Few-shot with code format requirements |
-| Marketing copy | The style may be off | Examples define style and tone | Role assignment | Role assignment plus few-shot |
-| Format conversion | Suits only simple formats | Gives the most consistent results | — | 3–5 high-quality examples |
-
-### Classification
-
-Simple sentiment classification can use zero-shot prompting:
-
-```text
-Classify the following review as positive, negative, or neutral.
-
-Review: "This movie was boring and a waste of my time."
-Classification:
-```
+See [Appendix A](a_templates.md) for templates. The two examples below show how to use examples to make boundaries clear.
 
 ### Information Extraction
 
-Use an example to show the entity types and output format:
+The second example shows that a category with no matches gets an empty array:
 
 ```text
-Extract people, locations, and organizations from the text.
+Extract the people, organizations, and locations from the text. Output only JSON.
 
-Example:
-Text: "Wang Fang is the CEO of Xinghai Technology, which is headquartered in Hangzhou."
-Result: {"person": "Wang Fang", "organization": "Xinghai Technology", "location": "Hangzhou"}
+Text: Dana Reyes is the CEO of Starsea Technologies, which is headquartered in Austin.
+Result: {"people": ["Dana Reyes"], "organizations": ["Starsea Technologies"], "locations": ["Austin"]}
 
-Text: "Chen Ming is an architect at the Qingyang Design Institute in Chengdu."
+Text: The meeting was chaired by Omar Lind.
+Result: {"people": ["Omar Lind"], "organizations": [], "locations": []}
+
+Text: Priya Shah is an architect at Northgate Design in Denver.
 Result:
 ```
 
-### Question Answering Systems
+### Natural Language to SQL
 
-For factual questions, restrict the evidence and say how to respond when the documents contain no answer:
-
-```text
-[Retrieved context documents]
-
-Question: How long is the product warranty?
-
-Answer the question based on the documents above. If they contain no relevant information, state "The documents do not mention this."
-```
-
-### Code Generation
-
-Put both the requirements and the desired coding style in the prompt:
+Provide the table schema. Without it, the model can only guess the names of tables and columns:
 
 ```text
-Write a function in Python.
+Convert the question into one PostgreSQL query. Use only these tables and columns:
+products(id, name, rating)
+orders(id, product_id, city, amount, order_date)
 
-Requirements:
-- Input: A list
-- Output: A sorted list
-- Method: Quicksort
+Question: Find products with sales of more than $100,000 in 2024
+SQL:
+SELECT p.name, SUM(o.amount) AS total
+FROM products p JOIN orders o ON o.product_id = p.id
+WHERE o.order_date >= '2024-01-01' AND o.order_date < '2025-01-01'
+GROUP BY p.id, p.name
+HAVING SUM(o.amount) > 100000;
 
-Example of the desired function style:
-def bubble_sort(arr):
-    for i in range(len(arr)):
-        for j in range(len(arr)-1-i):
-            if arr[j] > arr[j+1]:
-                arr[j], arr[j+1] = arr[j+1], arr[j]
-    return arr
+Question: Count the orders in each city
+SQL:
+SELECT city, COUNT(*) AS order_count FROM orders GROUP BY city;
 
-Write the quicksort function:
-```
-
-### Content Generation
-
-The role sets the perspective, and the example shows the tone and length:
-
-```text
-You are an experienced marketing professional who specializes in writing e-commerce product descriptions.
-
-Tone: Enthusiastic, professional, concise
-Length: 35–50 words
-
-Example:
-Product: Wireless headphones
-Description: "Go hands-free! These wireless headphones use the latest active
-noise cancellation technology to deliver clear sound in any environment.
-Enjoy up to 12 hours of battery life and a quick charge in just 15 minutes.
-Ideal for work, exercise, and travel."
-
-Product: Smartwatch
-Description:
-```
-
-### Data Transformation
-
-Use examples to cover common query types, and keep field names consistent across them:
-
-```text
-Convert natural language into SQL queries.
-
-Examples:
-Input: "Find products with sales over 100,000 in 2024."
-Output: SELECT * FROM products WHERE sales > 100000 AND year = 2024;
-
-Input: "Count the orders for each city."
-Output: SELECT city, COUNT(*) as order_count FROM orders GROUP BY city;
-
-Input: "List the 5 highest-rated products in 2024."
-Output:
+Question: List the 5 highest-rated products
+SQL:
 ```
 
 ## Performance Optimization Decisions
 
-### When Accuracy Falls Short
-
-Review the failed samples, identify the type of error, then choose a remedy:
-
-| Problem type | Symptom | Recommended approach |
-|----------|----------|----------|
-| Formatting error | Inconsistent output format | Few-shot + format template |
-| Logical error | Reasoning goes off track | Chain of thought |
-| Knowledge error | Wrong answers or hallucinations | RAG + verification |
-| Style mismatch | Wrong tone | Role assignment + examples |
-
-If none of these work, consider a more capable model or fine-tuning.
-
 ### When Costs Are Too High
 
-Find out where the tokens go, then address the largest share first:
+Find out where the tokens go, then work on the largest share:
 
 | Cause | What to do |
 |------|------|
-| Context is too long | Pass in only the relevant retrieved content, and remove or summarize the rest. Tighten the wording and keep only necessary examples |
-| Multiple calls | Combine steps that can run together, then retest quality |
-| Repeated computation | Cache results. Use prompt caching for a fixed system prompt |
-| Model exceeds the task's needs | Use a lightweight model for small tasks, such as Claude Haiku or GPT-6 Luna |
+| The context is too long | Include only relevant content, remove or summarize the rest, and use fewer examples |
+| Fixed content is sent repeatedly | Put it first and use prompt caching |
+| There are many calls | Combine steps that can be done together and retest quality; cache the results of identical requests |
+| The model is more capable than the task requires | Use a lightweight model such as Claude Haiku 5.5 or GPT-6 Luna for simple tasks |
 
 ### When Latency Is Too High
 
-Measure how long each stage takes, then address the slowest one:
+Measure each stage, then work on the slowest one:
 
 | Bottleneck | What to do |
 |------|------|
-| Model inference | Use a smaller model. Stream the output so users see content sooner |
-| Data retrieval | Index the vector database and cache common queries |
-| Tool calls | Run independent calls in parallel and combine calls where possible |
-| Long output | Limit the length or paginate. Precompute answers to common questions |
+| Model inference | Use a faster model or lower the reasoning effort; streaming lets users see content sooner |
+| Data retrieval | Optimize the index and cache common queries |
+| Tool calls | Run independent calls in parallel |
+| Long output | Limit the length or return results in pages |
 
-## Technique Selection Matrix
+## Practical Advice
 
-“Strongly recommended,” “Recommended,” and “Usable” are in descending order. “Depends” means useful only under specific conditions, and “—” means not applicable.
-
-| Task | Zero-shot | Few-shot | Chain of thought | RAG | ReAct |
-|------|--------|--------|--------|-----|-------|
-| Classification | Usable | Recommended | Depends | — | — |
-| Extraction | Depends | Strongly recommended | Depends | Depends | — |
-| QA | Usable | Usable | Recommended | Strongly recommended | — |
-| Generation | Recommended | Usable | — | — | — |
-| Reasoning | Depends | Usable | Strongly recommended | Depends | — |
-| Decision-making | — | Depends | Recommended | — | Strongly recommended |
-| Workflows | — | — | Depends | Depends | Strongly recommended |
-
-## Practical Recommendations
-
-### Rapid Iteration Strategy
-
-For a simple task, you can build a first version in under an hour:
-
-1. **Choose a baseline (about 5 minutes)**: Use the decision tree to select an initial technique, write a minimal prompt, and confirm that it runs.
-2. **Evaluate performance (about 10 minutes)**: Run it on 5–10 test cases, calculate the success rate, and note the main failure modes.
-3. **Make targeted improvements (about 20 minutes)**: Add examples, chain-of-thought prompting, or other techniques to address those failures, then test again.
-4. **Test edge cases (about 10 minutes)**: Check boundary conditions and unusual inputs, and run the prompt several times to see whether results are consistent.
-
-This version shows only that the approach is feasible. Evaluate it on a larger, more representative sample before deployment.
-
-### Pitfalls to Avoid
-
-- **Starting with the most complex technique**: Begin with zero-shot prompting and add complexity only when needed.
-- **Adding too many examples**: 3–5 high-quality examples are usually enough. More of them use tokens with diminishing returns.
-- **Ignoring input quality**: If retrieval returns the wrong material, no prompt can make up for it.
-- **Sticking to one technique indefinitely**: Reassess after changing models or data.
-- **Failing to define evaluation metrics**: Without metrics, you can't tell whether your changes helped.
-
-## Summary
-
-- **Simple tasks** → Zero-shot prompting + clear instructions
-- **Formatting problems** → Few-shot prompting + examples
-- **Reasoning problems** → Chain of thought
-- **Knowledge gaps** → RAG
-- **Tasks that require action** → ReAct
-- **Low accuracy** → Add examples or chain-of-thought prompting
-- **High costs** → Shorten the context
-- **High latency** → Stream the output or use a smaller model
+- **Change one thing at a time**: If you change the prompt, model, and parameters together, you can't tell which change made the difference.
+- **Keep failed samples**: Add them to the test set so the same problem doesn't return.
+- **Test at a larger scale before launch**: 10–20 samples show only that an approach is workable. Before launch, use more data that is closer to real usage.
+- **Reevaluate when you change models**: Examples and steps that used to help may no longer be needed.

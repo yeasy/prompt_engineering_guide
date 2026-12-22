@@ -1,6 +1,6 @@
 # 附录 E（扩展）：提示词反模式的深度分析
 
-本补充章节在基础的反模式介绍（附录 E）之上，提供更深层的原理分析和自查清单，用于在设计提示词时及早发现和避免这些问题。
+本附录分析[附录 E](e_anti_patterns.md) 中各种反模式的成因，并提供检测脚本和自查清单。
 
 ---
 
@@ -132,7 +132,7 @@ def markdown_rate(prompt: str, generate, runs: int = 20) -> float:
 
 #### 任务复杂度分析
 
-以下脚本按句子识别任务类型，并根据任务数量给出建议：
+以下脚本按标点切分提示词，识别每一段的任务类型，再根据任务数量给出建议：
 
 ```python
 import re
@@ -140,18 +140,18 @@ import re
 TASK_WORDS = {
     "转换": ("翻译", "转换", "改写"),
     "摘要": ("摘要", "总结", "概括"),
-    "分析": ("分析", "评估", "评价", "打分"),
-    "生成": ("网页", "图表", "报告"),
+    "分析": ("分析", "评估", "评价", "打分", "评分"),
+    "生成": ("网页", "HTML", "图表", "报告"),
 }
 
 
 def split_tasks(prompt: str) -> list[tuple[str, str]]:
-    """逐句识别任务，返回（类型，原句）。"""
+    """按标点切分，逐段识别任务，返回（类型，原文）。"""
     tasks = []
-    for sentence in re.split(r"[。；\n]+", prompt):
+    for clause in re.split(r"[，、。；\n]+", prompt):
         for kind, words in TASK_WORDS.items():
-            if any(word in sentence for word in words):
-                tasks.append((kind, sentence.strip()))
+            if any(word in clause for word in words):
+                tasks.append((kind, clause.strip()))
                 break
     return tasks
 
@@ -172,8 +172,8 @@ god_prompt = """请阅读这 10 份财报。
 最后将这些汇总成一个带柱状图的 HTML 网页。"""
 
 print(recommend(god_prompt))
-for step, (kind, sentence) in enumerate(split_tasks(god_prompt), 1):
-    print(f"步骤 {step}（{kind}）：{sentence}")
+for step, (kind, clause) in enumerate(split_tasks(god_prompt), 1):
+    print(f"步骤 {step}（{kind}）：{clause}")
 ```
 
 运行结果如下：
@@ -218,7 +218,7 @@ def process_report(report_text: str, generate) -> dict:
     }
 ```
 
-对 10 份财报分别调用这个函数，再用普通代码把结果填入 HTML 模板。每一步的输出都可以单独检查，出错时只需重做这一步。
+对 10 份财报分别调用这个函数，再用普通代码把结果填入 HTML 模板。每一步的输出都可以单独检查，出错时只需重做这一步。`json.loads` 只能发现语法错误，字段是否齐全、评分是否在 1-5 之间，还要由程序校验，或改用[结构化输出](../03_prompt_structure/3.5_structured_output.md)。
 
 ---
 
@@ -254,7 +254,7 @@ def check_rigid_formatting(prompt: str) -> bool:
 以下函数检查提示词是否写明了无法作答时怎么办：
 
 ```python
-ESCAPE_WORDS = ("找不到", "未找到", "不知道", "不确定", "不清楚", "无法", "资料不足", "null")
+ESCAPE_WORDS = ("没有", "找不到", "未找到", "不知道", "不确定", "不清楚", "无法", "不足", "null")
 
 
 def check_escape_hatch(prompt: str) -> bool:
@@ -330,15 +330,6 @@ def diagnose(prompt: str) -> list[str]:
 - [ ] 是否检查了格式一致性？
 - [ ] 是否统计了成功率？
 
-### 健康度评分表
-
-| 指标 | 优秀 | 良好 | 需改进 | 差 |
-|------|------|------|--------|-----|
-| 简洁度 | 无冗余 | 最少冗余 | 有明显冗余 | 严重冗余 |
-| 指令清晰度 | 一句话清楚 | 需读 2 遍 | 需读多遍 | 无法理解 |
-| 格式合理性 | 使用标准格式 | 格式明确 | 格式模糊 | 无格式 |
-| 容错能力 | 主要异常都有处理办法 | 处理了部分异常 | 只有笼统说明 | 完全没有 |
-
 ---
 
 ## E.12 常见反模式的修复工作坊
@@ -403,8 +394,8 @@ def diagnose(prompt: str) -> list[str]:
 ✗ 讨论非业务话题
 
 【处理不确定情况】
-如果不清楚用户的问题，请说："我需要更多信息...才能帮助你"
-如果找不到答案，请说："我来帮你联系我们的专家"
+如果不清楚用户的问题，请问："您想了解哪款产品，或订单的哪方面问题？"
+如果找不到答案，请说："这个问题我暂时查不到，我为您转接人工客服。"
 </system>
 ```
 
@@ -415,7 +406,7 @@ def diagnose(prompt: str) -> list[str]:
 | `diagnose` 命中项 | 3 | 0 |
 | 回答长度 | 未规定 | 100 字以内 |
 | 操作范围 | 未规定 | 列明可行与不可行的操作 |
-| 无法回答时 | 未规定 | 追问或转交专家 |
+| 无法回答时 | 未规定 | 追问或转接人工客服 |
 | 用户输入 | 混在系统规则中 | 由 `user` 消息传入 |
 
 修复是否有效，仍要用同一组客服问题比较两个版本的回答。
@@ -444,11 +435,4 @@ def diagnose(prompt: str) -> list[str]:
 
 ## 总结
 
-反模式不只是“坏的做法”，也是学习的机会：理解某些模式为什么失败，有助于设计出更好的提示词。
-
-关键要点：
-1. **简洁优于冗长**：信息密度比措辞数量更重要
-2. **正向优于负向**：告诉模型做什么，而不是不做什么
-3. **分解优于堆积**：复杂任务需要链式处理
-4. **清晰优于隐含**：明确标记数据和指令的边界
-5. **持续测试优于一次性设计**：提示词需要不断优化
+多数反模式来自同一个原因：开发者以为模型已经理解了没有写明的内容。检测脚本只能提示哪里值得复查，改动是否有效，要用固定的测试集比较。

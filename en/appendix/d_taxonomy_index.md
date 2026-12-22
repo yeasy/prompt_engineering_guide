@@ -1,39 +1,34 @@
 # Appendix D: Index of Prompting Techniques by Category
 
-Several years of rapid development in prompt engineering have produced a wide range of techniques and methods. A clear taxonomy helps readers understand and apply them. Drawing on the recent survey by [Sahoo et al. (2024)](https://arxiv.org/abs/2402.07927), this appendix presents a systematic classification of prompting techniques for large language models.
+This appendix groups prompting techniques into four categories by purpose. It explains what problem each category solves and what it costs, with links to the relevant chapters. For help choosing a technique for a specific task, see [Appendix F](f_decision_tree.md).
 
 ## D.1 Why a Taxonomy Matters
 
-The proliferation of techniques such as *CoT*, *ReAct*, and *RAG* can confuse beginners. A taxonomy helps readers:
+There are many techniques, but they address only a few kinds of problems: an unclear task, faulty reasoning, missing information or capabilities, and inconsistent results. If you identify the problem first and then choose from the matching category, you can avoid piling on techniques blindly.
 
-1.  **See the big picture** by understanding how techniques relate to and differ from one another.
-2.  **Choose a technique** by matching the category to the task requirements.
-3.  **Learn systematically** by following a clear sequence as they develop each skill.
+Surveys classify techniques in different ways. [Sahoo et al.](https://arxiv.org/abs/2402.07927) group them by application area, such as reasoning and logic, reducing hallucination, and code generation and execution. [*The Prompt Report*](https://arxiv.org/abs/2406.06608) sorts 58 text-based techniques into six major categories, including zero-shot, few-shot, thought generation, decomposition, ensembling, and self-criticism. This book regroups them to make selection easier and adds RAG and tool use.
 
 ## D.2 A Map of Prompting Techniques
-
-Prompting techniques can be classified along three main dimensions: **interaction paradigms**, **application strategies**, and **execution mechanisms**.
 
 ```mermaid
 mindmap
   root((Taxonomy of<br/>Prompting Techniques))
-    Interaction Paradigms
+    Basic Interaction
       Zero-Shot
+      One-Shot
       Few-Shot
-      Chain-of-Thought
-    Application Strategies
+    Reasoning
+      Chain of Thought
+      Tree of Thoughts
       Decomposition
-        Task Decomposition
-        Step-by-Step Reasoning
-      Ensemble
-        Self-Consistency
-        Voting Across Multiple Paths
-      Augmentation
-        Retrieval-Augmented Generation RAG
-        Tool Use
-    Execution Mechanisms
-      Code Generation PAL
+    External Capabilities
+      Retrieval-Augmented Generation
+      Tool Use
+      Code Execution
+    Reliability
+      Self-Consistency
       Self-Correction
+      Verification Chain
 ```
 
 *Figure D-1: Taxonomy of Prompt Engineering Techniques*
@@ -42,94 +37,64 @@ mindmap
 
 ### D.3.1 Basic Interaction Paradigms
 
-These basic forms of prompting determine how the model learns from examples.
+These techniques determine whether you provide examples, and how many.
 
 | Paradigm | Definition | Typical Use Cases | Strengths | Limitations |
 |------|------|----------|------|------|
-| **[Zero-Shot](../05_few_shot/5.1_zero_shot_few_shot.md)** | Ask directly without examples | General question answering, translation, summarization | Simple and fast, with low token costs | Inconsistent results on complex tasks |
-| **One-Shot** | Provide a single example | Format conversion, simple classification | Balances performance and cost | Results depend heavily on the example |
-| **[Few-Shot](../05_few_shot/5.1_zero_shot_few_shot.md)** | Provide 2–6 examples | Complex classification, information extraction | Greater control over results and consistent formatting | Takes up space in the context window |
+| **[Zero-shot](../05_few_shot/5.1_zero_shot_few_shot.md)** | Instructions only, no examples | General question answering, translation, summarization | Simple; uses few tokens | Inconsistent when the format or criteria are hard to describe |
+| **One-shot** | One example | Format conversion | Uses few tokens and shows the format | The single example strongly affects the results |
+| **[Few-shot](../05_few_shot/5.2_example_design.md)** | A few examples; start with 3–5 | Complex classification, information extraction | Shows boundaries; more consistent format | Takes up context; wrong examples mislead the model |
 
-For sufficiently standardized tasks such as translation, try zero-shot prompting first. If the task requires a specific output format or special handling of edge cases, gradually increase the number of examples. See [Chapter 5](../05_few_shot/README.md).
+Try zero-shot first, and add examples if the results fall short. See [Chapter 5](../05_few_shot/README.md).
 
 ### D.3.2 Reasoning Enhancement Strategies
 
-For complex tasks that require logical reasoning, these strategies guide the model to show its reasoning process.
+These techniques have the model write out or search through intermediate steps. Use them when the answer can't be reached in one step.
 
-| Strategy | Core Mechanism | Best Use Cases | Example Prompt |
+| Strategy | Core Mechanism | Use Cases | How to Implement It |
 |------|----------|----------|-----------|
-| **[Chain-of-Thought](../06_chain_of_thought/6.1_cot_principles.md)** | Show intermediate steps explicitly | Mathematical calculations, logical reasoning | “Let’s think step by step.” |
-| **[Tree-of-Thought](../06_chain_of_thought/6.4_tree_of_thought.md)** | Explore multiple reasoning paths | Creative problems, planning tasks | “List 3 possible approaches.” |
-| **Decomposition** | Break a large problem into subproblems | Complex workflows, multistep tasks | “First... then... finally...” |
+| **[Chain of thought](../06_chain_of_thought/6.1_cot_principles.md)** | Write intermediate steps before the answer | Math, logical reasoning | The phrase “Let's think step by step,” or examples that include reasoning |
+| **[Tree of thoughts](../06_chain_of_thought/6.4_tree_of_thought.md)** | Generate several intermediate states, evaluate them, then expand or backtrack | Planning and puzzles that require exploration | A program controls the search and calls the model many times |
+| **[Decomposition](../07_prompt_chaining/7.1_task_decomposition.md)** | Split a large task into smaller ones run in sequence | Multistep workflows | A prompt chain, with each step checked separately |
 
-These strategies all **make implicit reasoning explicit**. Research suggests that chain-of-thought prompting primarily benefits language models with roughly 100B parameters or more. The size of the improvement varies by task. For example, in experiments by [Wei et al. 2022](https://arxiv.org/abs/2201.11903), PaLM 540B’s accuracy on GSM8K rose from 17.9% to 56.9%. See [Chapter 6](../06_chain_of_thought/README.md) and [Chapter 7](../07_prompt_chaining/README.md).
+The effect of chain-of-thought prompting depends on the model and the task. In their 2022 experiments, [Wei et al.](https://arxiv.org/abs/2201.11903) found that only models with roughly 100 billion parameters or more benefited clearly. PaLM 540B's accuracy on GSM8K math problems rose from 17.9% to 56.9%. Reasoning models reason on their own and usually don't need such prompts; see [Section 6.5](../06_chain_of_thought/6.5_reasoning_models.md).
 
 ### D.3.3 Extending Capabilities with External Resources
 
-These techniques address limits in a model’s knowledge and capabilities by giving it access to real-time information and the means to perform specific actions.
+These techniques give the model information it doesn't have or let it carry out operations.
 
-| Technique | Problem Addressed | How It Works | Typical Tools |
+| Technique | Problem Addressed | How It Works | Common Components |
 |------|-----------|----------|----------|
-| **[RAG](../09_rag/9.1_rag_principles.md)** | Knowledge cutoff, lack of access to private data | Retrieve relevant documents and add them to the context | Vector databases, embedding models |
-| **[Tool Use](../08_react_tools/README.md)** | Inability to perform calculations or take actions | Call external APIs to perform tasks | Search engines, calculators, code interpreters |
-| **Code Execution** | Complex calculations, data processing | Generate and execute code | Python sandboxes, Jupyter |
+| **[RAG](../09_rag/9.1_rag_principles.md)** | Missing current or private information | Retrieve relevant documents and add them to the context | Vector database, embedding model |
+| **[Tool use](../08_react_tools/8.2_function_calling.md)** | Can't query systems or carry out operations | The model generates a call request, and a program executes it | Search APIs, business APIs |
+| **Code execution** | Imprecise calculation, large amounts of data | The model writes code, which runs in an isolated environment | Python sandbox |
 
-Choose a technique based on what the task requires:
-- Current information or private knowledge → RAG ([Chapter 9](../09_rag/README.md))
-- Precise calculations or external actions → Tool Use ([Chapter 8](../08_react_tools/README.md))
-- Complex data processing → Code Execution ([Chapter 8](../08_react_tools/README.md))
+If a tool has write access, the program must validate its arguments, and a person must approve high-risk operations (human-in-the-loop, or HITL). See [Section 8.4](../08_react_tools/8.4_agent_prompts.md).
 
 ### D.3.4 Ensemble Strategies for Reliability
 
-These strategies improve output consistency and accuracy through verification across multiple paths and self-review.
+These techniques use repeated sampling or extra checks to limit the impact of a single bad output, at the price of higher cost and latency.
 
-| Strategy | Core Idea | Use Cases | Cost Considerations |
+| Strategy | Core Idea | Use Cases | Costs and Limitations |
 |------|----------|----------|----------|
-| **[Self-Consistency](../06_chain_of_thought/6.3_self_consistency.md)** | Sample multiple times and take a majority vote | Math problems, logical reasoning | Requires multiple API calls |
-| **Self-Correction** | Review and correct the output after generation | Code generation, fact-checking | Adds a round of conversation |
-| **Verification Chain** | Use independent verification steps | Critical business decisions | Requires designing verification logic |
+| **[Self-consistency](../06_chain_of_thought/6.3_self_consistency.md)** | Sample several times and vote on the answer | Reasoning problems with a single, easily compared answer | Cost grows with the number of samples; the majority can be wrong |
+| **[Self-correction](../06_chain_of_thought/6.4_tree_of_thought.md)** | Revise a draft based on feedback | Tasks with tests or checks to draw on, such as code | Accuracy may drop without external feedback |
+| **[Verification chain](../07_prompt_chaining/7.2_chaining_patterns.md)** | Use a separate step to check whether the output passes | Extraction and generation with clear criteria | Adds at least one call; criteria must be written in advance |
 
-These strategies all **use redundancy to improve reliability instead of relying on a single output**. See [Chapter 6](../06_chain_of_thought/README.md) and [Chapter 7](../07_prompt_chaining/README.md).
+If a program can check something, such as the format, a calculation, or whether a citation exists, let the program do it.
 
 ## D.4 Decision Process for Choosing a Technique
 
-Use the following process to choose a technique for a specific task:
-
-```mermaid
-flowchart TD
-    Start["Begin task analysis"] --> Q1{"Is current or private knowledge required?"}
-    Q1 -->|Yes| RAG["Use RAG"]
-    Q1 -->|No| Q2{"Does the task require specific actions?"}
-    Q2 -->|Yes| Tool["Use tools"]
-    Q2 -->|No| Q3{"Is multistep reasoning required?"}
-    Q3 -->|Yes| CoT["Use chain-of-thought prompting"]
-    Q3 -->|No| Q4{"Are there strict output format requirements?"}
-    Q4 -->|Yes| FewShot["Use few-shot prompting"]
-    Q4 -->|No| ZeroShot["Use zero-shot prompting"]
-
-    RAG --> Q5{"Is high reliability required?"}
-    Tool --> Q5
-    CoT --> Q5
-    FewShot --> Q5
-    ZeroShot --> Q5
-
-    Q5 -->|Yes| Ensemble["Add consistency checks"]
-    Q5 -->|No| Done["Complete the design"]
-    Ensemble --> Done
-```
-
-*Figure D-2: Decision Process for Choosing a Prompting Technique*
+[Appendix F](f_decision_tree.md) contains a decision tree, recommended approaches for common tasks, and advice on what to do when accuracy, cost, or latency misses the target.
 
 ## D.5 How the Book’s Structure Maps to the Taxonomy
 
-The chapters follow a general progression from basic to advanced topics:
-
-- **Fundamentals (Chapters 1–4)** cover the role of prompt engineering, model fundamentals, basic prompt structure, and design principles.
-- **Techniques (Chapters 5–7)** examine few-shot prompting, chain-of-thought prompting, and other reasoning enhancement strategies in depth.
-- **Applications (Chapters 8–11)** explore tool use, RAG, multimodal techniques, and other ways to extend model capabilities, along with security and reliability.
-- **Advanced Topics (Chapters 12–14)** focus on automation, platform differences, and future integration strategies.
+- **Fundamentals (Chapters 1–4)**: The role of prompts, model basics, basic structure, and design principles.
+- **Core techniques (Chapters 5–7)**: Few-shot prompting, reasoning, and prompt chains, corresponding to D.3.1, D.3.2, and D.3.4.
+- **Advanced applications (Chapters 8–11)**: Tools, RAG, and multimodal prompting, corresponding to D.3.3, along with safety and reliability.
+- **Advanced topics and outlook (Chapters 12–14)**: Automation and evaluation, platform differences, context engineering, and multiple agents.
 
 ### Discussion
 
-1. Use the taxonomy above to analyze a requirement you recently encountered in an AI application. Which technical approach should you choose?
-2. If your budget allowed you to study only one category in depth, would you prioritize reasoning enhancement or extending capabilities with external resources? Why?
+1. Think of the last time a model gave you a wrong answer. Which of the problems in D.1 was it, and which category of techniques would you choose from?
+2. If a task lacks information and is also prone to reasoning errors, which would you fix first, and how would you verify the fix?

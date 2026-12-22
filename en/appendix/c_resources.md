@@ -1,221 +1,133 @@
 # Appendix C: Resources, Tools, and References
 
-This appendix collects key papers, official documentation, and notable open-source repositories cited throughout the book. It also recommends learning resources and practical tools for further study of prompt engineering.
+This appendix lists official documentation, major papers, and common tools. Products and links change quickly, so check the official websites before use.
 
 ## C.1 Official Guides and Documentation
 
 ### C.1.1 OpenAI
 
-**[Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering)**
-OpenAI’s official guide to prompt engineering, with practical techniques and best practices.
-
-**[Prompting Best Practices](https://developers.openai.com/api/docs/guides/prompt-engineering)**
-Best practices for prompting GPT models.
-
-**[OpenAI Cookbook](https://developers.openai.com/cookbook)**
-OpenAI’s official open-source repository of code examples.
+- **[Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering)**: OpenAI's official prompting guide.
+- **[OpenAI Cookbook](https://developers.openai.com/cookbook)**: Official sample code.
 
 ### C.1.2 Anthropic
 
-**[Anthropic's Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)**
-Anthropic’s official interactive tutorial, with 9 chapters and exercises that progress from basic prompt structure to complex prompts. It was written for Claude 3-era models and is no longer maintained. Where it differs from the best practices below, follow the latter.
-
-**[Claude Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**
-Anthropic’s official collection of prompting best practices and examples. The former standalone Prompt Library page is now part of this page.
+- **[Claude Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**: Official best practices and examples.
+- **[Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)**: An official interactive tutorial with nine chapters and exercises. It was written for Claude 3 models and is no longer maintained. Where it differs from the best practices, follow the best practices.
 
 ### C.1.3 Google
 
-**[Gemini Prompting Guide](https://ai.google.dev/gemini-api/docs/prompting-strategies)**
-A guide to designing prompts for Gemini models, with a focus on long contexts and multimodal inputs.
+- **[Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies)**: A prompt design guide for the Gemini API.
 
 ## C.2 Key References and Research Papers
 
 ### C.2.1 Foundational Papers and Surveys
 
-**[Attention Is All You Need](https://arxiv.org/abs/1706.03762)**
-Vaswani et al., 2017 - The paper that introduced the Transformer architecture.
-
-**[Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)**
-Brown et al., 2020 - The paper that introduced GPT-3 and established that large language models can perform a wide range of tasks with just a few examples and no parameter updates.
-
-**[A Systematic Survey of Prompt Engineering in Large Language Models](https://arxiv.org/abs/2402.07927)**
-Sahoo et al., 2024 - A comprehensive survey of prompt engineering techniques, covering taxonomies and application areas.
-
-**[Unleashing the Potential of Prompt Engineering for Large Language Models](https://arxiv.org/abs/2310.14735)**
-Chen et al., 2023 - A comprehensive survey of prompt engineering covering basic and advanced prompting techniques, multimodal prompting, security, and evaluation methods.
-
-**[The Prompt Report: A Systematic Survey of Prompt Engineering Techniques](https://arxiv.org/abs/2406.06608)**
-Schulhoff et al., 2024 - The most comprehensive survey of prompt engineering to date, covering 58 LLM techniques, 40 multimodal techniques, and 33 standard terms.
+- **[Attention Is All You Need](https://arxiv.org/abs/1706.03762)** (Vaswani et al., 2017): Introduced the Transformer architecture.
+- **[Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)** (Brown et al., 2020): The GPT-3 paper, which showed that a model can perform many tasks from examples in the prompt without updating its parameters.
+- **[A Systematic Survey of Prompt Engineering in Large Language Models: Techniques and Applications](https://arxiv.org/abs/2402.07927)** (Sahoo et al., 2024): Organizes prompting techniques by application area.
+- **[Unleashing the Potential of Prompt Engineering for Large Language Models](https://arxiv.org/abs/2310.14735)** (Chen et al., 2023): Reviews basic and advanced prompting techniques, multimodal prompting, and security.
+- **[The Prompt Report: A Systematic Survey of Prompt Engineering Techniques](https://arxiv.org/abs/2406.06608)** (Schulhoff et al., 2024): Catalogs 33 terms, 58 text-based prompting techniques, and 40 techniques for other modalities.
 
 ### C.2.2 Reasoning and Chain-of-Thought
 
-**[Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)**
-Wei et al., 2022 - Google Brain’s introduction of CoT, one of the most significant milestones in prompt engineering.
-
-**[Self-Consistency Improves Chain of Thought Reasoning](https://arxiv.org/abs/2203.11171)**
-Wang et al., 2022 - Introduced a self-consistency mechanism based on sampling multiple reasoning paths and taking a majority vote.
-
-**[Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601)**
-Yao et al., 2023 - Extended CoT to tree search for highly complex tasks.
+- **[Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903)** (Wei et al., 2022): Introduced chain-of-thought prompting.
+- **[Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171)** (Wang et al., 2022): Introduced self-consistency, which takes a majority vote over several samples.
+- **[Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601)** (Yao et al., 2023): Extended chain of thought to tree search for tasks that require exploration and backtracking.
 
 ### C.2.3 Tool Calling and Agents
 
-**[ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)**
-Yao et al., 2022 - Introduced the Thought-Action-Observation paradigm.
+- **[ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)** (Yao et al., 2022): Introduced a method that alternates between reasoning and action.
 
 ### C.2.4 Automation and Evaluation
 
-**[Large Language Models Are Human-Level Prompt Engineers](https://arxiv.org/abs/2211.01910)**
-Zhou et al., 2022 - The paper that introduced APE (Automatic Prompt Engineer).
+- **[Large Language Models Are Human-Level Prompt Engineers](https://arxiv.org/abs/2211.01910)** (Zhou et al., 2022): Introduced APE (Automatic Prompt Engineer), which uses a model to generate and select instructions.
 
 ### C.2.5 Retrieval-Augmented Generation
 
-**[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)**
-Lewis et al., 2020 - The original RAG paper.
+- **[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401)** (Lewis et al., 2020): The original RAG paper.
 
 ## C.3 Open-Source Frameworks and Development Tools
 
 ### C.3.1 Development Frameworks
 
-**[LangChain](https://github.com/langchain-ai/langchain)**
-Referenced throughout this book, LangChain is currently the most widely used LLM development framework. It offers extensive tooling and pipeline abstractions.
-Features include prompt template management, chained calls, agent development, and numerous integrations.
-
-**[LlamaIndex](https://github.com/run-llama/llama_index)**
-A framework focused on data ingestion and RAG.
-Features include connectors for multiple data sources, flexible index structures, and query engines.
-
-**[DSPy](https://github.com/stanfordnlp/dspy)**
-A Stanford University framework that automatically compiles and optimizes model prompts. It uses code and evaluation metrics in place of long, hand-written prompts.
-
-**[AutoGen](https://github.com/microsoft/autogen)**
-Microsoft’s framework for multi-agent collaboration.
-Features include conversational collaboration between agents, human-agent collaboration, and code execution.
-
-**[CrewAI](https://github.com/crewAIInc/crewAI)**
-A lightweight framework for coordinating teams of agents.
+- **[LangChain](https://github.com/langchain-ai/langchain)**: A framework for building agents and LLM applications, with integrations for many models and tools. [LangGraph](https://github.com/langchain-ai/langgraph) orchestrates stateful workflows.
+- **[LlamaIndex](https://github.com/run-llama/llama_index)**: A framework for data ingestion and RAG, with data connectors, indexes, and query engines.
+- **[DSPy](https://github.com/stanfordnlp/dspy)**: A framework started at Stanford University. You declare tasks in code, and it optimizes the prompts based on evaluation metrics.
+- **[Microsoft Agent Framework](https://github.com/microsoft/agent-framework)**: Microsoft's framework for agents and multi-agent systems. It is the successor to AutoGen, which is no longer maintained.
+- **[CrewAI](https://github.com/crewAIInc/crewAI)**: A framework that organizes multiple agents by role and task.
 
 ### C.3.2 Testing and Evaluation Tools
 
-**[Promptfoo](https://github.com/promptfoo/promptfoo)**
-A popular open-source tool for testing and evaluating prompts and checking consistency across versions. It supports LLM-as-a-judge evaluation.
+- **[Promptfoo](https://github.com/promptfoo/promptfoo)**: An open-source tool for prompt evaluation and red teaming. Test cases are defined in configuration files, and models can serve as judges.
+- **[LangSmith](https://www.langchain.com/langsmith/observability)**: LangChain's platform for tracing, monitoring, and evaluation.
+- **[PromptLayer](https://www.promptlayer.com/)**: A platform for prompt versioning, request logs, and evaluation.
 
-**[PromptLayer](https://promptlayer.com/)**
-A platform for prompt version control and monitoring.
-Features include API call logging, prompt version management, and performance analysis.
-
-**[LangSmith](https://www.langchain.com/langsmith/observability)**
-LangChain’s official debugging and monitoring tool.
+For how to compare and choose these tools, see [Section 12.3.8](../12_automated_pe/12.3_1_evaluation_tools.md).
 
 ### C.3.3 Vector Databases
 
-**Pinecone**: A managed vector database service.
-**Weaviate**: An open-source vector search engine.
-**Chroma**: A lightweight, embedded vector database.
-**Qdrant**: A high-performance vector similarity search engine.
+- **[Pinecone](https://www.pinecone.io/)**: A managed service.
+- **[Weaviate](https://weaviate.io/)** and **[Qdrant](https://qdrant.tech/)**: Open source, available for self-hosting or as managed services.
+- **[Chroma](https://www.trychroma.com/)**: Open source, can run embedded in an application, and works well for prototypes.
+- **[pgvector](https://github.com/pgvector/pgvector)**: A PostgreSQL extension for systems that already use PostgreSQL.
 
 ### C.3.4 Other Projects
 
-**[Awesome Prompt Engineering](https://github.com/promptslab/Awesome-Prompt-Engineering)**
-An extensive, community-maintained list of prompt engineering resources.
-
-**[awesome-chatgpt-prompts](https://github.com/f/prompts.chat)**
-A curated collection of ChatGPT prompts.
+- **[Awesome Prompt Engineering](https://github.com/promptslab/Awesome-Prompt-Engineering)**: A community-maintained list of learning resources.
+- **[prompts.chat](https://github.com/f/prompts.chat)**: A community collection of prompts, formerly Awesome ChatGPT Prompts.
 
 ## C.4 Platforms and Testing Tools
 
 ### C.4.1 Prompt Testing
 
-**[OpenAI Playground](https://platform.openai.com/playground)**
-OpenAI’s official interactive testing environment.
-
-**[Anthropic Console](https://platform.claude.com/)**
-A console for testing Claude.
-
-**[Google AI Studio](https://aistudio.google.com/)**
-Google’s platform for developing multimodal prompts and testing APIs.
+- **[OpenAI Playground](https://platform.openai.com/playground)**: Test OpenAI models.
+- **[Claude Console](https://platform.claude.com/)**: Test Claude models and manage API keys.
+- **[Google AI Studio](https://aistudio.google.com/)**: Test Gemini models, including multimodal input.
 
 ### C.4.2 Token Counting
 
-**[OpenAI Tokenizer](https://platform.openai.com/tokenizer)**
-A visual tool for exploring tokenization.
+The [OpenAI Tokenizer](https://platform.openai.com/tokenizer) shows on a web page how text is split into tokens. In code, you can use [tiktoken](https://github.com/openai/tiktoken):
 
-**tiktoken (Python Library)**
 ```python
-# If not installed, run pip install tiktoken first
+# If tiktoken is not installed, run: pip install tiktoken
 import tiktoken
 
-encoding = tiktoken.get_encoding("cl100k_base")
+# GPT-4o through GPT-5 use o200k_base; GPT-4 and GPT-3.5 use cl100k_base
+encoding = tiktoken.get_encoding("o200k_base")
 tokens = encoding.encode("your text")
-print(tokens)
+print(len(tokens))
 ```
+
+tiktoken doesn't list the GPT-6 series, and it doesn't support other models such as Claude and Gemini. For these, use each provider's token counting API; see [Section 2.4.2](../02_llm_basics/2.4_context_window.md).
 
 ### C.4.3 Prompt Optimization
 
-**[PromptPerfect](https://promptperfect.jina.ai/)**
-An AI-powered prompt optimization tool.
-
-**Prompt Generator**
-Various online tools for generating prompts.
+For how to use prompt optimization tools, see [Section 12.2](../12_automated_pe/12.2_optimization_tools.md).
 
 ## C.5 Further Learning Resources
 
 ### C.5.1 Online Courses
 
-**DeepLearning.AI - ChatGPT Prompt Engineering for Developers**
-A free course jointly developed by OpenAI and DeepLearning.AI.
-
-**[Prompt Engineering Guide (DAIR.AI)](https://www.promptingguide.ai/)**
-A comprehensive guide to prompt engineering covering a wide range of techniques.
+- **[ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng)**: An introductory course from DeepLearning.AI and OpenAI.
+- **[Prompt Engineering Guide](https://www.promptingguide.ai/)**: A guide to prompting techniques maintained by DAIR.AI.
 
 ### C.5.2 Blogs and Communities
 
-**[Lil'Log (Lilian Weng)](https://lilianweng.github.io/)**
-An accessible, in-depth technical blog by former OpenAI researcher Lilian Weng, who left OpenAI in November 2024 and later cofounded Thinking Machines Lab.
-
-**Reddit - r/PromptEngineering**
-A prompt engineering community for sharing experiences and discussing techniques.
-
-**Discord - LangChain**
-LangChain’s official Discord server, home to an active developer community.
+- **[Lil'Log](https://lilianweng.github.io/)**: Lilian Weng's technical blog, with in-depth surveys of agents, prompt engineering, and other topics.
+- **[r/PromptEngineering](https://www.reddit.com/r/PromptEngineering/)**: A prompt engineering community on Reddit.
+- **[LangChain Forum](https://forum.langchain.com/)**: LangChain's official forum.
 
 ### C.5.3 Datasets and Benchmarks
 
-**MMLU (Massive Multitask Language Understanding)**: A benchmark dataset for evaluating language understanding across multiple tasks.
-**HumanEval**: A dataset for evaluating code generation.
-**GSM8K**: A dataset for evaluating mathematical reasoning.
-**SuperGLUE**: A collection of natural language understanding tasks.
+- **[MMLU](https://arxiv.org/abs/2009.03300)**: 57 multiple-choice tasks covering subjects such as math, history, and law.
+- **[HumanEval](https://github.com/openai/human-eval)**: A set of Python programming problems graded by unit tests.
+- **[GSM8K](https://github.com/openai/grade-school-math)**: Grade-school math word problems that test multistep reasoning.
+- **[SuperGLUE](https://arxiv.org/abs/1905.00537)**: A set of natural language understanding tasks.
+
+These benchmarks have been public for years. Their questions may have entered training data, and newer models often score too high for the results to set them apart. They are useful for understanding papers, but don't choose a model based on them alone.
 
 ### C.5.4 Keeping Up to Date
 
-**News Roundups:**
-- [AI Weekly](https://www.aiweekly.co/)
-- [The Batch](https://www.deeplearning.ai/the-batch/)
-
-**Latest Research Papers:**
-- arXiv.org (cs.CL, cs.AI)
-- Papers with Code
-
-**Notable Accounts:**
-- @OpenAI, @AnthropicAI, @GoogleAI
-- @omarsar0 (founder of DAIR.AI)
-- @lilianweng (former OpenAI researcher and cofounder of Thinking Machines Lab)
-
-**YouTube Channels:**
-- Andrej Karpathy
-- Two Minute Papers
-- AI Explained
-
----
-
-## How to Use These Resources
-
-1. **Start with the official documentation** to build a solid foundation.
-2. **Practice** by testing ideas in the Playground.
-3. **Join the community** to learn from others’ experiences.
-4. **Follow new developments** to keep up with the latest research and techniques.
-5. **Build projects** to deepen your understanding through practical applications.
-
----
-
-*Note: Links and recommendations are updated as part of ongoing maintenance of the book. See Appendix H for the most recent verification date. Check for the latest versions when you visit.*
+- **Papers**: The cs.CL and cs.AI categories on arXiv. [Hugging Face Papers](https://huggingface.co/papers/trending) lists recent papers by popularity.
+- **News**: [The Batch](https://www.deeplearning.ai/the-batch/) and [AI Weekly](https://aiweekly.co/).
+- **Video**: [Andrej Karpathy's](https://www.youtube.com/@AndrejKarpathy) channel, for understanding how large language models work.

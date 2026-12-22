@@ -1,6 +1,6 @@
 # Appendix E (Extended): An In-Depth Look at Prompt Anti-Patterns
 
-This supplement builds on the introduction to anti-patterns in Appendix E. It examines their underlying causes and provides checklists to help you spot and avoid them early in prompt design.
+This supplement analyzes the causes of the anti-patterns in [Appendix E](e_anti_patterns.md) and provides detection scripts and checklists.
 
 ---
 
@@ -132,26 +132,26 @@ A typical example is “Please read these 10 financial reports, translate them i
 
 #### Task Complexity Analysis
 
-This script identifies the task type of each sentence and makes a recommendation based on the number of tasks:
+This script splits the prompt at punctuation marks, identifies the task type of each part, and makes a recommendation based on the number of tasks:
 
 ```python
 import re
 
 TASK_WORDS = {
     "convert": ("translate", "convert", "rewrite"),
-    "summarize": ("summary", "summarize"),
+    "summarize": ("summary", "summaries", "summarize"),
     "analyze": ("analyze", "assess", "evaluate", "score"),
-    "generate": ("web page", "chart", "report page"),
+    "generate": ("web page", "html", "chart", "report page"),
 }
 
 
 def split_tasks(prompt: str) -> list[tuple[str, str]]:
-    """Identify tasks sentence by sentence and return (type, sentence) pairs."""
+    """Split at punctuation, identify the task in each part, and return (type, text) pairs."""
     tasks = []
-    for sentence in re.split(r"[.;\n]+", prompt):
+    for clause in re.split(r"[,.;\n]+", prompt):
         for kind, words in TASK_WORDS.items():
-            if any(word in sentence.lower() for word in words):
-                tasks.append((kind, sentence.strip()))
+            if any(word in clause.lower() for word in words):
+                tasks.append((kind, clause.strip()))
                 break
     return tasks
 
@@ -172,8 +172,8 @@ Also assess and score the sentiment of each report.
 Finally, compile the results into an HTML web page with a bar chart."""
 
 print(recommend(god_prompt))
-for step, (kind, sentence) in enumerate(split_tasks(god_prompt), 1):
-    print(f"Step {step} ({kind}): {sentence}")
+for step, (kind, clause) in enumerate(split_tasks(god_prompt), 1):
+    print(f"Step {step} ({kind}): {clause}")
 ```
 
 The output is:
@@ -181,9 +181,9 @@ The output is:
 ```text
 Use a prompt chain
 Step 1 (convert): Then translate them into Chinese
-Step 2 (summarize): Next, write a 200-character summary of each report
+Step 2 (summarize): write a 200-character summary of each report
 Step 3 (analyze): Also assess and score the sentiment of each report
-Step 4 (generate): Finally, compile the results into an HTML web page with a bar chart
+Step 4 (generate): compile the results into an HTML web page with a bar chart
 ```
 
 #### Fix: Prompt Chaining
@@ -219,7 +219,7 @@ Return only JSON:
     }
 ```
 
-Call this function for each of the 10 reports, then use ordinary code to fill an HTML template with the results. You can check the output of every step separately, and if one fails, you need to redo only that step.
+Call this function for each of the 10 reports, then use ordinary code to fill an HTML template with the results. You can check the output of every step separately, and if one fails, you need to redo only that step. `json.loads` catches only syntax errors. A program still needs to check that all fields are present and that the score is between 1 and 5, or you can use [structured output](../03_prompt_structure/3.5_structured_output.md).
 
 ---
 
@@ -255,7 +255,10 @@ def check_rigid_formatting(prompt: str) -> bool:
 This function checks whether the prompt says what to do when the model can't answer:
 
 ```python
-ESCAPE_WORDS = ("can't find", "not found", "don't know", "uncertain", "unclear", "unable to", "null")
+ESCAPE_WORDS = (
+    "if no ", "no answer", "do not contain", "not enough", "can't find", "not found",
+    "don't know", "uncertain", "unclear", "unable to", "null",
+)
 
 
 def check_escape_hatch(prompt: str) -> bool:
@@ -331,15 +334,6 @@ A match means the prompt deserves a second look, not that it is necessarily wron
 - [ ] Have you checked formatting consistency?
 - [ ] Have you calculated the success rate?
 
-### Prompt Health Scoring Rubric
-
-| Metric | Excellent | Good | Needs improvement | Poor |
-|------|------|------|--------|-----|
-| Conciseness | No redundancy | Minimal redundancy | Noticeable redundancy | Severe redundancy |
-| Clarity of instructions | Clear in one sentence | Requires two readings | Requires several readings | Impossible to understand |
-| Formatting | Uses a standard format | Format is clear | Format is vague | No format |
-| Fault tolerance | Handles all major exceptions | Handles some exceptions | General statement only | None |
-
 ---
 
 ## E.12 Workshop: Fixing Common Anti-Patterns
@@ -404,8 +398,8 @@ Answer user questions about products, prices, shipping, and returns.
 ✗ Discuss topics unrelated to the business
 
 [Handling uncertainty]
-If the user's question is unclear, say: "I need more information... before I can help you."
-If you can't find the answer, say: "Let me put you in touch with one of our specialists."
+If the user's question is unclear, ask: "Which product, or which part of your order, would you like to know about?"
+If you can't find the answer, say: "I can't find that information right now. I'll transfer you to a representative."
 </system>
 ```
 
@@ -416,7 +410,7 @@ If you can't find the answer, say: "Let me put you in touch with one of our spec
 | Problems flagged by `diagnose` | 3 | 0 |
 | Answer length | Not specified | 60 words or fewer |
 | Scope of actions | Not specified | Allowed and prohibited actions listed |
-| When it can't answer | Not specified | Asks for more information or refers the user to a specialist |
+| When it can't answer | Not specified | Asks a clarifying question or transfers the user to a representative |
 | User input | Mixed into the system rules | Sent in a `user` message |
 
 To confirm that the revision works, compare the answers of both versions on the same set of customer questions.
@@ -445,11 +439,4 @@ When upgrading to a new model, work through these steps in order:
 
 ## Summary
 
-Anti-patterns offer a chance to learn from poor practices. Understanding why certain patterns fail helps you design better prompts.
-
-Key takeaways:
-1. **Favor brevity over length**: Information density matters more than word count.
-2. **Favor positive instructions over negative ones**: Tell the model what to do rather than what to avoid.
-3. **Break tasks down instead of piling them into one prompt**: Complex tasks require prompt chaining.
-4. **Make boundaries explicit**: Clearly mark where data and instructions begin and end.
-5. **Test continuously instead of designing prompts in one pass**: Prompts need ongoing refinement.
+Most anti-patterns share one cause: the developer assumes the model has understood something that was never written down. The detection scripts only point out what is worth reviewing. To find out whether a change helps, compare results on a fixed test set.

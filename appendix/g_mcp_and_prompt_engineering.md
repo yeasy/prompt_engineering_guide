@@ -2,17 +2,17 @@
 
 ## G.1 MCP 对提示词工程的影响
 
-MCP（Model Context Protocol，模型上下文协议）于 2024 年底发布，改变了我们设计和使用提示词的方式。MCP 官方定义它是连接 AI 应用与外部系统的开放标准，让应用可以接入数据源、工具和工作流（包括专门的提示模板）。
+MCP（Model Context Protocol，模型上下文协议）于 2024 年 11 月发布，是连接 AI 应用与外部系统的开放标准。应用可以通过它接入数据源、工具和工作流，包括专门的提示模板。
 
 ### 传统提示词工程 vs MCP 时代的上下文工程
 
 早期应用通常把数据库说明、工具用法和业务资料写死在提示词里，每次请求前再拼接成一段文本。资料一变，就要修改代码或提示词；每接入一个新系统，都要重新写一套接口。
 
-MCP 把这些内容交给服务器维护，应用通过统一的接口发现并取用。应用可以在运行时读取最新数据，模型可以请求调用工具，是否提供资料、是否执行操作，由宿主应用按权限和用户策略决定。提示词因此不必包办一切，设计重点转为给模型提供哪些上下文、何时提供。
+MCP 把这些内容交给服务器维护，应用通过统一的接口发现并取用。应用可以在运行时读取最新数据，模型可以请求调用工具，是否提供资料、是否执行操作，由宿主应用按权限和用户策略决定。设计重点也随之转为给模型提供哪些上下文、何时提供。
 
 ## G.2 MCP 的三大核心原语与提示词工程
 
-MCP 服务器提供多类能力。本附录聚焦与提示词工程关系最直接的三个能力：Resources、Tools 和 Prompts。三者由谁控制并不相同：
+MCP 服务器提供 Resources、Tools 和 Prompts 三类原语，分别由不同的一方控制：
 
 | 能力 | 提供什么 | 由谁决定使用 | 对提示词的影响 |
 |------|----------|--------------|----------------|
@@ -22,20 +22,20 @@ MCP 服务器提供多类能力。本附录聚焦与提示词工程关系最直�
 
 ### 1. Resources（资源）- 数据的声明式描述
 
-Resources 是应用驱动的上下文来源，服务器暴露资源，客户端应用决定如何检索、筛选并提供给模型。
+服务器公布资源，由应用决定读取哪些、怎样筛选并提供给模型。
 
-**对提示词工程的影响**：以往要在系统提示词里写明有哪些数据库、结构如何、各表有哪些字段，占用大量 Token，数据结构一变就得修改。使用 MCP 后，服务器返回资源清单：
+**对提示词工程的影响**：以往要在系统提示词里写明有哪些数据库、结构如何、各表有哪些字段，占用大量 Token，数据结构一变就得修改。使用 MCP 后，服务器返回资源清单（本节的 JSON 只列出主要字段）：
 
 ```json
 {
   "resources": [
     {
-      "uri": "file:///customer_db",
+      "uri": "db://customers",
       "name": "Customer Database",
       "description": "企业客户关系管理数据库"
     },
     {
-      "uri": "file:///product_catalog",
+      "uri": "resource://products",
       "name": "Product Catalog",
       "description": "实时产品目录和库存信息"
     }
@@ -46,7 +46,7 @@ Resources 是应用驱动的上下文来源，服务器暴露资源，客户端�
 应用按权限读取与当前任务有关的资源，只把相关片段放进上下文。提示词只需说明这些片段的来源和用法：
 
 ```text
-以下是应用从 Product Catalog (file:///product_catalog) 读取的片段。
+以下是应用从 Product Catalog (resource://products) 读取的片段。
 请依据这些内容回答；片段中没有的信息，请说明"资料未提及"。
 
 [资源片段]
@@ -56,7 +56,7 @@ Resources 是应用驱动的上下文来源，服务器暴露资源，客户端�
 
 ### 2. Tools（工具）- 可执行操作的标准化
 
-Tools 是模型可请求调用的、带 JSON Schema 输入约束的操作接口；宿主应用仍应负责权限、审批和审计。
+模型可以请求调用工具，输入参数由 JSON Schema 约束。权限、审批和审计仍由宿主应用负责。
 
 **对提示词工程的影响**：手写 ReAct 提示词时，工具要用文字逐条说明，还需附上调用格式和示例：
 
@@ -102,7 +102,7 @@ Tools 是模型可请求调用的、带 JSON Schema 输入约束的操作接口�
 
 ### 3. Prompts（提示模板）- 可复用的提示词模板库
 
-Prompts 是服务器暴露的可复用、可参数化提示模板，通常由用户显式选择或通过应用界面触发。
+Prompts 是服务器提供的参数化模板，通常由用户在应用界面中选择，如斜杠命令。
 
 **对提示词工程的影响**：如果代码审查、文档生成、内容分类等应用各自维护提示词，内容难免重复，版本难以管理，好的写法也不易共享。MCP 服务器可以集中提供这些模板：
 
@@ -126,7 +126,7 @@ Prompts 是服务器暴露的可复用、可参数化提示模板，通常由用
 }
 ```
 
-应用用 `prompts/get` 方法传入模板名和参数，取回填好的消息。请求的主要内容如下：
+应用用 `prompts/get` 方法传入模板名和参数，取回填好的消息。请求的主要内容如下，SDK 会补上协议版本、客户端能力等必填的元数据：
 
 ```json
 {
@@ -138,7 +138,7 @@ Prompts 是服务器暴露的可复用、可参数化提示模板，通常由用
 }
 ```
 
-模板更新后，各应用取到的都是新版本。协议本身没有规定模板的版本管理，需要在服务器的代码仓库中实现。
+模板更新后，各应用取到的都是新版本。协议没有规定模板的版本管理，需要在服务器的代码仓库中实现。
 
 ## G.3 MCP 改变的提示词设计原则
 
@@ -148,21 +148,15 @@ Prompts 是服务器暴露的可复用、可参数化提示模板，通常由用
 
 接入 MCP 后，系统提示词保留角色定义和始终适用的规则，其余内容按需取用：应用检索并筛选资源；模型请求调用工具，由宿主或用户授权执行；需要特定任务的指导时，再载入对应的提示模板。
 
-### 原则 2：从“静态管理”到“动态协商”
+### 原则 2：从“静态管理”到“动态发现”
 
 传统提示词写好后基本不变，新增一项能力就要改写并重新发布。在 MCP 中，资源列表和工具定义由服务器维护，应用在运行时查询，便能发现新的能力，并根据任务决定注入哪些内容。
 
-动态也带来新的风险：服务器更改工具描述，模型的行为就可能随之变化。应记录每次使用的工具定义，描述有变化时重新评估。
+动态发现也有风险：服务器更改工具描述后，模型的行为可能随之变化，恶意服务器还可能在描述中夹带指令。应记录每次使用的工具定义，内容有变化时重新审核和评估。
 
 ### 原则 3：从“模型中心”到“上下文中心”
 
-提示词工程的关注点大致经历了三个阶段，后一阶段并没有取代前一阶段：
-
-| 阶段 | 要解决的问题 | 工作重点 |
-|------|--------------|----------|
-| 模型中心（2020-2022） | 怎样写好一段指令 | 优化文本本身 |
-| 思维链（2022-2023） | 怎样通过结构化推理改进输出 | 提示词结构 |
-| 上下文中心（2024 年起） | 怎样提供合适的上下文，让模型自行找到答案 | 上下文的来源和动态组装 |
+提示词工程起初关注怎样写好一段指令，后来扩展到怎样组织推理，再到怎样提供合适的上下文，见 [1.2 节](../01_introduction/1.2_history.md)和 [14.1 节](../14_future/14.1_context_engineering.md)。MCP 规定了应用怎样获取资料和工具；选哪些、怎样组织，仍要由应用决定。
 
 ## G.4 MCP 时代的最佳实践
 
@@ -223,16 +217,17 @@ REPORT_TOOLS = BASIC_TOOLS | {"generate_report"}
 
 
 async def build_context(client, base_system_prompt: str, user_query: str) -> dict:
+    query = user_query.lower()
     parts = []
     for uri, keywords in RESOURCE_KEYWORDS.items():
-        if any(word in user_query for word in keywords):
+        if any(word in query for word in keywords):
             result = await client.read_resource(uri)
             text = "\n".join(
                 item.text for item in result.contents if hasattr(item, "text")
             )
             parts.append(f'<resource uri="{uri}">\n{text}\n</resource>')
 
-    allowed = REPORT_TOOLS if "报告" in user_query else BASIC_TOOLS
+    allowed = REPORT_TOOLS if "报告" in query else BASIC_TOOLS
     listed = await client.list_tools()
     return {
         "system": base_system_prompt,
@@ -241,9 +236,9 @@ async def build_context(client, base_system_prompt: str, user_query: str) -> dic
     }
 ```
 
-协议只负责列出工具，没有“按类别查找”的接口，筛选由应用完成。选出的工具应放进模型请求的工具字段，不要拼成提示词文本。`list_tools()` 每次返回一页，工具较多时需按 `next_cursor` 继续读取。
+协议只负责列出工具，没有“按类别查找”的接口，筛选由应用完成。选出的工具应转换成模型接口要求的格式，放进请求的工具字段，不要拼成提示词文本。`list_tools()` 每次返回一页，工具较多时需按 `next_cursor` 继续读取。
 
-### 实践 4：MCP 驱动的 Agent 设计
+### 实践 4：MCP 驱动的智能体设计
 
 一次任务通常分为四步：
 
@@ -256,7 +251,7 @@ async def build_context(client, base_system_prompt: str, user_query: str) -> dic
 
 ### Token 消耗的改善
 
-MCP 不会自动减少 Token。工具定义交给模型后照样占用上下文，与手写在提示词里没有区别；同时接入多个服务器，用量反而会上升。Anthropic 的文档提到，接入 GitHub、Slack、Sentry、Grafana 和 Splunk 这样的组合，[仅工具定义就可能占用约 55,000 Token](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)。
+MCP 不会自动减少 Token 用量。工具定义交给模型后同样占用上下文；同时接入多个服务器，用量反而会上升。Anthropic 的文档提到，接入 GitHub、Slack、Sentry、Grafana 和 Splunk 这样的组合，[仅工具定义就可能占用约 55,000 Token](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)。
 
 节省来自只加载需要的内容：
 
@@ -269,12 +264,12 @@ MCP 不会自动减少 Token。工具定义交给模型后照样占用上下文�
 
 改造前后应使用同一批任务，比较模型接口返回的实际用量。
 
-### Prompt Caching 与 MCP 的协同
+### 提示词缓存与 MCP 的配合
 
 提示词缓存按前缀匹配，稳定的内容应放在前面，变化的内容放在后面。与 MCP 配合时注意以下几点：
 
 - **固定工具定义**：Claude 请求的缓存前缀依次为工具、系统提示词和消息，修改顶层的 `tools` 定义后，需要重新建立整个前缀的缓存。MCP 规范也建议服务器[以固定顺序返回工具列表](https://modelcontextprotocol.io/specification/latest/server/tools)，以提高缓存命中率。按任务切换工具集之前，应比较省下的 Token 与失去的缓存。
-- **缓存系统提示词**：连同前面的工具定义，前缀必须达到目标模型的最小可缓存长度，否则标了 `cache_control` 也不会缓存，而且不会报错。Anthropic 各型号的要求从 512 到 4,096 tokens 不等，例如 Opus 5.6 为 512，Haiku 4.5 为 4,096，见 [官方提示词缓存文档](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)。
+- **缓存系统提示词**：连同前面的工具定义，前缀必须达到目标模型的最小可缓存长度，否则标了 `cache_control` 也不会缓存，而且不会报错。Anthropic 各型号的要求从 512 到 4,096 个 Token 不等，例如 Opus 5.6 为 512，Haiku 4.5 为 4,096，见[官方提示词缓存文档](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)。
 - **动态内容放在缓存断点之后**：读取的资源和工具结果每次不同，应放在消息部分。
 
 命中率取决于前缀是否稳定和服务商的缓存策略，应以接口返回的缓存统计为准。
@@ -305,7 +300,7 @@ MCP 不会自动减少 Token。工具定义交给模型后照样占用上下文�
 - 写入、发送和删除等操作需要额外授权，由用户确认后执行。
 - 敏感操作留下审计日志，记录调用者、参数和结果。
 
-采用 MCP 不等于自动获得这些保护，它们需要在部署时逐项实现。工具结果和资源内容也可能夹带恶意指令，应作为不可信数据处理，防御方法见 [第十一章](../11_safety_reliability/README.md)。
+采用 MCP 不等于自动获得这些保护，它们需要在部署时逐项实现。工具结果和资源内容也可能夹带恶意指令，应作为不可信数据处理，防御方法见[第十一章](../11_safety_reliability/README.md)。
 
 ## G.8 小结：传统方式与 MCP 方式的对比
 
@@ -319,17 +314,15 @@ MCP 不会自动减少 Token。工具定义交给模型后照样占用上下文�
 | Token 消耗 | 随拼接的内容增长 | 取决于实际加载的工具和资源 |
 | 版本管理 | 分散在各个应用中 | 可以在服务器端集中管理 |
 
-采用 MCP 之后，工作重点从打磨单一提示词，转为设计模型所处的整个上下文环境。
-
 ## G.9 学习资源
 
 - [官方 MCP 文档](https://modelcontextprotocol.io/docs)
 - [MCP 服务器概念：Tools / Resources / Prompts](https://modelcontextprotocol.io/docs/learn/server-concepts)
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-- 社区驱动的 MCP 服务器集合
+- [MCP Registry：已发布的 MCP 服务器目录](https://registry.modelcontextprotocol.io/)
 
 ## 思考题
 
-1. 在你的当前项目中，如果采用 MCP 方式，提示词能减少多少 token？
-2. 你如何设计一个企业级 MCP 服务器来统一管理提示词模板？
-3. MCP 与 Prompt Caching 结合时，如何设计缓存边界以最大化成本节省？
+1. 你当前项目的提示词中，哪些内容适合改为资源或工具？改造前后的 Token 用量怎样比较？
+2. 用 MCP 服务器统一管理提示词模板时，怎样处理版本、权限和评测？
+3. 任务需要切换工具集时，怎样安排缓存断点，才能尽量保留缓存？

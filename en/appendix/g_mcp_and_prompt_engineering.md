@@ -2,17 +2,17 @@
 
 ## G.1 How MCP Affects Prompt Engineering
 
-The Model Context Protocol (MCP), released in late 2024, has changed how we design and use prompts. The official MCP documentation defines it as an open standard for connecting AI applications to external systems. It gives applications access to data sources, tools, and workflows, including specialized prompt templates.
+The Model Context Protocol (MCP), released in November 2024, is an open standard for connecting AI applications to external systems. It gives applications access to data sources, tools, and workflows, including specialized prompt templates.
 
 ### Traditional Prompt Engineering vs. Context Engineering in the MCP Era
 
 Early applications usually hard-coded database descriptions, tool instructions, and business information in the prompt and assembled them into one block of text for each request. Whenever that information changed, someone had to edit the code or the prompt. Every new system required another custom integration.
 
-With MCP, servers maintain this content, and applications discover and use it through a common interface. An application can read current data at runtime, and the model can request tool calls. The host application decides whether to provide data or perform an operation, based on permissions and user policies. The prompt no longer has to do everything, so design work shifts to which context to give the model and when.
+With MCP, servers maintain this content, and applications discover and use it through a common interface. An application can read current data at runtime, and the model can request tool calls. The host application decides whether to provide data or perform an operation, based on permissions and user policies. Design work therefore shifts to deciding which context to give the model and when.
 
 ## G.2 MCP’s Three Core Primitives and Prompt Engineering
 
-MCP servers offer several capabilities. This appendix focuses on the three most directly relevant to prompt engineering: Resources, Tools, and Prompts. A different party controls each one:
+MCP servers provide three primitives: Resources, Tools, and Prompts. A different party controls each one:
 
 | Capability | What it provides | Who decides to use it | Effect on prompts |
 |------|----------|--------------|----------------|
@@ -22,20 +22,20 @@ MCP servers offer several capabilities. This appendix focuses on the three most 
 
 ### 1. Resources - Declarative Data Descriptions
 
-Resources are application-driven sources of context. The server exposes resources, and the client application decides how to retrieve, filter, and present them to the model.
+The server lists its resources, and the application decides which ones to read, how to filter them, and how to present them to the model.
 
-**Implications for prompt engineering**: A traditional system prompt had to describe which databases exist, how they are structured, and which fields each table contains. That used many tokens and needed editing whenever the schema changed. With MCP, the server returns a list of resources:
+**Implications for prompt engineering**: A traditional system prompt had to describe which databases exist, how they are structured, and which fields each table contains. That used many tokens and needed editing whenever the schema changed. With MCP, the server returns a list of resources (the JSON in this section shows only the main fields):
 
 ```json
 {
   "resources": [
     {
-      "uri": "file:///customer_db",
+      "uri": "db://customers",
       "name": "Customer Database",
       "description": "Enterprise customer relationship management database"
     },
     {
-      "uri": "file:///product_catalog",
+      "uri": "resource://products",
       "name": "Product Catalog",
       "description": "Real-time product catalog and inventory information"
     }
@@ -46,7 +46,7 @@ Resources are application-driven sources of context. The server exposes resource
 The application reads the resources relevant to the current task, as permissions allow, and places only the pertinent excerpts in the context. The prompt only has to state where the excerpts came from and how to use them:
 
 ```text
-The application read the following excerpts from Product Catalog (file:///product_catalog).
+The application read the following excerpts from Product Catalog (resource://products).
 Base your answer on them. If the excerpts don't contain the information, say "The material does not mention this."
 
 [Resource excerpts]
@@ -56,7 +56,7 @@ Resource descriptions are updated on the server, with no need to edit each appli
 
 ### 2. Tools - Standardized Operations
 
-Tools are interfaces for operations the model can request. JSON Schema defines the input constraints. The host application should still handle permissions, approvals, and auditing.
+The model can request tool calls, and JSON Schema constrains the arguments. The host application is still responsible for permissions, approvals, and auditing.
 
 **Implications for prompt engineering**: A hand-written ReAct prompt describes each tool in prose, along with the call format and examples:
 
@@ -102,7 +102,7 @@ Tool names and descriptions still enter the model's context. They directly affec
 
 ### 3. Prompts - A Library of Reusable Prompt Templates
 
-Prompts are reusable, parameterized prompt templates that the server exposes. Users typically select them explicitly or trigger them through the application interface.
+Prompts are parameterized templates provided by the server. Users usually select them in the application interface, for example as slash commands.
 
 **Implications for prompt engineering**: If code review, documentation, and content classification applications each maintain their own prompts, the content overlaps, versions are hard to manage, and good practices are hard to share. An MCP server can provide the templates centrally:
 
@@ -126,7 +126,7 @@ Prompts are reusable, parameterized prompt templates that the server exposes. Us
 }
 ```
 
-The application passes a template name and arguments to the `prompts/get` method and receives the completed messages. The main part of the request looks like this:
+The application passes a template name and arguments to the `prompts/get` method and receives the completed messages. The main part of the request is shown below. The SDK adds required metadata such as the protocol version and client capabilities:
 
 ```json
 {
@@ -148,21 +148,15 @@ A traditional system prompt often holds the role definition, background informat
 
 With MCP, the system prompt keeps the role definition and the rules that always apply. Everything else is retrieved as needed: the application retrieves and filters resources, the model requests tool calls that the host or user authorizes, and a prompt template is loaded when a particular task needs guidance.
 
-### Principle 2: From Static Management to Dynamic Negotiation
+### Principle 2: From Static Management to Dynamic Discovery
 
 A traditional prompt rarely changes once written, and adding a capability means rewriting and releasing it again. With MCP, the server maintains the resource list and tool definitions. The application queries them at runtime, discovers new capabilities, and decides what to inject for each task.
 
-This flexibility adds a risk: when a server changes a tool description, the model's behavior may change with it. Record the tool definitions used each time, and re-evaluate when a description changes.
+Dynamic discovery also carries risks. When a server changes a tool description, the model's behavior may change with it, and a malicious server can hide instructions in a description. Record the tool definitions used each time, and review and re-evaluate them when they change.
 
 ### Principle 3: From Model-Centered to Context-Centered Design
 
-The focus of prompt engineering has moved through roughly three stages. Later stages build on earlier ones without replacing them:
-
-| Stage | Question to answer | Focus |
-|------|--------------|----------|
-| Model-centered (2020–2022) | How do I write a good instruction? | Optimizing the text itself |
-| Chain of thought (2022–2023) | How can structured reasoning improve the output? | Prompt structure |
-| Context-centered (2024 onward) | What context lets the model find the answer on its own? | Context sources and dynamic assembly |
+Prompt engineering began with how to write a good instruction, then expanded to how to structure reasoning, and then to how to supply the right context. See [Section 1.2](../01_introduction/1.2_history.md) and [Section 14.1](../14_future/14.1_context_engineering.md). MCP defines how an application obtains information and tools. The application still has to decide which ones to use and how to organize them.
 
 ## G.4 Best Practices in the MCP Era
 
@@ -223,16 +217,17 @@ REPORT_TOOLS = BASIC_TOOLS | {"generate_report"}
 
 
 async def build_context(client, base_system_prompt: str, user_query: str) -> dict:
+    query = user_query.lower()
     parts = []
     for uri, keywords in RESOURCE_KEYWORDS.items():
-        if any(word in user_query for word in keywords):
+        if any(word in query for word in keywords):
             result = await client.read_resource(uri)
             text = "\n".join(
                 item.text for item in result.contents if hasattr(item, "text")
             )
             parts.append(f'<resource uri="{uri}">\n{text}\n</resource>')
 
-    allowed = REPORT_TOOLS if "report" in user_query else BASIC_TOOLS
+    allowed = REPORT_TOOLS if "report" in query else BASIC_TOOLS
     listed = await client.list_tools()
     return {
         "system": base_system_prompt,
@@ -241,7 +236,7 @@ async def build_context(client, base_system_prompt: str, user_query: str) -> dic
     }
 ```
 
-The protocol only lists tools. It has no way to look them up by category, so the application does the filtering. Put the selected tools in the tools field of the model request instead of pasting them into the prompt text. `list_tools()` returns one page at a time. If there are many tools, use `next_cursor` to read the rest.
+The protocol only lists tools. It has no way to look them up by category, so the application does the filtering. Convert the selected tools to the format your model API expects and put them in the tools field of the request instead of pasting them into the prompt text. `list_tools()` returns one page at a time. If there are many tools, use `next_cursor` to read the rest.
 
 ### Practice 4: Design Agents Around MCP
 
@@ -256,7 +251,7 @@ A task usually has four steps:
 
 ### Reducing Token Usage
 
-MCP doesn't reduce token usage by itself. Once tool definitions reach the model, they occupy context just as they would if written into the prompt by hand, and connecting several servers increases usage. According to Anthropic's documentation, a combination such as GitHub, Slack, Sentry, Grafana, and Splunk [can use about 55,000 tokens for tool definitions alone](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool).
+MCP doesn't reduce token usage by itself. Tool definitions still take up context once they reach the model, and connecting several servers increases usage. According to Anthropic's documentation, a combination such as GitHub, Slack, Sentry, Grafana, and Splunk [can use about 55,000 tokens for tool definitions alone](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool).
 
 Savings come from loading only what is needed:
 
@@ -319,17 +314,15 @@ Adopting MCP doesn't provide these protections automatically. You must implement
 | Token usage | Grows with the assembled content | Depends on which tools and resources are loaded |
 | Version control | Scattered across applications | Can be managed centrally on the server |
 
-With MCP, the work shifts from refining a single prompt to designing the whole context in which the model operates.
-
 ## G.9 Learning Resources
 
 - [Official MCP Documentation](https://modelcontextprotocol.io/docs)
 - [MCP Server Concepts: Tools / Resources / Prompts](https://modelcontextprotocol.io/docs/learn/server-concepts)
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-- Community-maintained collections of MCP servers
+- [MCP Registry: a directory of published MCP servers](https://registry.modelcontextprotocol.io/)
 
 ## Review Questions
 
-1. How many tokens could you save in your current project’s prompts by adopting MCP?
-2. How would you design an enterprise MCP server to manage prompt templates centrally?
-3. When combining MCP with prompt caching, where would you set cache boundaries to maximize cost savings?
+1. Which parts of your current project's prompts could become resources or tools? How would you compare token usage before and after?
+2. If an MCP server manages your prompt templates centrally, how will you handle versions, permissions, and evaluation?
+3. When a task requires switching tool sets, where would you place cache breakpoints to preserve as much of the cache as possible?
