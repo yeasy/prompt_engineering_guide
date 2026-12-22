@@ -1,59 +1,24 @@
 ## 本章小结
 
-大语言模型（LLM）的黑盒性质为在企业级生产系统中的部署引入了大量不可控因素。本章梳理了阻碍 LLM 落地应用的两类核心问题：安全性漏洞（特别是指令注入）和可靠性缺陷（主要是各种形式的幻觉），并给出了防御性的提示词编写和系统架构方案。
+**提示词、检测模型和训练只能降低出错的概率；权限、审批、外发控制和引文核对由程序执行，决定了模型出错或受骗时的损失上限。**
 
-### 关键概念
+- **提示词安全设计（11.1）**：模型不区分指令和数据，分隔符只是约定。外部内容要转义并标明来源，系统提示词按可公开的内容编写。
+- **防护实战（11.1.5）**：模式匹配会漏掉改写、多语言和分片的内容，只用于告警。工具网关检查归属、参数和一次性审批，红队测试看实际发生的副作用。
+- **幻觉（11.2）**：允许模型回答“不知道”，要求附上原文，再由程序核对引文和数字。意思是否相符，仍需另行核查。
+- **偏见与公平性（11.3）**：只改变一项个人特征，成对比较结果，并保证样本足够大。不同的公平性指标往往不能同时满足。
+- **企业级安全（11.4）**：用户身份要一直传到检索和工具，日志能还原每次操作，供应商的数据保留条款以合同为准。
+- **攻击分类与防御架构（11.5）**：静态测试的结果往往过于乐观。读过不可信内容的模型，不能自行触发有后果的操作。
 
-- **提示词注入 (Prompt Injection)**：恶意用户通过精心构造的输入文本，覆盖或篡改开发者预设的 System Prompt，从而控制模型行为。
-- **越狱 (Jailbreak)**：绕过模型自身的伦理与安全审核策略，迫使模型输出违规或敏感内容。
-- **幻觉 (Hallucination)**：模型产生流畅但事实上不准确、缺乏根据、或者违背常识逻辑的内容。
-- **数据泄露**：模型在输出中无意泄露训练上下文中的敏感商业数据或个人隐私。
-
-### 核心要点
-
-1. **防御提示词注入的体系化方法**
-   - 分隔符隔离：使用 XML 标签或者多重随机字符（如 `###` 或 `%%%`）将系统指令与用户提供的不可信数据彻底隔开。
-   - 指令后置：在上下文的最末尾（甚至紧靠 `user` prompt 的地方）再重申一次核心安全边界，利用注意力机制抵抗近期的注入冲击。
-   - 白名单限制：对模型预期处理的数据格式和回答格式施加最严格的白名单校验。
-
-2. **化解各种形式的幻觉**
-   - 对于“知识盲区”引发的幻觉，采用 RAG 等外部知识库增强，并在提示词中设立强烈的“免责/无知声明”出口。
-   - 对于“逻辑推导”引发的幻觉，通过任务分解（CoT、Prompt Chaining）把长推理路径拆成可逐步推进的短环节。
-
-3. **内容审核系统集成**
-   - 不要仅仅依靠单模型的内建红线，应增加额外的验证网关层（例如 OpenAI Moderation API）或独立的审查模型（LLM-as-a-Judge）专门检查最终结果。
-
-4. **企业隐私防护**
-   - 尽可能将个人识别信息（PII）在传入大模型前进行匿名化遮盖（Data Masking）。
-   - 提示词中的“不得保存或外传敏感信息”之类声明只能提醒模型，不构成控制；敏感数据的留存与访问应由模型之外的脱敏、存储与权限策略落实。
-
-### 实践检查清单
-
-- [ ] 是否将用户的原始输入放入了 XML 或自定义的分隔符内，且在处理前去除了转义字符？
-- [ ] 如果使用了 RAG，提示词是否明确约束了模型“如果不符合资料请直接输出我不确定”？
-- [ ] 系统的 System Prompt 是否有泄露或者被套出的机制风险？是否做了相应的过滤？
-- [ ] 调用第三方 API 或数据库时，Agent 的执行环境是否有最少权限控制（Least Privilege）？
+设计完成后，可以用一个问题检验：如果模型明天完全听从攻击者，系统还能守住什么？
 
 ### 延伸阅读
 
-#### 11.1 安全漏洞与防护机制
-
-- [OWASP Top 10 for Large Language Models](https://owasp.org/www-project-top-10-for-large-language-model-applications/) - 权威的 LLM 安全漏洞与防御指南
-- [Prompt Injection Attacks](https://simonwillison.net/series/prompt-injection/) - Simon Willison 著名的提示词注入系列研究
-- [NVIDIA NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) - 保护 LLM 对话的安全围栏框架
-
-#### 11.2 模型对齐与越狱
-
-- [Training language models to follow instructions with human feedback (InstructGPT)](https://arxiv.org/abs/2203.02155) - RLHF 与人类对齐原理
-- [Jailbreaking ChatGPT via Prompt Engineering](https://arxiv.org/abs/2305.13860) - 针对大语言模型越狱技术的综述研究
-
-### 下一章预告
-
-大语言模型已不再是闲聊的玩具，散落在开发人员笔记里的“魔法咒语”需要改造为工程化的流水线。[第十二章](../12_automated_pe/README.md)介绍提示词工程向 “PromptOps” 的演进历程，以及如何利用框架自动优化并评估海量的提示词。
+- [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)：大模型应用的主要风险与对策。
+- [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837)：六种智能体隔离模式和十个案例。
+- [The Attacker Moves Second](https://arxiv.org/abs/2510.09023)：自适应攻击对 12 种防御的测试。
+- [Prompt injection 系列文章](https://simonwillison.net/series/prompt-injection/)：Simon Willison 对提示词注入的长期跟踪。
+- [Why Language Models Hallucinate](https://arxiv.org/abs/2509.04664)：从统计和评测方式解释幻觉。
 
 ---
 
 [下一章：自动化提示词工程 →](../12_automated_pe/README.md)
----
-
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/prompt_engineering_guide/issues) 或 [PR](https://github.com/yeasy/prompt_engineering_guide/pulls)。
