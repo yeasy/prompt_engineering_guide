@@ -20,7 +20,7 @@
 
 <!-- production-stage: order=3 id=context link=../09_rag/9.3_rag_prompt_optimization.md artifact=evidence-pack.json+citation-audit.json -->
 
-只有离线合同通过后才接入[检索与上下文组装](../09_rag/9.3_rag_prompt_optimization.md)。验收产物是可重放的 `evidence-pack.json` 与逐条核对引用覆盖率的 `citation-audit.json`。
+只有离线合同通过后才接入[检索与上下文组装](../09_rag/9.2_retrieval_strategies.md)。验收产物是可重放的 `evidence-pack.json` 与逐条核对引用覆盖率的 `citation-audit.json`。
 
 可执行起点：[grounded_qa](../examples/packages/grounded_qa/prompt.md)。
 

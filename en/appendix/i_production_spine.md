@@ -20,7 +20,7 @@ Follow the [Evaluation Framework](../12_automated_pe/12.3_evaluation.md) to crea
 
 <!-- production-stage: order=3 id=context link=../09_rag/9.3_rag_prompt_optimization.md artifact=evidence-pack.json+citation-audit.json -->
 
-Integrate [Retrieval and Context Assembly](../09_rag/9.3_rag_prompt_optimization.md) only after the contract passes offline tests. The acceptance artifacts are a replayable `evidence-pack.json` and a `citation-audit.json` that checks citation coverage item by item.
+Integrate [Retrieval and Context Assembly](../09_rag/9.2_retrieval_strategies.md) only after the contract passes offline tests. The acceptance artifacts are a replayable `evidence-pack.json` and a `citation-audit.json` that checks citation coverage item by item.
 
 [grounded_qa prompt](../examples/packages/grounded_qa/prompt.md) · [Runnable example and test data](https://github.com/yeasy/prompt_engineering_guide/tree/main/examples/packages/grounded_qa)
 
