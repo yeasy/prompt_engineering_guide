@@ -101,8 +101,6 @@ VOLATILE_MIRRORS = {
     },
     "anthropic-fable-access": {
         "02_llm_basics/2.2_major_models.md": ("2026-07-01", "恢复"),
-        "13_platform_specific/13.2_anthropic_claude.md": ("2026-07-01", "恢复"),
-        "13_platform_specific/summary.md": ("2026-07-01", "恢复"),
     },
     "google-gemini-models": {
         "02_llm_basics/2.2_major_models.md": ("Gemini 3.5 Flash", "Gemini 3.1 Pro Preview"),

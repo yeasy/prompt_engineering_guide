@@ -36,6 +36,9 @@ class RiskCaseCostTests(unittest.TestCase):
     LINE = re.compile(
         r"([\d,]+) × \((\d+)×\$([\d.]+) \+ (\d+)×\$([\d.]+)\) / 1000 = \$([\d,.]+)"
     )
+    PREFIX = re.compile(
+        r"([\d,]+) × 3000 × \(0\.85×\$([\d.]+) \+ 0\.15×\$([\d.]+)\) / 1M = \$([\d.]+)"
+    )
 
     @staticmethod
     def _number(text):
@@ -65,15 +68,43 @@ class RiskCaseCostTests(unittest.TestCase):
                 baseline, sonnet_tier = rows[0], rows[1]
                 self.assertEqual((baseline[2], baseline[4]), (sonnet_tier[2], sonnet_tier[4]))
 
+                # Each tier pays its own cache prices: hits at 0.1x and misses at 1.25x
+                # the input price that the same tier pays for dynamic input.
+                prefixes = self.PREFIX.findall(text)
+                self.assertEqual(len(prefixes), 3, prefixes)
+                prefix_total = Decimal(0)
+                for tier, (requests, read, write, cost) in zip(rows[1:], prefixes):
+                    input_per_million = Decimal(tier[2]) * 1000
+                    self.assertEqual(requests, tier[0])
+                    self.assertEqual(Decimal(read), input_per_million * Decimal("0.1"))
+                    self.assertEqual(Decimal(write), input_per_million * Decimal("1.25"))
+                    computed = self._number(requests) * 3000 * self._rate(read, write) / 1_000_000
+                    self.assertEqual(computed, Decimal(cost))
+                    prefix_total += computed
+
                 daily_before = self._number(baseline[5])
-                daily_after = sum(self._number(r[5]) for r in rows[1:]) + Decimal("76.5") + Decimal("135")
-                saving = (daily_before - daily_after) * 365
-                self.assertIn(f"${daily_before:,.0f}", text)
-                self.assertIn(f"${daily_after}", text)
-                self.assertIn(f"${daily_before * 365:,.0f}", text)
-                self.assertIn(f"${daily_after * 365:,.1f}", text)
-                self.assertIn(f"${saving:,.1f}", text)
-                self.assertIn(f"{saving / (daily_before * 365):.0%}", text)
-                self.assertIn(f"{saving / 100_000:.1%}", text)
-                self.assertIn(f"{(saving - 100_000) / 100_000:.1%}", text)
-                self.assertIn(f"{Decimal(100_000) / (saving / 365):.0f}", text)
+                dynamic = sum(self._number(r[5]) for r in rows[1:])
+                daily_after = dynamic + prefix_total
+                self.assertIn(f"${dynamic} + ${prefix_total.normalize()} = ${daily_after.normalize()}", text)
+                annual_before, annual_after = daily_before * 365, daily_after * 365
+                saving = annual_before - annual_after
+                self.assertIn(f"${daily_before:,.0f} × 365 = ${annual_before:,.0f}", text)
+                self.assertIn(f"${daily_after.normalize()} × 365 ≈ ${annual_after:,.0f}", text)
+                self.assertIn(f"${annual_before:,.0f} − ${annual_after:,.0f} = ${saving:,.0f}", text)
+                self.assertRegex(text, rf"= \${saving:,.0f}\D*{saving / annual_before:.0%}")
+                self.assertIn(f"≈ {saving / 100_000:.1%}", text)
+                self.assertIn(f"ROI ≈ {(saving - 100_000) / 100_000:.1%}", text)
+                self.assertIn(f"${saving:,.0f} ÷ 365) ≈ {Decimal(100_000) / (saving / 365):.0f}", text)
+
+                # Without tiers: Sonnet handles every request with the same caching.
+                requests = self._number(baseline[0])
+                flat_dynamic = self._number(sonnet_tier[5]) / self._number(sonnet_tier[0]) * requests
+                flat_prefix = requests * 3000 * self._rate(*prefixes[0][1:3]) / 1_000_000
+                flat = flat_dynamic + flat_prefix
+                self.assertIn(f"${flat_dynamic:.0f} + ${flat_prefix:.2f} = ${flat:.2f}", text)
+                self.assertRegex(text, rf"\${flat:.2f}\D+\${flat - daily_after:.0f}\b")
+
+    @staticmethod
+    def _rate(read, write):
+        """Average prefix price at the 85% hit rate used by the case."""
+        return Decimal("0.85") * Decimal(read) + Decimal("0.15") * Decimal(write)

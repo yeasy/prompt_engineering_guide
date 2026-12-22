@@ -245,7 +245,7 @@ class VolatileFactsContractTests(unittest.TestCase):
             "https://platform.claude.com/docs/en/release-notes/overview",
             "gemini-3.5-flash",
             "gemini-3.1-pro-preview",
-            "https://ai.google.dev/gemini-api/docs/models",
+            "https://aistudio.google.com/docs/models",
         )
         for marker in required:
             with self.subTest(marker=marker):
