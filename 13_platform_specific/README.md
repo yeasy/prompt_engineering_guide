@@ -1,26 +1,15 @@
 # 第十三章 平台特定策略
 
-不同的 AI 模型平台有各自的特点和最佳实践。本章介绍针对 OpenAI GPT、Anthropic Claude、Google Gemini 以及开源模型的平台特定提示词策略。
+一份提示词在原来的模型上表现良好，换到另一个平台后，可能直接报错，也可能照常返回，却没有按预期工作。前者往往是因为用了对方不支持的参数，例如在 Claude 的现行型号上使用预填充；后者更难发现，例如开源模型套错了聊天模板，或者 Gemini 忽略了 `temperature` 设置。
 
----
+前面各章的方法适用于所有平台。本章只讲平台之间的差异：规则写在哪里，怎样控制推理和输出格式，怎样判断回复可用，以及哪些旧写法已经失效。
 
-## 本章目标
+## 章节地图
 
-- 理解本章核心概念与适用场景
-- 掌握可复用的提示词/工作流模式
-- 能将方法迁移到自己的任务中
-
-## 先修知识
-
-- 建议先阅读上一章或同等基础内容
-- 如涉及代码示例，具备基本编程与 API 调用常识
-
-## 本章内容
-
-- [13.1 OpenAI GPT 系列最佳实践](13.1_openai_gpt.md)
-- [13.2 Anthropic Claude 提示技巧](13.2_anthropic_claude.md)
-- [13.3 Google Gemini 提示策略](13.3_google_gemini.md)
-- [13.4 开源模型的提示词适配](13.4_open_source.md)
-- [13.5 跨模型提示词策略](13.5_cross_platform_strategy.md)
-- [13.6 本章实战练习](13.6_practice.md)
+- [13.1 OpenAI GPT 系列最佳实践](13.1_openai_gpt.md)：开发者消息、推理深度、Structured Outputs 与旧提示词的精简。
+- [13.2 Anthropic Claude 提示技巧](13.2_anthropic_claude.md)：XML 标签、预填充的替代方法、自适应思考与长文档。
+- [13.3 Google Gemini 提示策略](13.3_google_gemini.md)：多模态输入、媒体分辨率、长上下文与搜索引用。
+- [13.4 开源模型的提示词适配](13.4_open_source.md)：聊天模板、思考开关、采样参数与本地部署。
+- [13.5 跨模型提示词策略](13.5_cross_platform_strategy.md)：接口差异对照表，以及保留这些差异的适配器。
+- [13.6 本章实战练习](13.6_practice.md)：三道迁移练习，附参考答案。
 - [本章小结](summary.md)

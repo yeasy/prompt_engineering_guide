@@ -1,66 +1,24 @@
 ## 本章小结
 
-本章探讨了提示词工程从“手工炼丹”向“自动化流水线”的演进。随着大模型应用规模的扩大，单纯依赖人工撰写和调优提示词已无法满足复杂的业务需求。自动化提示词工程既能生成更高效的指令，也是确保模型输出稳定可控的关键。
+**提示词的每一次修改，无论出自人工还是自动优化，都应先通过同一套评测，再小范围发布，并保留随时退回旧版的办法。**
 
-### 关键概念
-
-- **自动提示词工程 (APE)**：由模型根据少量示例或任务描述，自主生成、测试和选择最佳提示词的过程。
-- **DSPy 框架**：将提示词编写转化为代码编译范式，通过定义模块（Modules）和优化器（Optimizers）让大模型学会自我优化提示词。
-- **LLM-as-a-Judge**：使用一个更强大或预设了严格评估标准的 LLM 来自动化评估另一个 LLM 的输出质量。
-- **PromptOps**：将 DevOps 的最佳实践引入提示词管理中，包括提示词的版本控制、A/B 测试和持续监控。
-
-### 核心要点
-
-1. **自动化生成与调优方案**
-   - 元提示 (Meta-Prompting)：使用预先设定的元模板，让大模型充当“提示词工程师”来为您生成最终提示。
-   - 基于反馈的迭代优化：如 OPRO，把历史提示词及其得分交给模型，让它据此生成更好的候选提示词。
-   - 基于进化算法的优化：像遗传算法一样，大批量变异提示词并在测试集上打分，保留表现优异的个体。
-
-2. **DSPy 的编程范式**
-   - 不再编写长篇指令，只需定义任务的输入输出签名（Signatures），并提供少量基准数据点。
-   - 优化器（如 BootstrapFewShot）依据评估指标在训练样例上自动筛选、合成 Few-Shot 示例，编译出针对当前任务优化过的程序。
-
-3. **系统化评估体系**
-   - 单一的肉眼观察无法衡量微调的长期影响，必须建立涵盖准确度、流畅度、召回率等多维度指标的回归测试集。
-   - 引入 LLM-as-a-Judge 时，务必通过交换候选项位置（对抗位置偏见）、要求其先输出推理再打分（CoT）等手段提升裁判员的公正性。
-
-4. **工程化的 PromptOps 实践**
-   - 提示词应作为资产被纳入 Git 等版本控制系统，每次修改都需要经过自动化 CI/CD 流程测试。
-   - 使用 PromptLayer、Weights & Biases、LangSmith 等平台进行调用记录、版本追踪、A/B 测试和成本监控。
-
-### 实践检查清单
-
-- [ ] 对于重要的业务，是否建立了覆盖正常、边界与拒绝路径的金标准评估测试集（Golden Dataset）？
-- [ ] 你的团队是否依然在代码里硬编码大段长提示词，而没有将其抽出为可独立版本管理的模板？
-- [ ] 自动化寻找的最优解（无论 APE 还是 DSPy）是否通过了人工二次抽检以防模型走入局部“死胡同”？
-- [ ] 在利用 LLM 作为评估裁判时，是否针对它的评估能力本身做了准度校验？
+- **自动生成（12.1）**：模型负责提出候选，评分函数负责筛选；初始提示词也要参加比较，最终效果要用没有参与搜索的测试集报告。
+- **优化工具（12.2）**：工具能记录版本、运行评测、选择示例，但平台可能停用，提示词和测试集应以自己的代码仓库为准。
+- **评估方法（12.3）**：能用规则判断的不交给模型；用模型评判时先写依据再打分，两两比较要交换位置；比较版本时要看置信区间或检验结果。
+- **评估工具（12.3.8）**：回归检查要逐条比较新旧结果，调用失败或缺少安全用例都应阻止发布。
+- **提示词运维（12.4）**：把提示词、模型和参数作为一个版本管理；灰度按用户分组，与同期旧版比较；回滚要有记录并经过演练。
+- **成本管理（12.5）**：按接口返回的用量计费，比较每个成功任务的成本；缓存要高于平衡命中率才省钱，任务量太小时不值得专门优化。
+- **实战练习（12.6）**：从生成候选到发布回滚，把以上方法完整做一遍。
 
 ### 延伸阅读
 
-#### 12.1 自动提示词生成与 DSPy
-
-- [Large Language Models Are Human-Level Prompt Engineers (APE)](https://arxiv.org/abs/2211.01910) - APE 原始论文
-- [DSPy Official Documentation](https://dspy.ai/) - 斯坦福 DSPy 框架官方文档与教程
-- [Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution](https://arxiv.org/abs/2309.16797) - DeepMind 关于提示词自进化的论文
-
-#### 12.2 大模型评估技术
-
-- [Judging LLM-as-a-Judge with MT-Bench](https://arxiv.org/abs/2306.05685) - 评估裁判模型的权威指南
-- [OpenAI Evals](https://github.com/openai/evals) - OpenAI 开源的评测框架
-
-#### 12.3 PromptOps 生态
-
-- [LangSmith](https://docs.langchain.com/langsmith/observability) - 提示词管理与观测平台
-- [PromptLayer](https://promptlayer.com/) - 专为 Prompt 工程设计的中间件
-
-### 下一章预告
-
-前十二章覆盖了几乎所有通用的提示词技巧。但在实际开发中，OpenAI 的 GPT、Anthropic 的 Claude 以及 Google 的 Gemini 在底层特性上依然存在显著的“性格差异”。[第十三章](../13_platform_specific/README.md)针对这三大主流平台（以及部分开源模型）介绍定制化策略与优化方法。
+- [Large Language Models Are Human-Level Prompt Engineers](https://arxiv.org/abs/2211.01910)：APE 论文
+- [Large Language Models as Optimizers](https://arxiv.org/abs/2309.03409)：OPRO 论文
+- [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457)：利用文字反思改写提示词
+- [DSPy 文档](https://dspy.ai/current/)：签名、优化器和评测的用法
+- [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)：评判模型的偏差与应对办法
+- [Promptfoo 文档](https://www.promptfoo.dev/docs/intro/)：配置、断言和 CI 集成
 
 ---
 
 [下一章：平台特定策略 →](../13_platform_specific/README.md)
-
----
-
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/prompt_engineering_guide/issues) 或 [PR](https://github.com/yeasy/prompt_engineering_guide/pulls)。
