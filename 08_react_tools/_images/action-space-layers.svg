@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" width="720" height="278" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">分层行动空间：三层能力与上下文的关系</title>
+<desc id="d">第一层是原子函数 read_file、search、execute_shell 和 write_file，定义写入每次请求，占用上下文。execute_shell 可以运行命令，调用第二层的沙盒工具，即预装软件和 MCP 工具，它们的定义不进入上下文。write_file 写入脚本，execute_shell 运行脚本，由第三层的代码完成计算和 API 调用，原始数据不进入上下文。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="278" fill="#FFFFFF"/>
+<rect x="10" y="10" width="700" height="102" rx="8" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="26" y="34" font-weight="600">第一层：原子函数</text>
+<text x="694" y="34" font-size="13" text-anchor="end" fill="#525252">定义写入每次请求</text>
+<rect x="26" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="103.5" y="80" text-anchor="middle">read_file</text>
+<rect x="197" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="274.5" y="80" text-anchor="middle">search</text>
+<rect x="368" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="445.5" y="80" text-anchor="middle">execute_shell</text>
+<rect x="539" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616.5" y="80" text-anchor="middle">write_file</text>
+<rect x="10" y="178" width="340" height="90" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="180" y="203" font-weight="600" text-anchor="middle">第二层：沙盒工具</text>
+<text x="180" y="225" text-anchor="middle">预装软件、MCP 工具</text>
+<text x="180" y="250" font-size="13" text-anchor="middle" fill="#525252">工具定义不进入上下文</text>
+<rect x="370" y="178" width="340" height="90" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="540" y="203" font-weight="600" text-anchor="middle">第三层：代码</text>
+<text x="540" y="225" text-anchor="middle">Python 脚本、API 调用</text>
+<text x="540" y="250" font-size="13" text-anchor="middle" fill="#525252">原始数据不进入上下文，只返回结果</text>
+<path d="M420 96L420 138Q420 146 412 146L188 146Q180 146 180 154L180 177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="270" y="137.5" width="60" height="17" fill="#FFFFFF"/>
+<text x="300" y="150.5" font-size="13" text-anchor="middle" fill="#393939">运行命令</text>
+<path d="M468 96L468 177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="438" y="137.5" width="60" height="17" fill="#FFFFFF"/>
+<text x="468" y="150.5" font-size="13" text-anchor="middle" fill="#393939">运行脚本</text>
+<path d="M616.5 96L616.5 177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="586.5" y="137.5" width="60" height="17" fill="#FFFFFF"/>
+<text x="616.5" y="150.5" font-size="13" text-anchor="middle" fill="#393939">写入脚本</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" width="720" height="278" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Layered action space: three layers and what enters the context</title>
+<desc id="d">Layer 1 holds the atomic functions read_file, search, execute_shell, and write_file. Their definitions go into every request and take up context. execute_shell runs commands that call the sandboxed tools of layer 2, preinstalled software and MCP tools, whose definitions stay out of the context. write_file writes scripts and execute_shell runs them, so the code of layer 3 handles calculations and API calls, and raw data stays out of the context.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="278" fill="#FFFFFF"/>
+<rect x="10" y="10" width="700" height="102" rx="8" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="26" y="34" font-weight="600">Layer 1: Atomic functions</text>
+<text x="694" y="34" font-size="13" text-anchor="end" fill="#525252">Definitions go into every request</text>
+<rect x="26" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="103.5" y="80" text-anchor="middle">read_file</text>
+<rect x="197" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="274.5" y="80" text-anchor="middle">search</text>
+<rect x="368" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="445.5" y="80" text-anchor="middle">execute_shell</text>
+<rect x="539" y="54" width="155" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616.5" y="80" text-anchor="middle">write_file</text>
+<rect x="10" y="178" width="340" height="90" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="180" y="203" font-weight="600" text-anchor="middle">Layer 2: Sandboxed tools</text>
+<text x="180" y="225" text-anchor="middle">Preinstalled software, MCP tools</text>
+<text x="180" y="250" font-size="13" text-anchor="middle" fill="#525252">Definitions stay out of the context</text>
+<rect x="370" y="178" width="340" height="90" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="540" y="203" font-weight="600" text-anchor="middle">Layer 3: Code</text>
+<text x="540" y="225" text-anchor="middle">Python scripts, API calls</text>
+<text x="540" y="250" font-size="13" text-anchor="middle" fill="#525252">Raw data stays out; only results return</text>
+<path d="M420 96L420 138Q420 146 412 146L188 146Q180 146 180 154L180 177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="255.44" y="137.5" width="89.12" height="17" fill="#FFFFFF"/>
+<text x="300" y="150.5" font-size="13" text-anchor="middle" fill="#393939">run commands</text>
+<path d="M468 96L468 177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="428.51" y="137.5" width="78.98" height="17" fill="#FFFFFF"/>
+<text x="468" y="150.5" font-size="13" text-anchor="middle" fill="#393939">run scripts</text>
+<path d="M616.5 96L616.5 177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="571.55" y="137.5" width="89.9" height="17" fill="#FFFFFF"/>
+<text x="616.5" y="150.5" font-size="13" text-anchor="middle" fill="#393939">write scripts</text>
+</svg>

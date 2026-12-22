@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" width="720" height="284" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Inputs and outputs of general-purpose Gemini models</title>
+<desc id="d">The input of one request can contain images, video, PDFs and other documents, audio, and text. You can set resolution separately for each image, video, or document. The text states the task and what each piece of material is for. A general-purpose Gemini model takes all of them and outputs only text, including code and JSON. Generating images, speech, or video requires a separate specialized model.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="284" fill="#FFFFFF"/>
+<rect x="16" y="12" width="310" height="260" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="30" y="35" font-size="13" fill="#525252"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">input</tspan> of one request</text>
+<rect x="28" y="46" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="70.0" font-weight="600">Images</text>
+<text x="172" y="70.0" font-size="13" fill="#393939">can set <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">resolution</tspan></text>
+<rect x="28" y="90" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="114.0" font-weight="600">Video</text>
+<text x="172" y="114.0" font-size="13" fill="#393939">can set <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">resolution</tspan></text>
+<rect x="28" y="134" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="158.0" font-weight="600">PDFs, documents</text>
+<text x="172" y="158.0" font-size="13" fill="#393939">can set <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">resolution</tspan></text>
+<rect x="28" y="178" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="202.0" font-weight="600">Audio</text>
+<text x="172" y="202.0" font-size="13" fill="#393939">—</text>
+<rect x="28" y="222" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="246.0" font-weight="600">Text</text>
+<text x="172" y="246.0" font-size="13" fill="#393939">task, use of each item</text>
+<path d="M326 143L365 143" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="366" y="111" width="138" height="64" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="435.0" y="138.5" font-weight="600" text-anchor="middle">General-purpose</text>
+<text x="435.0" y="157.5" font-size="14" text-anchor="middle"><tspan font-weight="600">Gemini model</tspan></text>
+<path d="M504 143L543 143" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="544" y="111" width="160" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="624.0" y="138.5" font-weight="600" text-anchor="middle">Text</text>
+<text x="624.0" y="157.5" font-size="12.5" text-anchor="middle">including code and JSON</text>
+<rect x="544" y="208" width="160" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="624.0" y="235.5" font-size="13" text-anchor="middle">Images, speech, video</text>
+<text x="624.0" y="254.5" font-size="12.5" text-anchor="middle">use specialized models</text>
+</svg>

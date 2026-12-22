@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">How a prompt moves from development to production and back</title>
+<desc id="d">Before release, a prompt goes through development, testing, and staging. The prompt is edited in development and run against the evaluation set in testing. A failure sends it back to development, and a pass moves it to staging with real dependencies. In production, it starts with a gradual rollout and moves to full traffic with monitoring if the metrics hold. If metrics worsen during the rollout, or monitoring finds a problem later, the prompt is rolled back and returns to development. Failures found in monitoring are added to the evaluation set for the next round of development.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="316" fill="#FFFFFF"/>
+<rect x="10" y="54" width="404" height="150" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="430" y="54" width="280" height="150" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="400" y="78" font-weight="600" text-anchor="end" fill="#525252">Before release</text>
+<text x="446" y="78" font-weight="600" fill="#525252">Production</text>
+<rect x="20" y="131" width="96" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="68" y="153" font-weight="600" text-anchor="middle">Develop</text>
+<text x="68" y="173" font-size="12.5" text-anchor="middle">Edit the prompt</text>
+<rect x="144" y="131" width="104" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="196" y="153" font-weight="600" text-anchor="middle">Test</text>
+<text x="196" y="173" font-size="12.5" text-anchor="middle">Run the eval set</text>
+<rect x="290" y="131" width="114" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="347" y="153" font-weight="600" text-anchor="middle">Staging</text>
+<text x="347" y="173" font-size="12.5" text-anchor="middle">Real dependencies</text>
+<rect x="442" y="131" width="112" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="498" y="153" font-weight="600" text-anchor="middle">Gradual rollout</text>
+<text x="498" y="173" font-size="12.5" text-anchor="middle">Part of traffic</text>
+<rect x="608" y="131" width="92" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="654" y="153" font-weight="600" text-anchor="middle">Full traffic</text>
+<text x="654" y="173" font-size="12.5" text-anchor="middle">Monitor</text>
+<path d="M116 158L143 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M248 158L289 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M404 158L441 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M554 158L607 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="268" y="148.5" font-size="12" text-anchor="middle" fill="#393939">pass</text>
+<text x="580" y="135" font-size="12" text-anchor="middle" fill="#393939">metrics</text>
+<text x="580" y="150" font-size="12" text-anchor="middle" fill="#393939">hold</text>
+<path d="M196 131L196 114Q196 106 188 106L96 106Q88 106 88 114L88 130" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="127.08" y="97.5" width="29.84" height="17" fill="#F7F8FA"/>
+<text x="142" y="110.5" font-size="13" text-anchor="middle" fill="#393939">fail</text>
+<path d="M664 131L664 32Q664 24 656 24L56 24Q48 24 48 32L48 130" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="230.7" y="15.5" width="218.6" height="17" fill="#FFFFFF"/>
+<text x="340" y="28.5" font-size="13" text-anchor="middle" fill="#393939">add failures to the evaluation set</text>
+<rect x="444" y="253" width="260" height="54" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="574" y="275" font-weight="600" text-anchor="middle">Roll back</text>
+<text x="574" y="295" font-size="12.5" text-anchor="middle">Set rollout to 0%, or return to the last version</text>
+<path d="M498 185L498 252" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<path d="M654 185L654 252" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="447.98" y="219.5" width="100.04" height="17" fill="#FFFFFF"/>
+<text x="498" y="232.5" font-size="13" text-anchor="middle" fill="#393939">metrics worsen</text>
+<rect x="626.99" y="219.5" width="54.02" height="17" fill="#FFFFFF"/>
+<text x="654" y="232.5" font-size="13" text-anchor="middle" fill="#393939">problem</text>
+<path d="M444 280L76 280Q68 280 68 272L68 186" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>

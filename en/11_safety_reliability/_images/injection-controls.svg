@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 292" width="720" height="292" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Where the two kinds of measures sit in the data flow</title>
+<desc id="d">User input and web pages, email, and documents pass through labeling and detection before they reach the model. Labels, detection, and the system prompt only lower the odds, and the model may still be hijacked. Tool calls reach the business systems only through the tool gateway, which handles authorization, checks, and approval. Tool results go through labeling and detection again. Answers reach the user interface only through output rendering, which restricts links and images. The program enforces the gateway and the rendering step.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="292" fill="#FFFFFF"/>
+<rect x="122" y="46" width="262" height="236" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="458" y="46" width="146" height="236" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="370" y="70" font-weight="600" text-anchor="end" fill="#525252">Lowers the odds</text>
+<text x="472" y="70" font-weight="600" fill="#525252">Enforced</text>
+<rect x="4" y="108" width="100" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="135" text-anchor="middle">User input</text>
+<rect x="4" y="203" width="100" height="62" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="221" font-size="13.5" text-anchor="middle">Web pages,</text>
+<text x="54" y="239" font-size="13.5" text-anchor="middle">email,</text>
+<text x="54" y="257" font-size="13.5" text-anchor="middle">documents</text>
+<rect x="136" y="154" width="100" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="186" y="177.5" font-size="13.5" text-anchor="middle">Labeling</text>
+<text x="186" y="196.5" font-size="13.5" text-anchor="middle">and detection</text>
+<rect x="272" y="154" width="102" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="323" y="177" font-weight="600" text-anchor="middle">Model</text>
+<text x="323" y="197" font-size="12.5" text-anchor="middle">may be hijacked</text>
+<path d="M104 130L108.5 130Q113 130 113 138L113 164Q113 172 121 172L135 172" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M104 234L108.5 234Q113 234 113 226L113 200Q113 192 121 192L135 192" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M236 182L271 182" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="469" y="91" width="124" height="78" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="531" y="116" font-size="13" font-weight="600" text-anchor="middle">Tool gateway</text>
+<text x="531" y="135" font-size="12.5" text-anchor="middle">authorization,</text>
+<text x="531" y="154" font-size="12.5" text-anchor="middle">checks, approval</text>
+<rect x="469" y="195" width="124" height="78" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="531" y="220" font-size="13" font-weight="600" text-anchor="middle">Output rendering</text>
+<text x="531" y="239" font-size="12.5" text-anchor="middle">links and images</text>
+<text x="531" y="258" font-size="12.5" text-anchor="middle">restricted</text>
+<path d="M374 172L388 172Q396 172 396 164L396 138Q396 130 404 130L468 130" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M374 192L388 192Q396 192 396 200L396 226Q396 234 404 234L468 234" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="425" y="123.5" font-size="13" text-anchor="middle" fill="#393939">tool calls</text>
+<text x="425" y="251.5" font-size="13" text-anchor="middle" fill="#393939">answer</text>
+<rect x="624" y="106" width="86" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="667" y="126" text-anchor="middle">Business</text>
+<text x="667" y="144" text-anchor="middle">systems</text>
+<rect x="624" y="210" width="86" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="667" y="230" text-anchor="middle">User</text>
+<text x="667" y="248" text-anchor="middle">interface</text>
+<path d="M593 130L623 130" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M593 234L623 234" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M667 106L667 30Q667 22 659 22L194 22Q186 22 186 30L186 153" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="383.56" y="13.5" width="82.88" height="17" fill="#FFFFFF"/>
+<text x="425" y="26.5" font-size="13" text-anchor="middle" fill="#393939">tool results</text>
+</svg>

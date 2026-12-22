@@ -10,28 +10,14 @@ Surveys classify techniques in different ways. [Sahoo et al.](https://arxiv.org/
 
 ## D.2 A Map of Prompting Techniques
 
-```mermaid
-mindmap
-  root((Taxonomy of<br/>Prompting Techniques))
-    Basic Interaction
-      Zero-Shot
-      One-Shot
-      Few-Shot
-    Reasoning
-      Chain of Thought
-      Tree of Thoughts
-      Decomposition
-    External Capabilities
-      Retrieval-Augmented Generation
-      Tool Use
-      Code Execution
-    Reliability
-      Self-Consistency
-      Self-Correction
-      Verification Chain
-```
+The table maps the four problems in D.1 to four categories of techniques:
 
-*Figure D-1: Taxonomy of Prompt Engineering Techniques*
+| Problem | Category | Techniques | Details |
+|------|------|----------|------|
+| An unclear task | **Basic interaction** | Zero-shot, one-shot, few-shot | D.3.1 |
+| Faulty reasoning | **Reasoning** | Chain of thought (CoT), tree of thoughts (ToT), decomposition | D.3.2 |
+| Missing information or capabilities | **External capabilities** | Retrieval-augmented generation (RAG), tool use, code execution | D.3.3 |
+| Inconsistent results | **Reliability** | Self-consistency, self-correction, verification chain | D.3.4 |
 
 ## D.3 Core Categories in Detail
 

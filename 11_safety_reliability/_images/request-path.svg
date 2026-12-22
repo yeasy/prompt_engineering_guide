@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 402" width="720" height="402" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">一次请求经过的安全控制</title>
+<desc id="d">请求依次经过四层。应用层负责登录和限流。数据层先脱敏。模型层检查输入与工具结果，调用模型，再检查输出，然后把回答返回用户。模型需要资料或操作时，以用户身份访问数据层，由数据层按权限检索、对工具鉴权，结果须经检查才能交给模型。三层都向运维层上报，由运维层负责审计日志、监控和告警。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="402" fill="#FFFFFF"/>
+<rect x="10" y="62" width="676" height="68" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="101" font-weight="600" fill="#525252">应用层</text>
+<rect x="10" y="144" width="676" height="72" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="185" font-weight="600" fill="#525252">模型层</text>
+<rect x="10" y="246" width="676" height="72" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="287" font-weight="600" fill="#525252">数据层</text>
+<rect x="10" y="344" width="676" height="44" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="371" font-weight="600" fill="#525252">运维层</text>
+<rect x="96" y="10" width="92" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="142" y="33" text-anchor="middle">用户提问</text>
+<rect x="570" y="10" width="92" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616" y="33" text-anchor="middle">收到回答</text>
+<rect x="92" y="73" width="100" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="142" y="101" text-anchor="middle">登录、限流</text>
+<path d="M142 46L142 72" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="212" y="260" width="76" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="250" y="287" text-anchor="middle">脱敏</text>
+<path d="M192 96L242 96Q250 96 250 104L250 259" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="314" y="155" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="366" y="176" text-anchor="middle">检查输入</text>
+<text x="366" y="194" text-anchor="middle">与工具结果</text>
+<path d="M288 282L336 282Q344 282 344 274L344 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="450" y="158" width="88" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="494" y="185" text-anchor="middle">调用模型</text>
+<rect x="572" y="158" width="88" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616" y="185" text-anchor="middle">检查输出</text>
+<path d="M418 180L449 180" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M538 180L571 180" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M616 158L616 47" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="440" y="256" width="108" height="52" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="494" y="277.5" text-anchor="middle">按权限检索</text>
+<text x="494" y="296.5" text-anchor="middle">工具鉴权</text>
+<path d="M494 202L494 255" fill="none" stroke="#0F62FE" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="504" y="235.5" font-size="13" fill="#393939">以用户身份访问</text>
+<path d="M440 282L396 282Q388 282 388 274L388 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="416" y="299.5" font-size="13" text-anchor="middle" fill="#393939">结果</text>
+<path d="M686 96L703 96" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M686 180L703 180" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M686 282L703 282" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M703 96L703 358Q703 366 695 366L687 366" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="373" y="371" text-anchor="middle">审计日志、监控、告警</text>
+</svg>

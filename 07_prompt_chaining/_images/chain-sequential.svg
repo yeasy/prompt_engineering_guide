@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 168" width="720" height="168" role="img" aria-labelledby="chain-sequential-t chain-sequential-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="chain-sequential-t">顺序链模式的执行流程</title>
+<desc id="chain-sequential-d">以生成文档摘要为例。原始文档进入步骤 1 文档预处理，得到清理后的文本；交给步骤 2 提取关键信息，得到关键信息列表；再交给步骤 3 生成摘要，得到最终摘要。任何一步的输出未通过检查，就停止，不交给下一步。</desc>
+<defs><marker id="chain-sequential-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="chain-sequential-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="168" fill="#FFFFFF"/>
+<rect x="10" y="31" width="88" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="57" text-anchor="middle">原始文档</text>
+<path d="M98 52L145 52" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-sequential-a)"/>
+<rect x="146" y="24" width="112" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="202" y="47.5" font-weight="600" text-anchor="middle">步骤 1</text>
+<text x="202" y="66" font-size="12.5" text-anchor="middle">文档预处理</text>
+<path d="M202 80L202 115" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#chain-sequential-r)"/>
+<path d="M258 52L319 52" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-sequential-a)"/>
+<rect x="266.25" y="13" width="43.5" height="30" fill="#FFFFFF" stroke-width="0"/>
+<text x="288" y="25" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">清理后</text>
+<text x="288" y="40" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">的文本</text>
+<rect x="320" y="24" width="112" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="376" y="47.5" font-weight="600" text-anchor="middle">步骤 2</text>
+<text x="376" y="66" font-size="12.5" text-anchor="middle">提取关键信息</text>
+<path d="M376 80L376 115" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#chain-sequential-r)"/>
+<path d="M432 52L493 52" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-sequential-a)"/>
+<rect x="434" y="13" width="56" height="30" fill="#FFFFFF" stroke-width="0"/>
+<text x="462" y="25" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">关键信息</text>
+<text x="462" y="40" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">列表</text>
+<rect x="494" y="24" width="112" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="550" y="47.5" font-weight="600" text-anchor="middle">步骤 3</text>
+<text x="550" y="66" font-size="12.5" text-anchor="middle">生成摘要</text>
+<path d="M550 80L550 115" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#chain-sequential-r)"/>
+<path d="M606 52L631 52" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-sequential-a)"/>
+<rect x="632" y="31" width="80" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="672" y="57" text-anchor="middle">最终摘要</text>
+<rect x="146" y="116" width="460" height="38" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="376" y="140" font-size="13" text-anchor="middle">输出未通过检查：停止，不交给下一步</text>
+</svg>

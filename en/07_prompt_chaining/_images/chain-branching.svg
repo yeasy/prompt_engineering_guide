@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-labelledby="chain-branching-t chain-branching-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="chain-branching-t">Conditional routing in a branching chain</title>
+<desc id="chain-branching-d">User input first goes through intent classification, then into one branch: product inquiry, order status, or complaint, each with its own handler. Any intent that is not known goes to the general branch. Only one branch runs each time, and its result is returned.</desc>
+<defs><marker id="chain-branching-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="chain-branching-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="226" fill="#FFFFFF"/>
+<rect x="10" y="101" width="88" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="127" text-anchor="middle">User input</text>
+<path d="M98 122L121 122" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<path d="M137 97H235L250 122L235 147H137L122 122Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="186" y="127" font-size="13" text-anchor="middle">Classify intent</text>
+<text x="427" y="20" font-size="12.5" text-anchor="middle" fill="#525252">only one branch runs each time</text>
+<path d="M250 122L263 122Q271 122 271 114L271 61Q271 53 279 53L291 53" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<rect x="292" y="34" width="270" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="306" y="58">Product inquiry</text>
+<text x="548" y="57.5" font-size="12" text-anchor="end" fill="#525252">handle_product_inquiry</text>
+<path d="M562 53L577 53Q585 53 585 61L585 114Q585 122 593 122L609 122" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<path d="M250 122L263 122Q271 122 271 114L271 107Q271 99 279 99L291 99" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<rect x="292" y="80" width="270" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="306" y="104">Order status</text>
+<text x="548" y="103.5" font-size="12" text-anchor="end" fill="#525252">handle_order_status</text>
+<path d="M562 99L577 99Q585 99 585 107L585 114Q585 122 593 122L609 122" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<path d="M250 122L263 122Q271 122 271 130L271 137Q271 145 279 145L291 145" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<rect x="292" y="126" width="270" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="306" y="150">Complaint</text>
+<text x="548" y="149.5" font-size="12" text-anchor="end" fill="#525252">handle_complaint</text>
+<path d="M562 145L577 145Q585 145 585 137L585 130Q585 122 593 122L609 122" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<path d="M250 122L263 122Q271 122 271 130L271 183Q271 191 279 191L291 191" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<rect x="292" y="172" width="270" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="306" y="196">Anything else</text>
+<text x="548" y="195.5" font-size="12" text-anchor="end" fill="#525252">handle_general</text>
+<path d="M562 191L577 191Q585 191 585 183L585 130Q585 122 593 122L609 122" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-branching-a)"/>
+<rect x="610" y="101" width="102" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="661" y="127" text-anchor="middle">Return reply</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 266" width="720" height="266" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Querying data in natural language: what the model and the program do</title>
+<desc id="d">The workflow has two lanes, one for the model and one for the program. After the user asks a question in natural language, the program retrieves the table schema and the model generates one SELECT query. If the schema cannot answer the question, the model says what data is missing and does not generate SQL. The program runs the query with a read-only account and limits the accessible tables, execution time, and number of rows returned. The model then explains the results, which gives the report.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="266" fill="#FFFFFF"/>
+<rect x="128" y="12" width="476" height="108" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="140" y="33" font-size="13" font-weight="600" fill="#525252">Model</text>
+<rect x="128" y="142" width="476" height="112" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="140" y="163" font-size="13" font-weight="600" fill="#525252">Program</text>
+<rect x="8" y="180" width="104" height="54" rx="26" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="60.0" y="203.0" font-size="12" text-anchor="middle">Natural language</text>
+<text x="60.0" y="221.0" font-size="12" text-anchor="middle">question</text>
+<path d="M112 207L137 207" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="138" y="179" width="124" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="200.0" y="202.5" font-weight="600" text-anchor="middle">Get the schema</text>
+<text x="200.0" y="221.5" font-size="12.5" text-anchor="middle">Tables, columns</text>
+<path d="M214 179L214 105" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="138" y="48" width="124" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="200.0" y="71.5" font-weight="600" text-anchor="middle">Generate SQL</text>
+<text x="200.0" y="90.5" font-size="12.5" text-anchor="middle">One SELECT query</text>
+<path d="M262 76L333 76" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="298" y="69" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">can&#x27;t answer</text>
+<rect x="334" y="48" width="126" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="397.0" y="71.5" font-weight="600" text-anchor="middle">List missing data</text>
+<text x="397.0" y="90.5" font-size="12.5" text-anchor="middle">No SQL generated</text>
+<path d="M244 104L244 123Q244 131 252 131L358 131Q366 131 366 139L366 169" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="285" y="122" width="40" height="18" fill="#FFFFFF"/><text x="305" y="135.5" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">SQL</text>
+<rect x="284" y="170" width="164" height="74" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="366.0" y="193.0" font-weight="600" text-anchor="middle">Run the query</text>
+<text x="366.0" y="212.0" font-size="12.5" text-anchor="middle">Read-only account; limits</text>
+<text x="366.0" y="231.0" font-size="12.5" text-anchor="middle">on tables, time, and rows</text>
+<path d="M448 207L524 207Q532 207 532 199L532 105" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="490" y="200" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">results</text>
+<rect x="469" y="48" width="126" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="532.0" y="71.5" font-weight="600" text-anchor="middle">Explain results</text>
+<text x="532.0" y="90.5" font-size="12.5" text-anchor="middle">Findings, definitions</text>
+<path d="M595 76L619 76" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="620" y="53" width="92" height="46" rx="23.0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="666.0" y="81.0" text-anchor="middle">Report</text>
+</svg>

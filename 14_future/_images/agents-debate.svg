@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">对话式协作：两个智能体讨论，裁判给出结论</title>
+<desc id="d">议题同时交给智能体 A（正方）和智能体 B（反方）。双方进行多轮讨论，轮数有限制。讨论内容交给裁判智能体，裁判以测试结果、引用的原文等外部证据为准，给出最终结论。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="226" fill="#FFFFFF"/>
+<rect x="12" y="86" width="100" height="46" rx="23.0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="62.0" y="114.0" text-anchor="middle">议题</text>
+<rect x="608" y="86" width="100" height="46" rx="23.0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="114.0" text-anchor="middle">最终结论</text>
+<rect x="172" y="20" width="160" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="252.0" y="42.5" font-weight="600" text-anchor="middle">智能体 A</text>
+<text x="252.0" y="61.5" font-size="12.5" text-anchor="middle">正方：编写或提出</text>
+<rect x="172" y="144" width="160" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="252.0" y="166.5" font-weight="600" text-anchor="middle">智能体 B</text>
+<text x="252.0" y="185.5" font-size="12.5" text-anchor="middle">反方：审查或质疑</text>
+<path d="M112 101L134 101Q142 101 142 93L142 55Q142 47 150 47L171 47" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M112 117L134 117Q142 117 142 125L142 163Q142 171 150 171L171 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M252 76L252 142" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#b)"/>
+<text x="262" y="113" font-size="12" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">多轮讨论，限制轮数</text>
+<rect x="428" y="81" width="144" height="56" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="500.0" y="104.5" font-weight="600" text-anchor="middle">裁判智能体</text>
+<text x="500.0" y="123.5" font-size="12.5" text-anchor="middle">给出结论</text>
+<path d="M572 109L607 109" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M332 47L452 47Q460 47 460 55L460 80" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="396" y="40" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">意见</text>
+<path d="M332 171L452 171Q460 171 460 163L460 138" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="396" y="164" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">意见</text>
+<rect x="484" y="164" width="160" height="50" rx="6" fill="#F7F8FA" stroke="#A8A8A8" stroke-width="1"/>
+<text x="564.0" y="184.5" font-weight="600" text-anchor="middle">外部证据</text>
+<text x="564.0" y="203.5" font-size="12.5" text-anchor="middle">测试结果、引用的原文</text>
+<path d="M540 164L540 138" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>

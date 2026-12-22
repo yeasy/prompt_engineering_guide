@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" width="720" height="326" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">How the model and the program share the ReAct loop</title>
+<desc id="d">After the task starts, the model writes a Thought to work out what is missing. If the information is sufficient, it outputs an Answer, the final answer. If not, it outputs an Action that names a tool and its arguments. The program runs the tool, puts the result back into the context as an Observation, and checks the step limit. Under the limit, the loop returns to Thought for the next round. At the limit, the program stops and reports the task as unfinished.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="326" fill="#FFFFFF"/>
+<rect x="112" y="10" width="598" height="168" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="112" y="206" width="598" height="110" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="126" y="33" font-weight="600" fill="#525252">Model</text>
+<text x="126" y="229" font-weight="600" fill="#525252">Program</text>
+<rect x="10" y="114" width="84" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="52" y="141" text-anchor="middle">Task</text>
+<path d="M94 136L125 136" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="126" y="108" width="172" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="212" y="131" font-weight="600" text-anchor="middle">Thought</text>
+<text x="212" y="151" font-size="12.5" text-anchor="middle">Work out what is missing</text>
+<path d="M359.556 108H468.444L484 136L468.444 164H359.556L344 136Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414" y="132" text-anchor="middle">Enough</text>
+<text x="414" y="150" text-anchor="middle">information?</text>
+<rect x="530" y="108" width="172" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616" y="131" font-weight="600" text-anchor="middle">Action</text>
+<text x="616" y="151" font-size="12.5" text-anchor="middle">Pick a tool and arguments</text>
+<rect x="328" y="21" width="172" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414" y="41" font-weight="600" text-anchor="middle">Answer</text>
+<text x="414" y="61" font-size="12.5" text-anchor="middle">Give the final answer</text>
+<path d="M298 136L343 136" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M484 136L529 136" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="492.98" y="116.5" width="22.04" height="17" fill="#F7F8FA"/>
+<text x="504" y="129.5" font-size="13" text-anchor="middle" fill="#393939">No</text>
+<path d="M414 108L414 72" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="415.47" y="81.5" width="29.06" height="17" fill="#F7F8FA"/>
+<text x="430" y="94.5" font-size="13" text-anchor="middle" fill="#393939">Yes</text>
+<rect x="530" y="238" width="172" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616" y="261" font-weight="600" text-anchor="middle">Run the tool</text>
+<text x="616" y="281" font-size="12.5" text-anchor="middle">Return a result or an error</text>
+<rect x="325" y="238" width="178" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414" y="261" font-weight="600" text-anchor="middle">Observation</text>
+<text x="414" y="281" font-size="12.5" text-anchor="middle">Put the result in the context</text>
+<path d="M152.556 238H271.444L287 266L271.444 294H152.556L137 266Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="212" y="262" text-anchor="middle">Step limit</text>
+<text x="212" y="280" text-anchor="middle">reached?</text>
+<path d="M616 164L616 237" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M530 266L504 266" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M325 266L288 266" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M212 238L212 165" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="215.54" y="183.5" width="96.92" height="17" fill="#FFFFFF"/>
+<text x="264" y="196.5" font-size="13" text-anchor="middle" fill="#393939">No: next round</text>
+<path d="M137 266L97 266" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="127" y="258.5" font-size="13" text-anchor="middle" fill="#393939">Yes</text>
+<rect x="8" y="241" width="88" height="50" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="52" y="261.5" font-size="13.5" text-anchor="middle">Stop; report</text>
+<text x="52" y="280.5" font-size="13.5" text-anchor="middle">unfinished</text>
+</svg>

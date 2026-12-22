@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">开发者消息的四个部分及其先后顺序</title>
+<desc id="d">请求由 developer 消息和 user 消息组成。developer 消息从前到后分为四部分：身份，写用途、沟通风格和总体目标；指令，写该做什么、不该做什么；示例，写输入与期望输出，可以省略；上下文，放回答所需的资料。身份、指令和示例在各次请求中保持不变，放在前面，便于命中缓存。上下文以及 user 消息中的当前问题和用户数据每次可能不同，放在后面。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="346" fill="#FFFFFF"/>
+<rect x="16" y="12" width="420" height="224" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="30" y="35" font-size="13" fill="#525252"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">developer</tspan> 消息</text>
+<rect x="28" y="46" width="396" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="71.0" font-weight="600">身份</text>
+<text x="116" y="71.0" font-size="13" fill="#393939">用途、沟通风格和总体目标</text>
+<rect x="28" y="92" width="396" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="117.0" font-weight="600">指令</text>
+<text x="116" y="117.0" font-size="13" fill="#393939">该做什么，不该做什么</text>
+<rect x="28" y="138" width="396" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="163.0" font-weight="600">示例</text>
+<text x="116" y="163.0" font-size="13" fill="#393939">输入与期望输出，可省略</text>
+<rect x="28" y="184" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="209.0" font-weight="600">上下文</text>
+<text x="116" y="209.0" font-size="13" fill="#393939">回答所需的资料</text>
+<rect x="16" y="248" width="420" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="30" y="271" font-size="13" fill="#525252"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">user</tspan> 消息</text>
+<rect x="28" y="282" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="307.0" font-weight="600">问题</text>
+<text x="116" y="307.0" font-size="13" fill="#393939">当前问题和用户数据</text>
+<path d="M446 50h6a4 4 0 0 1 4 4V170a4 4 0 0 1 -4 4h-6M456 112h8" fill="none" stroke="#A8A8A8" stroke-width="1.2"/>
+<text x="476" y="98.0" font-weight="600">保持不变，放在前面</text>
+<text x="476" y="117.0" font-size="13" fill="#525252">各次请求的前缀相同，</text>
+<text x="476" y="136.0" font-size="13" fill="#525252">便于命中提示词缓存</text>
+<path d="M446 188h6a4 4 0 0 1 4 4V314a4 4 0 0 1 -4 4h-6M456 253h8" fill="none" stroke="#A8A8A8" stroke-width="1.2"/>
+<text x="476" y="239.0" font-weight="600">每次可能不同，放在后面</text>
+<text x="476" y="258.0" font-size="13" fill="#525252">改动这部分，</text>
+<text x="476" y="277.0" font-size="13" fill="#525252">不影响前面的缓存</text>
+</svg>

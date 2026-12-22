@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" width="720" height="284" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">Gemini 通用型号的输入与输出</title>
+<desc id="d">一次请求的 input 可以包含图像、视频、PDF 等文档、音频和文本。图像、视频和文档可以分别设置 resolution，文本写任务和各份材料的用途。这些内容交给 Gemini 通用型号，只输出文本，包括代码和 JSON。生成图像、语音或视频要改用各自的专用型号。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="284" fill="#FFFFFF"/>
+<rect x="16" y="12" width="310" height="260" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="30" y="35" font-size="13" fill="#525252">一次请求的 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">input</tspan></text>
+<rect x="28" y="46" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="70.0" font-weight="600">图像</text>
+<text x="146" y="70.0" font-size="13" fill="#393939">可设 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">resolution</tspan></text>
+<rect x="28" y="90" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="114.0" font-weight="600">视频</text>
+<text x="146" y="114.0" font-size="13" fill="#393939">可设 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">resolution</tspan></text>
+<rect x="28" y="134" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="158.0" font-weight="600">PDF 等文档</text>
+<text x="146" y="158.0" font-size="13" fill="#393939">可设 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">resolution</tspan></text>
+<rect x="28" y="178" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="202.0" font-weight="600">音频</text>
+<text x="146" y="202.0" font-size="13" fill="#393939">—</text>
+<rect x="28" y="222" width="286" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="246.0" font-weight="600">文本</text>
+<text x="146" y="246.0" font-size="13" fill="#393939">任务和各份材料的用途</text>
+<path d="M326 143L365 143" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="366" y="111" width="138" height="64" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="435.0" y="138.5" font-weight="600" text-anchor="middle">Gemini</text>
+<text x="435.0" y="157.5" font-size="14" text-anchor="middle"><tspan font-weight="600">通用型号</tspan></text>
+<path d="M504 143L543 143" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="544" y="111" width="160" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="624.0" y="138.5" font-weight="600" text-anchor="middle">文本</text>
+<text x="624.0" y="157.5" font-size="12.5" text-anchor="middle">含代码和 JSON</text>
+<rect x="544" y="208" width="160" height="64" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="624.0" y="235.5" font-size="13" text-anchor="middle">图像、语音、视频</text>
+<text x="624.0" y="254.5" font-size="12.5" text-anchor="middle">改用各自的专用型号</text>
+</svg>

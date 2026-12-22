@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 416" width="720" height="416" role="img" aria-labelledby="prompt-elements-t prompt-elements-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="prompt-elements-t">提示词的六大核心要素</title>
+<desc id="prompt-elements-d">以产品评论分析提示词为例，从上到下依次是：角色，写专业领域和表达风格；任务指令，写目标和具体操作；上下文，写背景知识和约束条件；输出格式，写结构要求和风格标准；示例，给输入输出对和边界情况；输入数据，放待处理内容，并用标签或分隔符标明起止。任务指令和输入数据用蓝色标出，简单任务往往只需要这两项。</desc>
+<defs><marker id="prompt-elements-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="prompt-elements-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="416" fill="#FFFFFF"/>
+<rect x="10" y="10" width="440" height="396" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="230" y="31" font-size="13" text-anchor="middle" fill="#525252">提示词</text>
+<text x="502" y="31" font-size="13" fill="#525252">要素与内容</text>
+<rect x="22" y="42" width="416" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="36" y="63" font-size="13" font-weight="600"># 角色</text>
+<text x="36" y="83" font-size="13">你是一位专业的产品评论分析师，擅长……</text>
+<path d="M438 68L490 68" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="502" y="64" font-weight="600">角色/身份</text>
+<text x="502" y="83" font-size="12.5" fill="#525252">专业领域、表达风格</text>
+<rect x="22" y="102" width="416" height="52" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="36" y="123" font-size="13" font-weight="600"># 任务</text>
+<text x="36" y="143" font-size="13">分析产品评论，提取关键信息并进行情感分类。</text>
+<path d="M438 128L490 128" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="502" y="124" font-weight="600">任务指令</text>
+<text x="502" y="143" font-size="12.5" fill="#525252">目标定义、具体操作</text>
+<rect x="22" y="162" width="416" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="36" y="183" font-size="13" font-weight="600"># 上下文</text>
+<text x="36" y="203" font-size="13">这是一款新上市的无线蓝牙耳机……</text>
+<path d="M438 188L490 188" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="502" y="184" font-weight="600">上下文</text>
+<text x="502" y="203" font-size="12.5" fill="#525252">背景知识、约束条件</text>
+<rect x="22" y="222" width="416" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="36" y="243" font-size="13" font-weight="600"># 输出格式</text>
+<text x="36" y="263" font-size="13">只输出一个 JSON 对象，字段如下……</text>
+<path d="M438 248L490 248" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="502" y="244" font-weight="600">输出格式</text>
+<text x="502" y="263" font-size="12.5" fill="#525252">结构要求、风格标准</text>
+<rect x="22" y="282" width="416" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="36" y="303" font-size="13" font-weight="600"># 示例</text>
+<text x="36" y="323" font-size="13">输入：音质很棒……　输出：{ …… }</text>
+<path d="M438 308L490 308" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="502" y="304" font-weight="600">示例</text>
+<text x="502" y="323" font-size="12.5" fill="#525252">输入输出对、边界情况</text>
+<rect x="22" y="342" width="416" height="52" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="36" y="363" font-size="13" font-weight="600"># 待分析评论</text>
+<text x="36" y="383" font-size="13">&quot;&quot;&quot; 买来一个月了，音质确实可以…… &quot;&quot;&quot;</text>
+<path d="M438 368L490 368" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="502" y="364" font-weight="600">输入数据</text>
+<text x="502" y="383" font-size="12.5" fill="#525252">待处理内容、起止标记</text>
+</svg>

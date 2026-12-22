@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 474" width="720" height="474" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">How Self-RAG generates an answer segment by segment</title>
+<desc id="d">For each segment, the model first uses the question and the text so far to decide whether the next segment needs retrieval. If not, it generates the segment directly. If so, it retrieves several documents, generates one candidate segment from each, and scores the candidates with reflection tokens. IsREL asks whether the document is relevant, IsSUP whether the document supports the text, and IsUSE whether the response is useful. The highest-scoring candidates are kept. Then it checks whether the answer is complete. If not, it returns to the start for the next segment. If so, it returns the answer.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="474" fill="#FFFFFF"/>
+<rect x="10" y="14" width="164" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="92" y="35.5" text-anchor="middle">Question and</text>
+<text x="92" y="54.5" text-anchor="middle">text so far</text>
+<path d="M265 13H435L450 40L435 67H265L250 40Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="350" y="36" text-anchor="middle">Does the next segment</text>
+<text x="350" y="54" text-anchor="middle">need retrieval?</text>
+<rect x="590" y="14" width="120" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="650" y="35.5" text-anchor="middle">Generate the</text>
+<text x="650" y="54.5" text-anchor="middle">next segment</text>
+<path d="M174 40L249 40" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M450 40L589 40" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="508.98" y="31.5" width="22.04" height="17" fill="#FFFFFF"/>
+<text x="520" y="44.5" font-size="13" text-anchor="middle" fill="#393939">No</text>
+<rect x="44" y="108" width="520" height="184" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="60" y="132" font-weight="600" fill="#525252">Retrieve documents, one candidate each</text>
+<path d="M350 67L350 107" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="355.47" y="78.5" width="29.06" height="17" fill="#FFFFFF"/>
+<text x="370" y="91.5" font-size="13" text-anchor="middle" fill="#393939">Yes</text>
+<rect x="58" y="149" width="64" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="90" y="171" text-anchor="middle">Doc 1</text>
+<rect x="144" y="149" width="96" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="192" y="171" font-size="13.5" text-anchor="middle">Candidate 1</text>
+<path d="M122 166L143 166" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M240 166L265 166" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="58" y="195" width="64" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="90" y="217" text-anchor="middle">Doc 2</text>
+<rect x="144" y="195" width="96" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="192" y="217" font-size="13.5" text-anchor="middle">Candidate 2</text>
+<path d="M122 212L143 212" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M240 212L265 212" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="58" y="241" width="64" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">Doc 3</text>
+<rect x="144" y="241" width="96" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="192" y="263" font-size="13.5" text-anchor="middle">Candidate 3</text>
+<path d="M122 258L143 258" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M240 258L265 258" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="266" y="149" width="156" height="126" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="344" y="175" font-weight="600" text-anchor="middle">Score with reflection</text>
+<text x="344" y="196" font-weight="600" text-anchor="middle">tokens</text>
+<text x="344" y="217" font-size="13" text-anchor="middle">IsREL: doc relevant?</text>
+<text x="344" y="238" font-size="13" text-anchor="middle">IsSUP: text supported?</text>
+<text x="344" y="259" font-size="13" text-anchor="middle">IsUSE: useful?</text>
+<rect x="444" y="176" width="108" height="72" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="498" y="198" font-size="13.5" text-anchor="middle">Keep the</text>
+<text x="498" y="217" font-size="13.5" text-anchor="middle">top-scoring</text>
+<text x="498" y="236" font-size="13.5" text-anchor="middle">candidates</text>
+<path d="M422 212L443 212" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M587 333H693L708 360L693 387H587L572 360Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="640" y="356" text-anchor="middle">Answer</text>
+<text x="640" y="374" text-anchor="middle">complete?</text>
+<path d="M552 212L598 212Q606 212 606 220L606 332" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M668 66L668 332" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M572 360L34 360Q26 360 26 352L26 67" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="244.52" y="351.5" width="110.96" height="17" fill="#FFFFFF"/>
+<text x="300" y="364.5" font-size="13" text-anchor="middle" fill="#393939">No: next segment</text>
+<path d="M640 387L640 427" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="645.47" y="397.5" width="29.06" height="17" fill="#FFFFFF"/>
+<text x="660" y="410.5" font-size="13" text-anchor="middle" fill="#393939">Yes</text>
+<rect x="570" y="428" width="140" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="640" y="453" text-anchor="middle">Return the answer</text>
+</svg>

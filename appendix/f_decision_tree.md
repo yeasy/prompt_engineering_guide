@@ -4,42 +4,9 @@
 
 ## 快速参考决策树
 
-```mermaid
-flowchart TD
-    Start["开始：写出任务和验收标准"] --> Need{"缺少资料，<br/>或要执行操作?"}
+图中的四步对应下文的详细指南，虚线框表示不增加技术：
 
-    Need -->|缺少资料| RAG["RAG"]
-    Need -->|要执行操作| Tool["工具调用"]
-    Need -->|都不需要| Format{"输出由<br/>程序解析?"}
-    RAG --> Format
-    Tool --> Format
-
-    Format -->|是| Schema["结构化输出"]
-    Format -->|否| Test{"零样本提示词<br/>测试达标?"}
-    Schema --> Test
-
-    Test -->|是| Done["完成，定期复测"]
-    Test -->|否| Error{"主要是<br/>哪类错误?"}
-
-    Error -->|格式或判断标准| FewShot["少样本"]
-    Error -->|推理| CoT["思维链或推理模型"]
-    Error -->|遗漏要求| Chain["提示词链"]
-    Error -->|时对时错| Vote["自洽性或验证链"]
-
-    FewShot --> Retest["复测；仍不达标，<br/>重新判断错误类型"]
-    CoT --> Retest
-    Chain --> Retest
-    Vote --> Retest
-
-    style Done fill:#c8e6c9
-    style RAG fill:#e3f2fd
-    style Tool fill:#e3f2fd
-    style Schema fill:#e3f2fd
-    style FewShot fill:#fff3e0
-    style CoT fill:#fff3e0
-    style Chain fill:#fff3e0
-    style Vote fill:#fff3e0
-```
+![提示词技术决策树](_images/technique-decision-tree.svg)
 
 各项技术可以叠加。例如，回答保修问题的客服系统可能同时需要 RAG、结构化输出和少量示例。
 

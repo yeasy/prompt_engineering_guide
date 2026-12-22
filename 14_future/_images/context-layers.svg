@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">上下文三层内容在连续请求中的变化</title>
+<desc id="d">上下文由三层组成。静态层包括系统提示词、工具定义和行为准则，各次请求保持不变，放在最前面，便于命中提示词缓存。动态层包括检索内容、记忆和状态信息，按任务检索或读取，每次请求的内容和长度都可能不同。交互层包括对话历史和当前输入，逐轮增长，压缩后变短。每次请求把三层组装成上下文，交给大语言模型。条形长短为示意。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="346" fill="#FFFFFF"/>
+<text x="16" y="20" font-size="12.5" fill="#525252">层与内容</text>
+<text x="200" y="20" font-size="12.5" fill="#525252">每次请求占用的长度（示意）</text>
+<text x="556" y="20" font-size="12.5" fill="#525252">处理方式</text>
+<text x="200" y="40" font-size="12.5" fill="#393939">请求 1</text>
+<text x="284" y="40" font-size="12.5" fill="#393939">请求 2</text>
+<text x="368" y="40" font-size="12.5" fill="#393939">请求 3</text>
+<text x="452" y="40" font-size="12.5" fill="#393939">压缩后</text>
+<rect x="8" y="48" width="704" height="70" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="72" font-weight="600">静态层</text>
+<text x="20" y="90" font-size="12.5" fill="#393939">系统提示词、工具定义、</text>
+<text x="20" y="107" font-size="12.5" fill="#393939">行为准则</text>
+<rect x="200" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="284" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="368" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="452" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<text x="556" y="71.0" font-size="13.5" font-weight="600">保持不变</text>
+<text x="556" y="88.0" font-size="12.5" fill="#525252">放在最前面，</text>
+<text x="556" y="105.0" font-size="12.5" fill="#525252">便于命中缓存</text>
+<rect x="8" y="126" width="704" height="70" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="150" font-weight="600">动态层</text>
+<text x="20" y="168" font-size="12.5" fill="#393939">检索内容、记忆、状态信息</text>
+<rect x="200" y="153.0" width="34" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="284" y="153.0" width="60" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="368" y="153.0" width="24" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="452" y="153.0" width="46" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<text x="556" y="157.5" font-size="13.5" font-weight="600">按任务变化</text>
+<text x="556" y="174.5" font-size="12.5" fill="#525252">需要时检索或读取</text>
+<rect x="8" y="204" width="704" height="70" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="228" font-weight="600">交互层</text>
+<text x="20" y="246" font-size="12.5" fill="#393939">对话历史、当前输入</text>
+<rect x="200" y="231.0" width="14" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="284" y="231.0" width="38" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="368" y="231.0" width="64" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="452" y="231.0" width="22" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<text x="556" y="235.5" font-size="13.5" font-weight="600">逐轮增长</text>
+<text x="556" y="252.5" font-size="12.5" fill="#525252">需要定期压缩</text>
+<path d="M228 274L228 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M312 274L312 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M396 274L396 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M480 274L480 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="196" y="304" width="328" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="327.0" font-weight="600" text-anchor="middle">大语言模型</text>
+<text x="16" y="318.5" font-size="12.5" fill="#525252">每次请求都把三层</text>
+<text x="16" y="335.5" font-size="12.5" fill="#525252">组装成上下文</text>
+</svg>

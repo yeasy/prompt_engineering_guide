@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 264" width="720" height="264" role="img" aria-labelledby="self-consistency-vote-t self-consistency-vote-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="self-consistency-vote-t">自洽性的多路径采样与投票机制</title>
+<desc id="self-consistency-vote-d">同一个问题用同一条提示词独立请求 5 次，得到 5 条推理路径。路径 1、2、4、5 的答案是 A，路径 3 的答案是 B。统计得票：A 得 4 票，得票比例 0.8；B 得 1 票，得票比例 0.2。最终答案取得票最多的 A。</desc>
+<defs><marker id="self-consistency-vote-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="self-consistency-vote-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="264" fill="#FFFFFF"/>
+<rect x="10" y="111" width="86" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="53" y="137" font-weight="600" text-anchor="middle">问题</text>
+<rect x="11" y="158" width="84" height="32" fill="#FFFFFF" stroke-width="0"/>
+<text x="53" y="170.5" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">同一提示词</text>
+<text x="53" y="186.5" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">独立请求 5 次</text>
+<path d="M96 132L112 132Q120 132 120 124L120 48Q120 40 128 40L149 40" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="150" y="20" width="120" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="210" y="45" text-anchor="middle">推理路径 1</text>
+<path d="M270 40L291 40" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="292" y="20" width="76" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="330" y="45" text-anchor="middle">答案 A</text>
+<path d="M368 40L384 40Q392 40 392 48L392 124Q392 132 400 132L415 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<path d="M96 132L112 132Q120 132 120 124L120 94Q120 86 128 86L149 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="150" y="66" width="120" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="210" y="91" text-anchor="middle">推理路径 2</text>
+<path d="M270 86L291 86" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="292" y="66" width="76" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="330" y="91" text-anchor="middle">答案 A</text>
+<path d="M368 86L384 86Q392 86 392 94L392 124Q392 132 400 132L415 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<path d="M96 132L149 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="150" y="112" width="120" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="210" y="137" text-anchor="middle">推理路径 3</text>
+<path d="M270 132L291 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="292" y="112" width="76" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="330" y="137" text-anchor="middle">答案 B</text>
+<path d="M368 132L415 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<path d="M96 132L112 132Q120 132 120 140L120 170Q120 178 128 178L149 178" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="150" y="158" width="120" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="210" y="183" text-anchor="middle">推理路径 4</text>
+<path d="M270 178L291 178" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="292" y="158" width="76" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="330" y="183" text-anchor="middle">答案 A</text>
+<path d="M368 178L384 178Q392 178 392 170L392 140Q392 132 400 132L415 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<path d="M96 132L112 132Q120 132 120 140L120 216Q120 224 128 224L149 224" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="150" y="204" width="120" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="210" y="229" text-anchor="middle">推理路径 5</text>
+<path d="M270 224L291 224" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="292" y="204" width="76" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="330" y="229" text-anchor="middle">答案 A</text>
+<path d="M368 224L384 224Q392 224 392 216L392 140Q392 132 400 132L415 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="416" y="70" width="186" height="124" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="509" y="92" font-size="13" text-anchor="middle" fill="#525252">票数与得票比例</text>
+<text x="434" y="125" font-weight="600" text-anchor="middle">A</text>
+<rect x="446" y="112" width="14" height="16" rx="3" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="463" y="112" width="14" height="16" rx="3" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="480" y="112" width="14" height="16" rx="3" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="497" y="112" width="14" height="16" rx="3" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="519" y="125" font-size="12.5">4 票，0.8</text>
+<text x="434" y="167" font-weight="600" text-anchor="middle">B</text>
+<rect x="446" y="154" width="14" height="16" rx="3" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="468" y="167" font-size="12.5">1 票，0.2</text>
+<path d="M602 132L625 132" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#self-consistency-vote-a)"/>
+<rect x="626" y="105" width="86" height="54" rx="27" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="669" y="129" font-size="13" text-anchor="middle">最终答案</text>
+<text x="669" y="149" font-size="15" font-weight="600" text-anchor="middle">A</text>
+</svg>

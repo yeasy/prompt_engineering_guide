@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 326" width="720" height="326" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">ReAct 循环中模型与程序的分工</title>
+<desc id="d">任务开始后，模型先写出 Thought，判断还缺什么信息。资料足够时输出 Answer，即最终答案；资料不足时输出 Action，选择工具并给出参数。程序执行工具，把结果作为 Observation 放回上下文，再检查步数上限：未达上限则回到 Thought 进入下一轮，达到上限则停止并报告未完成。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="326" fill="#FFFFFF"/>
+<rect x="112" y="10" width="598" height="168" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="112" y="206" width="598" height="110" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="126" y="33" font-weight="600" fill="#525252">模型</text>
+<text x="126" y="229" font-weight="600" fill="#525252">程序</text>
+<rect x="10" y="114" width="84" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="52" y="141" text-anchor="middle">任务</text>
+<path d="M94 136L129 136" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="130" y="108" width="164" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="212" y="131" font-weight="600" text-anchor="middle">Thought</text>
+<text x="212" y="151" font-size="13" text-anchor="middle">判断还缺什么信息</text>
+<path d="M359.556 108H468.444L484 136L468.444 164H359.556L344 136Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414" y="141" text-anchor="middle">资料足够？</text>
+<rect x="534" y="108" width="164" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616" y="131" font-weight="600" text-anchor="middle">Action</text>
+<text x="616" y="151" font-size="13" text-anchor="middle">选择工具，给出参数</text>
+<rect x="332" y="21" width="164" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414" y="41" font-weight="600" text-anchor="middle">Answer</text>
+<text x="414" y="61" font-size="13" text-anchor="middle">输出最终答案</text>
+<path d="M294 136L343 136" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M484 136L533 136" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="495.5" y="116.5" width="21" height="17" fill="#F7F8FA"/>
+<text x="506" y="129.5" font-size="13" text-anchor="middle" fill="#393939">否</text>
+<path d="M414 108L414 72" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="415.5" y="81.5" width="21" height="17" fill="#F7F8FA"/>
+<text x="426" y="94.5" font-size="13" text-anchor="middle" fill="#393939">是</text>
+<rect x="534" y="238" width="164" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="616" y="261" font-weight="600" text-anchor="middle">执行工具</text>
+<text x="616" y="281" font-size="13" text-anchor="middle">返回结果或错误信息</text>
+<rect x="332" y="238" width="164" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414" y="261" font-weight="600" text-anchor="middle">Observation</text>
+<text x="414" y="281" font-size="13" text-anchor="middle">把结果放回上下文</text>
+<path d="M152.556 238H271.444L287 266L271.444 294H152.556L137 266Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="212" y="271" text-anchor="middle">达到步数上限？</text>
+<path d="M616 164L616 237" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M534 266L497 266" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M332 266L288 266" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M212 238L212 165" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="217.5" y="183.5" width="73" height="17" fill="#FFFFFF"/>
+<text x="254" y="196.5" font-size="13" text-anchor="middle" fill="#393939">否，下一轮</text>
+<path d="M137 266L97 266" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="125" y="258.5" font-size="13" text-anchor="middle" fill="#393939">是</text>
+<rect x="8" y="241" width="88" height="50" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="52" y="261.5" text-anchor="middle">停止，报告</text>
+<text x="52" y="280.5" text-anchor="middle">未完成</text>
+</svg>

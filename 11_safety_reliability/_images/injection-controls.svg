@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 292" width="720" height="292" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">两类防护措施在数据流中的位置</title>
+<desc id="d">用户输入以及网页、邮件、文档先经过标注与检测，再进入模型。标注、检测和系统提示词只能降低概率，模型仍可能被操控。模型的工具调用须经工具网关鉴权、校验和审批，才能到达业务系统；工具结果返回后要重新经过标注与检测。模型的回答须经输出渲染限制链接和图片，才能显示在用户界面。工具网关和输出渲染由程序强制执行。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="292" fill="#FFFFFF"/>
+<rect x="122" y="46" width="262" height="236" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="458" y="46" width="146" height="236" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="370" y="70" font-weight="600" text-anchor="end" fill="#525252">降低概率</text>
+<text x="472" y="70" font-weight="600" fill="#525252">程序强制</text>
+<rect x="4" y="108" width="100" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="135" text-anchor="middle">用户输入</text>
+<rect x="4" y="210" width="100" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="230" text-anchor="middle">网页、邮件、</text>
+<text x="54" y="248" text-anchor="middle">文档</text>
+<rect x="136" y="154" width="100" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="186" y="187" text-anchor="middle">标注与检测</text>
+<rect x="272" y="154" width="102" height="56" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="323" y="177" font-weight="600" text-anchor="middle">模型</text>
+<text x="323" y="197" font-size="13" text-anchor="middle">可能被操控</text>
+<path d="M104 130L108.5 130Q113 130 113 138L113 164Q113 172 121 172L135 172" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M104 234L108.5 234Q113 234 113 226L113 200Q113 192 121 192L135 192" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M236 182L271 182" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="472" y="100" width="118" height="60" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="531" y="125.5" font-weight="600" text-anchor="middle">工具网关</text>
+<text x="531" y="144.5" font-size="13" text-anchor="middle">鉴权、校验、审批</text>
+<rect x="472" y="204" width="118" height="60" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="531" y="229.5" font-weight="600" text-anchor="middle">输出渲染</text>
+<text x="531" y="248.5" font-size="13" text-anchor="middle">限制链接和图片</text>
+<path d="M374 172L388 172Q396 172 396 164L396 138Q396 130 404 130L471 130" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M374 192L388 192Q396 192 396 200L396 226Q396 234 404 234L471 234" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="425" y="123.5" font-size="13" text-anchor="middle" fill="#393939">工具调用</text>
+<text x="425" y="251.5" font-size="13" text-anchor="middle" fill="#393939">回答</text>
+<rect x="624" y="108" width="86" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="667" y="135" text-anchor="middle">业务系统</text>
+<rect x="624" y="212" width="86" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="667" y="239" text-anchor="middle">用户界面</text>
+<path d="M590 130L623 130" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M590 234L623 234" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M667 108L667 30Q667 22 659 22L194 22Q186 22 186 30L186 153" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="395" y="13.5" width="60" height="17" fill="#FFFFFF"/>
+<text x="425" y="26.5" font-size="13" text-anchor="middle" fill="#393939">工具结果</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" width="720" height="446" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">CRAG 按两个阈值选择处理方式</title>
+<desc id="d">检索后，评估器为每篇资料打分，再与上下两个阈值比较。至少一篇高于上阈值为 Correct，提炼资料中的相关部分；介于两者之间为 Ambiguous，提炼资料并搜索网页；全部低于下阈值为 Incorrect，舍弃资料，改为搜索网页。三种情况最后都生成回答。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="446" fill="#FFFFFF"/>
+<rect x="18" y="14" width="92" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="64" y="39" text-anchor="middle">问题</text>
+<rect x="136" y="14" width="92" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="182" y="39" text-anchor="middle">检索资料</text>
+<rect x="268" y="14" width="184" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="39" text-anchor="middle">评估器为每篇资料打分</text>
+<path d="M110 34L135 34" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M228 34L267 34" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<circle cx="540" cy="25" r="5" fill="#A8A8A8"/>
+<text x="552" y="29.5" font-size="13" fill="#525252">一篇资料</text>
+<circle cx="540" cy="45" r="5" fill="#0F62FE"/>
+<text x="552" y="49.5" font-size="13" fill="#525252">得分最高的一篇</text>
+<rect x="10" y="96" width="220" height="182" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="120" y="120" font-weight="600" text-anchor="middle">Correct</text>
+<text x="120" y="140" font-size="13" text-anchor="middle">至少一篇高于上阈值</text>
+<path d="M66 184H218" stroke="#525252" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="20" y="188" font-size="12.5" fill="#525252">上阈值</text>
+<path d="M66 226H218" stroke="#525252" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="20" y="230" font-size="12.5" fill="#525252">下阈值</text>
+<circle cx="82" cy="168" r="6" fill="#0F62FE"/>
+<circle cx="124" cy="244" r="6" fill="#A8A8A8"/>
+<circle cx="166" cy="200" r="6" fill="#A8A8A8"/>
+<circle cx="208" cy="254" r="6" fill="#A8A8A8"/>
+<path d="M360 54L360 67Q360 75 352 75L128 75Q120 75 120 83L120 95" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="20" y="304" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="120" y="325.5" text-anchor="middle">提炼资料中的</text>
+<text x="120" y="344.5" text-anchor="middle">相关部分</text>
+<path d="M120 278L120 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M120 356L120 409Q120 417 128 417L299 417" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="250" y="96" width="220" height="182" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="360" y="120" font-weight="600" text-anchor="middle">Ambiguous</text>
+<text x="360" y="140" font-size="13" text-anchor="middle">介于两者之间</text>
+<path d="M306 184H458" stroke="#525252" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="260" y="188" font-size="12.5" fill="#525252">上阈值</text>
+<path d="M306 226H458" stroke="#525252" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="260" y="230" font-size="12.5" fill="#525252">下阈值</text>
+<circle cx="322" cy="216" r="6" fill="#A8A8A8"/>
+<circle cx="364" cy="202" r="6" fill="#0F62FE"/>
+<circle cx="406" cy="250" r="6" fill="#A8A8A8"/>
+<circle cx="448" cy="238" r="6" fill="#A8A8A8"/>
+<path d="M360 54L360 95" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="260" y="304" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="325.5" text-anchor="middle">提炼资料，</text>
+<text x="360" y="344.5" text-anchor="middle">并搜索网页</text>
+<path d="M360 278L360 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M360 356L360 397" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="490" y="96" width="220" height="182" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="600" y="120" font-weight="600" text-anchor="middle">Incorrect</text>
+<text x="600" y="140" font-size="13" text-anchor="middle">全部低于下阈值</text>
+<path d="M546 184H698" stroke="#525252" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="500" y="188" font-size="12.5" fill="#525252">上阈值</text>
+<path d="M546 226H698" stroke="#525252" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="500" y="230" font-size="12.5" fill="#525252">下阈值</text>
+<circle cx="562" cy="250" r="6" fill="#A8A8A8"/>
+<circle cx="604" cy="262" r="6" fill="#A8A8A8"/>
+<circle cx="646" cy="240" r="6" fill="#0F62FE"/>
+<circle cx="688" cy="256" r="6" fill="#A8A8A8"/>
+<path d="M360 54L360 67Q360 75 368 75L592 75Q600 75 600 83L600 95" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="500" y="304" width="200" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="600" y="325.5" text-anchor="middle">舍弃资料，</text>
+<text x="600" y="344.5" text-anchor="middle">改为搜索网页</text>
+<path d="M600 278L600 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M600 356L600 409Q600 417 592 417L421 417" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="300" y="398" width="120" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="423" text-anchor="middle">生成回答</text>
+</svg>

@@ -8,30 +8,16 @@
 
 各篇综述的分类方法不同。[Sahoo 等人](https://arxiv.org/abs/2402.07927)按应用领域划分，如推理与逻辑、减少幻觉、代码生成与执行；[《The Prompt Report》](https://arxiv.org/abs/2406.06608)把 58 种文本提示技术归为六大类，包括零样本、少样本、思维生成、分解、集成和自我批评。本书从选用的角度重新归类，并加入了 RAG 和工具使用。
 
-## D.2 提示词技术分类图谱
+## D.2 提示词技术分类总览
 
-```mermaid
-mindmap
-  root((提示词技术<br/>分类体系))
-    基础交互
-      零样本 Zero-Shot
-      单样本 One-Shot
-      少样本 Few-Shot
-    推理增强
-      思维链 CoT
-      思维树 ToT
-      任务分解 Decomposition
-    外部能力
-      检索增强 RAG
-      工具使用 Tool Use
-      代码执行 Code Execution
-    可靠性
-      自洽性 Self-Consistency
-      自我修正 Self-Correction
-      验证链 Verification Chain
-```
+下表把 D.1 中的四种问题对应到四类技术：
 
-*图 D-1：提示词工程技术分类图谱*
+| 遇到的问题 | 技术类别 | 包含的技术 | 详见 |
+|------|------|----------|------|
+| 任务没有说清 | **基础交互** | 零样本（Zero-Shot）、单样本（One-Shot）、少样本（Few-Shot） | D.3.1 |
+| 推理出错 | **推理增强** | 思维链（CoT）、思维树（ToT）、任务分解（Decomposition） | D.3.2 |
+| 缺少资料或能力 | **外部能力** | 检索增强（RAG）、工具使用（Tool Use）、代码执行（Code Execution） | D.3.3 |
+| 结果不稳定 | **可靠性** | 自洽性（Self-Consistency）、自我修正（Self-Correction）、验证链（Verification Chain） | D.3.4 |
 
 ## D.3 核心类别详解
 

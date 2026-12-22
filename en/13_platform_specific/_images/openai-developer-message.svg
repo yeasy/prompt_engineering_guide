@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The four parts of a developer message, in order</title>
+<desc id="d">A request contains a developer message and a user message. The developer message has four parts, from front to back: identity, which states the purpose, style, and goals; instructions, which state what to do and what not to do; examples, which pair inputs with the expected output and can be left out; and context, which holds the material needed to answer. Identity, instructions, and examples stay the same across requests, so they go first, where they can be cached. Context, and the current question and user data in the user message, can change with each request, so they go last.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="346" fill="#FFFFFF"/>
+<rect x="16" y="12" width="420" height="224" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="30" y="35" font-size="13" fill="#525252"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">developer</tspan> message</text>
+<rect x="28" y="46" width="396" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="71.0" font-weight="600">Identity</text>
+<text x="144" y="71.0" font-size="13" fill="#393939">Purpose, style, and overall goals</text>
+<rect x="28" y="92" width="396" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="117.0" font-weight="600">Instructions</text>
+<text x="144" y="117.0" font-size="13" fill="#393939">What to do and what not to do</text>
+<rect x="28" y="138" width="396" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="163.0" font-weight="600">Examples</text>
+<text x="144" y="163.0" font-size="13" fill="#393939">Inputs and expected output; optional</text>
+<rect x="28" y="184" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="209.0" font-weight="600">Context</text>
+<text x="144" y="209.0" font-size="13" fill="#393939">Material needed to answer</text>
+<rect x="16" y="248" width="420" height="86" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="30" y="271" font-size="13" fill="#525252"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">user</tspan> message</text>
+<rect x="28" y="282" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="307.0" font-weight="600">Question</text>
+<text x="144" y="307.0" font-size="13" fill="#393939">Current question and user data</text>
+<path d="M446 50h6a4 4 0 0 1 4 4V170a4 4 0 0 1 -4 4h-6M456 112h8" fill="none" stroke="#A8A8A8" stroke-width="1.2"/>
+<text x="476" y="98.0" font-weight="600">Stays the same: goes first</text>
+<text x="476" y="117.0" font-size="13" fill="#525252">The prefix matches across</text>
+<text x="476" y="136.0" font-size="13" fill="#525252">requests, so it can be cached</text>
+<path d="M446 188h6a4 4 0 0 1 4 4V314a4 4 0 0 1 -4 4h-6M456 253h8" fill="none" stroke="#A8A8A8" stroke-width="1.2"/>
+<text x="476" y="239.0" font-weight="600">May change: goes last</text>
+<text x="476" y="258.0" font-size="13" fill="#525252">Changes here leave the</text>
+<text x="476" y="277.0" font-size="13" fill="#525252">cached prefix intact</text>
+</svg>

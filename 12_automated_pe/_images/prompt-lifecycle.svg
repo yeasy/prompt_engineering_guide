@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">提示词从开发到生产的流转与回滚</title>
+<desc id="d">上线前依次为开发、测试和预发布：开发时修改提示词，测试时运行评测集，未通过则退回开发，通过后进入预发布，接入真实依赖。生产环境先灰度，指标正常再全量运行并持续监控。灰度期间指标变差，或全量后监控发现异常，都要回滚，回滚后再回到开发。监控中发现的失败案例补入评测集，供下一次开发使用。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="316" fill="#FFFFFF"/>
+<rect x="10" y="54" width="404" height="150" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="430" y="54" width="280" height="150" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="400" y="78" font-weight="600" text-anchor="end" fill="#525252">上线前</text>
+<text x="446" y="78" font-weight="600" fill="#525252">生产环境</text>
+<rect x="24" y="131" width="96" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="72" y="153" font-weight="600" text-anchor="middle">开发</text>
+<text x="72" y="173" font-size="13" text-anchor="middle">修改提示词</text>
+<rect x="162" y="131" width="96" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="210" y="153" font-weight="600" text-anchor="middle">测试</text>
+<text x="210" y="173" font-size="13" text-anchor="middle">运行评测集</text>
+<rect x="298" y="131" width="104" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="350" y="153" font-weight="600" text-anchor="middle">预发布</text>
+<text x="350" y="173" font-size="13" text-anchor="middle">接入真实依赖</text>
+<rect x="442" y="131" width="108" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="496" y="153" font-weight="600" text-anchor="middle">灰度</text>
+<text x="496" y="173" font-size="13" text-anchor="middle">放出部分流量</text>
+<rect x="604" y="131" width="96" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="652" y="153" font-weight="600" text-anchor="middle">全量</text>
+<text x="652" y="173" font-size="13" text-anchor="middle">持续监控</text>
+<path d="M120 158L161 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M258 158L297 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M402 158L441 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M550 158L603 158" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="277" y="148.5" font-size="13" text-anchor="middle" fill="#393939">通过</text>
+<text x="576" y="135" font-size="12.5" text-anchor="middle" fill="#393939">指标</text>
+<text x="576" y="150" font-size="12.5" text-anchor="middle" fill="#393939">正常</text>
+<path d="M210 131L210 114Q210 106 202 106L100 106Q92 106 92 114L92 130" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="127.5" y="97.5" width="47" height="17" fill="#F7F8FA"/>
+<text x="151" y="110.5" font-size="13" text-anchor="middle" fill="#393939">未通过</text>
+<path d="M662 131L662 32Q662 24 654 24L60 24Q52 24 52 32L52 130" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="277.5" y="15.5" width="125" height="17" fill="#FFFFFF"/>
+<text x="340" y="28.5" font-size="13" text-anchor="middle" fill="#393939">失败案例补入评测集</text>
+<rect x="459" y="253" width="230" height="54" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="574" y="275" font-weight="600" text-anchor="middle">回滚</text>
+<text x="574" y="295" font-size="13" text-anchor="middle">灰度比例归零，或切回上一版本</text>
+<path d="M496 185L496 252" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<path d="M652 185L652 252" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="466" y="219.5" width="60" height="17" fill="#FFFFFF"/>
+<text x="496" y="232.5" font-size="13" text-anchor="middle" fill="#393939">指标变差</text>
+<rect x="635" y="219.5" width="34" height="17" fill="#FFFFFF"/>
+<text x="652" y="232.5" font-size="13" text-anchor="middle" fill="#393939">异常</text>
+<path d="M459 280L80 280Q72 280 72 272L72 186" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>

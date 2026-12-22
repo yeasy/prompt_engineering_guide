@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 672" width="720" height="672" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">Agentic RAG 的多轮检索与引用检查</title>
+<desc id="d">智能体先判断还缺什么信息，再决定是否需要检索。内部文档检索知识库，实体关系查询图谱或数据库，实时公开信息搜索网页。检索后判断资料是否足够：不够且未达上限，则重新判断缺什么信息；不够且已达上限，则回答已查到的部分并说明缺少什么；足够则生成回答。不需要检索时直接生成回答。生成后检查引用：未通过且未达上限则重新生成，未通过且已达上限则转人工处理，通过则输出回答。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="672" fill="#FFFFFF"/>
+<rect x="36" y="60" width="674" height="358" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="36" y="444" width="674" height="150" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="52" y="84" font-weight="600" fill="#525252">多轮检索</text>
+<text x="52" y="468" font-weight="600" fill="#525252">生成与检查</text>
+<rect x="307" y="8" width="130" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="31" text-anchor="middle">用户问题</text>
+<path d="M372 44L372 79" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="277" y="80" width="190" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="105" text-anchor="middle">判断还缺什么信息</text>
+<path d="M299.778 145H444.222L457 168L444.222 191H299.778L287 168Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="173" text-anchor="middle">需要检索？</text>
+<path d="M372 120L372 144" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="91" y="246" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="166" y="273" text-anchor="middle">检索知识库</text>
+<path d="M372 191L372 197.5Q372 204 364 204L174 204Q166 204 166 212L166 245" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="136" y="216.5" width="60" height="17" fill="#F7F8FA"/>
+<text x="166" y="229.5" font-size="13" text-anchor="middle" fill="#393939">内部文档</text>
+<path d="M166 290L166 300Q166 308 174 308L364 308Q372 308 372 316L372 335" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<rect x="297" y="246" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="273" text-anchor="middle">查询图谱或数据库</text>
+<path d="M372 191L372 245" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="342" y="216.5" width="60" height="17" fill="#F7F8FA"/>
+<text x="372" y="229.5" font-size="13" text-anchor="middle" fill="#393939">实体关系</text>
+<path d="M372 290L372 334" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="503" y="246" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="578" y="273" text-anchor="middle">搜索网页</text>
+<path d="M372 191L372 197.5Q372 204 380 204L570 204Q578 204 578 212L578 245" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="535" y="216.5" width="86" height="17" fill="#F7F8FA"/>
+<text x="578" y="229.5" font-size="13" text-anchor="middle" fill="#393939">实时公开信息</text>
+<path d="M578 290L578 300Q578 308 570 308L380 308Q372 308 372 316L372 335" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M299.778 335H444.222L457 358L444.222 381H299.778L287 358Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="363" text-anchor="middle">资料足够？</text>
+<path d="M287 168L30 168Q22 168 22 176L22 484Q22 492 30 492L286 492" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="191.5" y="159.5" width="47" height="17" fill="#F7F8FA"/>
+<text x="215" y="172.5" font-size="13" text-anchor="middle" fill="#393939">不需要</text>
+<path d="M457 358L684 358Q692 358 692 350L692 108Q692 100 684 100L468 100" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="532" y="349.5" width="86" height="17" fill="#F7F8FA"/>
+<text x="575" y="362.5" font-size="13" text-anchor="middle" fill="#393939">否，未达上限</text>
+<rect x="48" y="335" width="150" height="46" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="123" y="354" font-size="13" text-anchor="middle">回答已查到的部分，</text>
+<text x="123" y="372" font-size="13" text-anchor="middle">说明缺少什么</text>
+<path d="M287 358L199 358" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="243" y="350.5" font-size="13" text-anchor="middle" fill="#393939">否，已达上限</text>
+<path d="M372 381L372 471" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="375.5" y="393.5" width="21" height="17" fill="#F7F8FA"/>
+<text x="386" y="406.5" font-size="13" text-anchor="middle" fill="#393939">是</text>
+<rect x="287" y="472" width="170" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="497" text-anchor="middle">生成回答</text>
+<path d="M299.778 537H444.222L457 560L444.222 583H299.778L287 560Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="565" text-anchor="middle">引用检查通过？</text>
+<path d="M372 512L372 536" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M457 560L622 560Q630 560 630 552L630 500Q630 492 622 492L458 492" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="486" y="551.5" width="86" height="17" fill="#F7F8FA"/>
+<text x="529" y="564.5" font-size="13" text-anchor="middle" fill="#393939">否，未达上限</text>
+<rect x="48" y="540" width="150" height="40" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="123" y="565" text-anchor="middle">转人工处理</text>
+<path d="M287 560L199 560" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="243" y="552.5" font-size="13" text-anchor="middle" fill="#393939">否，已达上限</text>
+<path d="M372 583L372 627" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="375.5" y="600.5" width="21" height="17" fill="#FFFFFF"/>
+<text x="386" y="613.5" font-size="13" text-anchor="middle" fill="#393939">是</text>
+<rect x="307" y="628" width="130" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="651" text-anchor="middle">输出回答</text>
+</svg>

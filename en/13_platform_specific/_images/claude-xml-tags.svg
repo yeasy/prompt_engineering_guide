@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">A Claude prompt organized with XML tags</title>
+<desc id="d">From front to back, the prompt has three groups. Source material comes first: the documents tag holds the documents to process, and each document nests a source tag and a document_content tag; the context tag gives the background. Examples come next: the examples tag pairs inputs with the expected output. Instructions come last: task describes the task, rules sets the limits, and output_format states the format requirements. A specific question, if there is one, goes last.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="388" fill="#FFFFFF"/>
+<rect x="16" y="12" width="420" height="364" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="30" y="35" font-size="13" fill="#525252">One prompt, from front to back</text>
+<rect x="28" y="46" width="396" height="88" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="70" font-size="13" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">&lt;documents&gt;</text>
+<text x="186" y="70" font-size="13" fill="#393939">Documents to process</text>
+<rect x="42" y="82" width="368" height="42" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="52" y="107" font-size="12.5" font-family="SFMono-Regular, Menlo, Consolas, monospace">&lt;document&gt;</text>
+<text x="138" y="107" font-size="12.5"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12">&lt;source&gt;</tspan> origin</text>
+<text x="240" y="107" font-size="12.5"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12">&lt;document_content&gt;</tspan> text</text>
+<rect x="28" y="140" width="396" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="42" y="165.0" font-size="13" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">&lt;context&gt;</text>
+<text x="186" y="165.0" font-size="13" fill="#393939">Background</text>
+<rect x="28" y="186" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="211.0" font-size="13" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">&lt;examples&gt;</text>
+<text x="186" y="211.0" font-size="13" fill="#393939">Inputs and expected output</text>
+<rect x="28" y="232" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="257.0" font-size="13" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">&lt;task&gt;</text>
+<text x="186" y="257.0" font-size="13" fill="#393939">Task description</text>
+<rect x="28" y="278" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="303.0" font-size="13" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">&lt;rules&gt;</text>
+<text x="186" y="303.0" font-size="13" fill="#393939">Rules and limits</text>
+<rect x="28" y="324" width="396" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="42" y="349.0" font-size="13" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">&lt;output_format&gt;</text>
+<text x="186" y="349.0" font-size="13" fill="#393939">Format requirements</text>
+<path d="M446 50h6a4 4 0 0 1 4 4V172a4 4 0 0 1 -4 4h-6M456 113h8" fill="none" stroke="#A8A8A8" stroke-width="1.2"/>
+<text x="476" y="99.0" font-weight="600">Source material</text>
+<text x="476" y="118.0" font-size="13" fill="#525252">Long documents go first;</text>
+<text x="476" y="137.0" font-size="13" fill="#525252">nest tags to show hierarchy</text>
+<path d="M446 190h6a4 4 0 0 1 4 4V218a4 4 0 0 1 -4 4h-6M456 206h8" fill="none" stroke="#A8A8A8" stroke-width="1.2"/>
+<text x="476" y="211.0" font-weight="600">Examples</text>
+<path d="M446 236h6a4 4 0 0 1 4 4V356a4 4 0 0 1 -4 4h-6M456 298h8" fill="none" stroke="#A8A8A8" stroke-width="1.2"/>
+<text x="476" y="284.0" font-weight="600">Instructions</text>
+<text x="476" y="303.0" font-size="13" fill="#525252">After the material; put any</text>
+<text x="476" y="322.0" font-size="13" fill="#525252">specific question last</text>
+</svg>

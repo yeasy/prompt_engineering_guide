@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img" aria-labelledby="chain-iterative-t chain-iterative-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="chain-iterative-t">Iteration and exit conditions in an iterative chain</title>
+<desc id="chain-iterative-d">Rewriting a text serves as the example. The model rewrites the original, and the version is evaluated with a score and feedback. If it meets the standard, it is output. If it falls short and fewer than 3 iterations have run, the feedback goes back for another rewrite. After 3 iterations, the chain returns a below-standard status with the last evaluation.</desc>
+<defs><marker id="chain-iterative-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="chain-iterative-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="210" fill="#FFFFFF"/>
+<rect x="10" y="59" width="88" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="85" text-anchor="middle">Original</text>
+<path d="M98 80L125 80" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-iterative-a)"/>
+<rect x="126" y="54" width="112" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="182" y="85" text-anchor="middle">Rewrite</text>
+<path d="M238 80L269 80" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-iterative-a)"/>
+<rect x="270" y="54" width="136" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="338" y="75.5" text-anchor="middle">Evaluate quality</text>
+<text x="338" y="94" font-size="12.5" text-anchor="middle">score and feedback</text>
+<path d="M406 80L437 80" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-iterative-a)"/>
+<path d="M453.6 54H548.4L564 80L548.4 106H453.6L438 80Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="501" y="85" text-anchor="middle">Good enough?</text>
+<path d="M564 80L609 80" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-iterative-a)"/>
+<rect x="572.625" y="61" width="24.75" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="585" y="73.5" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Yes</text>
+<rect x="610" y="59" width="102" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="661" y="85" text-anchor="middle">Output text</text>
+<path d="M501 54L501 28Q501 20 493 20L190 20Q182 20 182 28L182 53" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-iterative-a)"/>
+<rect x="219.25" y="12" width="243.5" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="341" y="24.5" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">No, iterations left: send the feedback</text>
+<path d="M501 106L501 151" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#chain-iterative-r)"/>
+<rect x="510" y="119" width="137.25" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="513" y="131.5" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">No, 3 iterations used</text>
+<rect x="326" y="152" width="350" height="42" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="501" y="178" font-size="13" text-anchor="middle">Return a below-standard status and the last evaluation</text>
+</svg>

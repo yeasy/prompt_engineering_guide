@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">How the three layers of context change across requests</title>
+<desc id="d">The context has three layers. The static layer holds the system prompt, tool definitions, and behavioral guidelines. It stays the same across requests and goes first, so it can benefit from prompt caching. The dynamic layer holds retrieved content, memory, and state information. It is retrieved or read for each task, so its content and length vary. The interaction layer holds the conversation history and the current input. It grows with every turn and gets shorter after compression. Each request assembles the three layers and sends them to the large language model. Bar lengths are illustrative.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="346" fill="#FFFFFF"/>
+<text x="16" y="20" font-size="12.5" fill="#525252">Layer and contents</text>
+<text x="200" y="20" font-size="12.5" fill="#525252">Length in each request (illustrative)</text>
+<text x="556" y="20" font-size="12.5" fill="#525252">Handling</text>
+<text x="200" y="40" font-size="12.5" fill="#393939">Request 1</text>
+<text x="284" y="40" font-size="12.5" fill="#393939">Request 2</text>
+<text x="368" y="40" font-size="12.5" fill="#393939">Request 3</text>
+<text x="452" y="40" font-size="12.5" fill="#393939">Compressed</text>
+<rect x="8" y="48" width="704" height="70" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="72" font-weight="600">Static layer</text>
+<text x="20" y="90" font-size="12.5" fill="#393939">System prompt, tool</text>
+<text x="20" y="107" font-size="12.5" fill="#393939">definitions, guidelines</text>
+<rect x="200" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="284" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="368" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="452" y="75.0" width="56" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<text x="556" y="71.0" font-size="13.5" font-weight="600">Stays the same</text>
+<text x="556" y="88.0" font-size="12.5" fill="#525252">Goes first, so it</text>
+<text x="556" y="105.0" font-size="12.5" fill="#525252">can be cached</text>
+<rect x="8" y="126" width="704" height="70" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="150" font-weight="600">Dynamic layer</text>
+<text x="20" y="168" font-size="12.5" fill="#393939">Retrieved content,</text>
+<text x="20" y="185" font-size="12.5" fill="#393939">memory, state</text>
+<rect x="200" y="153.0" width="34" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="284" y="153.0" width="60" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="368" y="153.0" width="24" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="452" y="153.0" width="46" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<text x="556" y="149.0" font-size="13.5" font-weight="600">Varies by task</text>
+<text x="556" y="166.0" font-size="12.5" fill="#525252">Retrieved or read</text>
+<text x="556" y="183.0" font-size="12.5" fill="#525252">when needed</text>
+<rect x="8" y="204" width="704" height="70" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="228" font-weight="600">Interaction layer</text>
+<text x="20" y="246" font-size="12.5" fill="#393939">Conversation history,</text>
+<text x="20" y="263" font-size="12.5" fill="#393939">current input</text>
+<rect x="200" y="231.0" width="14" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="284" y="231.0" width="38" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="368" y="231.0" width="64" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<rect x="452" y="231.0" width="22" height="16" rx="3" fill="#A6C8FF" stroke="#4589FF" stroke-width="1"/>
+<text x="556" y="227.0" font-size="13.5" font-weight="600">Grows every turn</text>
+<text x="556" y="244.0" font-size="12.5" fill="#525252">Needs regular</text>
+<text x="556" y="261.0" font-size="12.5" fill="#525252">compression</text>
+<path d="M228 274L228 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M312 274L312 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M396 274L396 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M480 274L480 303" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="196" y="304" width="328" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="327.0" font-weight="600" text-anchor="middle">Large language model</text>
+<text x="16" y="318.5" font-size="12.5" fill="#525252">Each request assembles</text>
+<text x="16" y="335.5" font-size="12.5" fill="#525252">all three layers</text>
+</svg>

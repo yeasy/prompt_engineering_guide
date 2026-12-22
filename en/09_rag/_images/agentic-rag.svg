@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 672" width="720" height="672" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Multi-round retrieval and citation checks in Agentic RAG</title>
+<desc id="d">The agent first works out what is missing and decides whether retrieval is needed. It searches the knowledge base for internal documents, queries a graph or database for entity relationships, and searches the web for current public information. Then it judges whether the evidence is enough. If not and the limit has not been reached, it works out again what is missing. If not and the limit has been reached, it answers what was found and says what is missing. If the evidence is enough, or no retrieval is needed, it generates the answer. After that it checks the citations. If they fail under the limit, it generates again. If they fail at the limit, it hands over to a person. If they pass, it returns the answer.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="672" fill="#FFFFFF"/>
+<rect x="36" y="60" width="674" height="358" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="36" y="444" width="674" height="150" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="52" y="84" font-weight="600" fill="#525252">Rounds of retrieval</text>
+<text x="52" y="468" font-weight="600" fill="#525252">Generation and checks</text>
+<rect x="307" y="8" width="130" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="31" text-anchor="middle">User question</text>
+<path d="M372 44L372 79" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="277" y="80" width="190" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="105" text-anchor="middle">Work out what is missing</text>
+<path d="M299.778 145H444.222L457 168L444.222 191H299.778L287 168Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="173" text-anchor="middle">Retrieval needed?</text>
+<path d="M372 120L372 144" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="91" y="246" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="166" y="264" text-anchor="middle">Search the</text>
+<text x="166" y="282" text-anchor="middle">knowledge base</text>
+<path d="M372 191L372 197.5Q372 204 364 204L174 204Q166 204 166 212L166 245" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="103.5" y="216.5" width="125" height="17" fill="#F7F8FA"/>
+<text x="166" y="229.5" font-size="13" text-anchor="middle" fill="#393939">internal documents</text>
+<path d="M166 290L166 300Q166 308 174 308L364 308Q372 308 372 316L372 335" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<rect x="297" y="246" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="264" text-anchor="middle">Query a graph</text>
+<text x="372" y="282" text-anchor="middle">or database</text>
+<path d="M372 191L372 245" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="305.6" y="216.5" width="132.8" height="17" fill="#F7F8FA"/>
+<text x="372" y="229.5" font-size="13" text-anchor="middle" fill="#393939">entity relationships</text>
+<path d="M372 290L372 334" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="503" y="246" width="150" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="578" y="273" text-anchor="middle">Search the web</text>
+<path d="M372 191L372 197.5Q372 204 380 204L570 204Q578 204 578 212L578 245" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="492.1" y="216.5" width="171.8" height="17" fill="#F7F8FA"/>
+<text x="578" y="229.5" font-size="13" text-anchor="middle" fill="#393939">current public information</text>
+<path d="M578 290L578 300Q578 308 570 308L380 308Q372 308 372 316L372 335" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<path d="M299.778 335H444.222L457 358L444.222 381H299.778L287 358Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="363" text-anchor="middle">Enough evidence?</text>
+<path d="M287 168L30 168Q22 168 22 176L22 484Q22 492 30 492L281 492" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="177.46" y="159.5" width="75.08" height="17" fill="#F7F8FA"/>
+<text x="215" y="172.5" font-size="13" text-anchor="middle" fill="#393939">not needed</text>
+<path d="M457 358L684 358Q692 358 692 350L692 108Q692 100 684 100L468 100" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="515.23" y="349.5" width="119.54" height="17" fill="#F7F8FA"/>
+<text x="575" y="362.5" font-size="13" text-anchor="middle" fill="#393939">No, under the limit</text>
+<rect x="48" y="335" width="150" height="46" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="123" y="354" font-size="13" text-anchor="middle">Answer what was found</text>
+<text x="123" y="372" font-size="13" text-anchor="middle">and say what is missing</text>
+<path d="M287 358L199 358" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="243" y="350.5" font-size="12.5" text-anchor="middle" fill="#393939">No, at limit</text>
+<path d="M372 381L372 471" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="375.47" y="393.5" width="29.06" height="17" fill="#F7F8FA"/>
+<text x="390" y="406.5" font-size="13" text-anchor="middle" fill="#393939">Yes</text>
+<rect x="282" y="472" width="180" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="497" text-anchor="middle">Generate the answer</text>
+<path d="M292.778 537H451.222L464 560L451.222 583H292.778L280 560Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="565" font-size="13.5" text-anchor="middle">Do the citations pass?</text>
+<path d="M372 512L372 536" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M464 560L622 560Q630 560 630 552L630 500Q630 492 622 492L463 492" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="480.23" y="551.5" width="119.54" height="17" fill="#F7F8FA"/>
+<text x="540" y="564.5" font-size="13" text-anchor="middle" fill="#393939">No, under the limit</text>
+<rect x="48" y="540" width="150" height="40" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="123" y="565" font-size="13.5" text-anchor="middle">Hand over to a person</text>
+<path d="M280 560L199 560" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="243" y="552.5" font-size="12.5" text-anchor="middle" fill="#393939">No, at limit</text>
+<path d="M372 583L372 627" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="375.47" y="600.5" width="29.06" height="17" fill="#FFFFFF"/>
+<text x="390" y="613.5" font-size="13" text-anchor="middle" fill="#393939">Yes</text>
+<rect x="297" y="628" width="150" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="651" text-anchor="middle">Return the answer</text>
+</svg>

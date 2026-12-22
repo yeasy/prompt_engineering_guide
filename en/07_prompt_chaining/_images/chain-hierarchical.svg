@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 236" width="720" height="236" role="img" aria-labelledby="chain-hierarchical-t chain-hierarchical-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="chain-hierarchical-t">Multilevel task decomposition in a hierarchical chain</title>
+<desc id="chain-hierarchical-d">A complete report serves as the example. The controller plans the work and hands it to three subchains. Data collection and processing extracts and cleans the data. Analysis covers trends, comparison, and anomaly detection. Report generation writes the content, suggests charts, and formats the output.</desc>
+<defs><marker id="chain-hierarchical-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="chain-hierarchical-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="236" fill="#FFFFFF"/>
+<rect x="10" y="103" width="88" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="129" text-anchor="middle">Report task</text>
+<path d="M98 124L121 124" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-hierarchical-a)"/>
+<rect x="122" y="96" width="112" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="178" y="119.5" font-weight="600" text-anchor="middle">Controller</text>
+<text x="178" y="138" font-size="12.5" text-anchor="middle">plan and assign</text>
+<text x="340" y="18" font-size="12.5" text-anchor="middle" fill="#525252">Subchain</text>
+<text x="556" y="18" font-size="12.5" text-anchor="middle" fill="#525252">Steps</text>
+<path d="M234 124L249 124Q257 124 257 116L257 66Q257 58 265 58L281 58" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-hierarchical-a)"/>
+<rect x="282" y="30" width="428" height="56" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="294" y="54" font-size="13" font-weight="600">Data collection</text>
+<text x="294" y="72" font-size="13" font-weight="600">and processing</text>
+<rect x="400" y="38" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="448" y="63" font-size="13" text-anchor="middle">Extract data</text>
+<rect x="502" y="38" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="550" y="63" font-size="13" text-anchor="middle">Clean data</text>
+<path d="M234 124L281 124" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-hierarchical-a)"/>
+<rect x="282" y="96" width="428" height="56" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="294" y="129" font-size="13" font-weight="600">Analysis</text>
+<rect x="400" y="104" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="448" y="121" font-size="13" text-anchor="middle">Analyze</text>
+<text x="448" y="137" font-size="13" text-anchor="middle">trends</text>
+<rect x="502" y="104" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="550" y="129" font-size="13" text-anchor="middle">Compare</text>
+<rect x="604" y="104" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="652" y="121" font-size="13" text-anchor="middle">Detect</text>
+<text x="652" y="137" font-size="13" text-anchor="middle">anomalies</text>
+<path d="M234 124L249 124Q257 124 257 132L257 182Q257 190 265 190L281 190" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#chain-hierarchical-a)"/>
+<rect x="282" y="162" width="428" height="56" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="294" y="186" font-size="13" font-weight="600">Report</text>
+<text x="294" y="204" font-size="13" font-weight="600">generation</text>
+<rect x="400" y="170" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="448" y="187" font-size="13" text-anchor="middle">Write</text>
+<text x="448" y="203" font-size="13" text-anchor="middle">content</text>
+<rect x="502" y="170" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="550" y="187" font-size="13" text-anchor="middle">Suggest</text>
+<text x="550" y="203" font-size="13" text-anchor="middle">charts</text>
+<rect x="604" y="170" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="652" y="187" font-size="13" text-anchor="middle">Format</text>
+<text x="652" y="203" font-size="13" text-anchor="middle">output</text>
+</svg>

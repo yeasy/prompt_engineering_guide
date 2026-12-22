@@ -4,42 +4,9 @@ The basic method for choosing a technique is to start with the simplest prompt a
 
 ## Quick Reference Decision Tree
 
-```mermaid
-flowchart TD
-    Start["Start: Define the task and acceptance criteria"] --> Need{"Missing information,<br/>or an operation to perform?"}
+The four steps in the figure match the detailed guide below. Dashed boxes mean that no technique is added:
 
-    Need -->|Missing information| RAG["RAG"]
-    Need -->|Operation| Tool["Tool calling"]
-    Need -->|Neither| Format{"Will a program<br/>parse the output?"}
-    RAG --> Format
-    Tool --> Format
-
-    Format -->|Yes| Schema["Structured output"]
-    Format -->|No| Test{"Does a zero-shot<br/>prompt pass testing?"}
-    Schema --> Test
-
-    Test -->|Yes| Done["Done; retest regularly"]
-    Test -->|No| Error{"What is the main<br/>type of error?"}
-
-    Error -->|Format or criteria| FewShot["Few-shot"]
-    Error -->|Reasoning| CoT["Chain of thought or reasoning model"]
-    Error -->|Missed requirements| Chain["Prompt chain"]
-    Error -->|Inconsistent answers| Vote["Self-consistency or verification chain"]
-
-    FewShot --> Retest["Retest. If still not good enough,<br/>reassess the error type"]
-    CoT --> Retest
-    Chain --> Retest
-    Vote --> Retest
-
-    style Done fill:#c8e6c9
-    style RAG fill:#e3f2fd
-    style Tool fill:#e3f2fd
-    style Schema fill:#e3f2fd
-    style FewShot fill:#fff3e0
-    style CoT fill:#fff3e0
-    style Chain fill:#fff3e0
-    style Vote fill:#fff3e0
-```
+![Decision tree for prompting techniques](_images/technique-decision-tree.svg)
 
 You can combine techniques. A customer service system that answers warranty questions, for example, may need RAG, structured output, and a few examples.
 

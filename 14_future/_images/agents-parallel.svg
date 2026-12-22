@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 282" width="720" height="282" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">并行协作：分头处理后合并结果</title>
+<desc id="d">复杂任务先分解为互不依赖的子任务，由智能体 1、智能体 2 和智能体 3 同时处理，再合并结果，得到最终输出。有子任务失败或超时时，按事先确定的方式处理：重试、注明缺失后继续，或者整体失败。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="282" fill="#FFFFFF"/>
+<rect x="12" y="71" width="100" height="46" rx="23.0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="62.0" y="99.0" text-anchor="middle">复杂任务</text>
+<rect x="608" y="71" width="100" height="46" rx="23.0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="99.0" text-anchor="middle">最终输出</text>
+<rect x="140" y="66" width="116" height="56" rx="6" fill="#F7F8FA" stroke="#A8A8A8" stroke-width="1"/>
+<text x="198.0" y="89.5" font-weight="600" text-anchor="middle">任务分解</text>
+<text x="198.0" y="108.5" font-size="12.5" text-anchor="middle">互不依赖</text>
+<path d="M112 94L139 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="292" y="10" width="136" height="168" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="304" y="22" width="112" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="47.0" font-weight="600" text-anchor="middle">智能体 1</text>
+<path d="M256 94L272 94Q280 94 280 86L280 50Q280 42 288 42L303 42" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M416 42L432 42Q440 42 440 50L440 86Q440 94 448 94L463 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="304" y="74" width="112" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="99.0" font-weight="600" text-anchor="middle">智能体 2</text>
+<path d="M256 94L303 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M416 94L463 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="304" y="126" width="112" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="151.0" font-weight="600" text-anchor="middle">智能体 3</text>
+<path d="M256 94L272 94Q280 94 280 102L280 138Q280 146 288 146L303 146" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M416 146L432 146Q440 146 440 138L440 102Q440 94 448 94L463 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="464" y="66" width="112" height="56" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="520.0" y="89.5" font-weight="600" text-anchor="middle">结果合并</text>
+<text x="520.0" y="108.5" font-size="12.5" text-anchor="middle">汇总各方结果</text>
+<path d="M576 94L607 94" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M360 178L360 219" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="350" y="202" font-size="12" text-anchor="end" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">子任务失败或超时</text>
+<text x="370" y="202" font-size="12" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">事先选定一种</text>
+<rect x="124" y="220" width="472" height="54" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="134" y="229" width="144" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="206.0" y="252.0" font-size="13" text-anchor="middle">重试</text>
+<rect x="288" y="229" width="144" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="252.0" font-size="13" text-anchor="middle">注明缺失后继续</text>
+<rect x="442" y="229" width="144" height="36" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="514.0" y="252.0" font-size="13" text-anchor="middle">整体失败</text>
+</svg>

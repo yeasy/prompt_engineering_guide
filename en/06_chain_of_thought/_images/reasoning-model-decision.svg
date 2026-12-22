@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 570" width="720" height="570" role="img" aria-labelledby="reasoning-model-decision-t reasoning-model-decision-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="reasoning-model-decision-t">Deciding whether to use a reasoning model</title>
+<desc id="reasoning-model-decision-d">First establish a baseline on labeled samples. If it meets the quality target, keep the current configuration. If not, check whether most errors come from reasoning. If they do not, handle them by cause: add context, revise the instructions, or use tools or structured output, then evaluate again. If they do, test more reasoning depth or a reasoning model. If no configuration meets both the quality and latency targets, split the task or hand it to a person. Otherwise take the cheapest one that does and check whether a program can check the result. If it can, try a fast model first and escalate when the check fails. If it cannot, assign a fixed configuration by task type.</desc>
+<defs><marker id="reasoning-model-decision-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="reasoning-model-decision-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="570" fill="#FFFFFF"/>
+<rect x="10" y="12" width="300" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="160" y="38" text-anchor="middle">Establish a baseline on labeled samples</text>
+<path d="M160 54L160 85" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<path d="M26.2 86H293.8L310 113L293.8 140H26.2L10 113Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="160" y="118" text-anchor="middle">Quality target met?</text>
+<path d="M26.2 176H293.8L310 203L293.8 230H26.2L10 203Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="160" y="208" text-anchor="middle">Mostly reasoning errors?</text>
+<path d="M26.2 340H293.8L310 367L293.8 394H26.2L10 367Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="160" y="372" text-anchor="middle">Quality and latency targets met?</text>
+<path d="M26.2 430H293.8L310 457L293.8 484H26.2L10 457Z" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="160" y="462" text-anchor="middle">Can a program check the result?</text>
+<rect x="10" y="266" width="300" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="160" y="292" text-anchor="middle">Test more depth or a reasoning model</text>
+<rect x="10" y="518" width="300" height="42" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="160" y="544" text-anchor="middle">Assign a fixed configuration by task type</text>
+<path d="M160 140L160 175" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="169" y="148" width="18.5" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="172" y="160.5" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">No</text>
+<path d="M160 230L160 265" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="169" y="238" width="24.75" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="172" y="250.5" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Yes</text>
+<path d="M160 308L160 339" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<path d="M160 394L160 429" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="169" y="402" width="143.5" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="172" y="414.5" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Yes, take the cheapest</text>
+<path d="M160 484L160 517" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="169" y="491" width="18.5" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="172" y="503.5" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">No</text>
+<path d="M310 113L427 113" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="352.625" y="105" width="24.75" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="365" y="117.5" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Yes</text>
+<rect x="428" y="91" width="254" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="555" y="118" text-anchor="middle">Keep the current configuration</text>
+<path d="M310 203L427 203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="355.75" y="195" width="18.5" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="365" y="207.5" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">No</text>
+<rect x="428" y="169" width="254" height="68" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="555" y="189" text-anchor="middle">Handle errors by cause</text>
+<text x="555" y="207.5" font-size="12.5" text-anchor="middle">add context, revise instructions,</text>
+<text x="555" y="226.5" font-size="12.5" text-anchor="middle">use tools or structured output</text>
+<path d="M310 367L427 367" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="355.75" y="359" width="18.5" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="365" y="371.5" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">No</text>
+<rect x="428" y="342" width="254" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="555" y="362.5" text-anchor="middle">Split the task</text>
+<text x="555" y="381.5" text-anchor="middle">or hand it to a person</text>
+<path d="M310 457L427 457" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="352.625" y="449" width="24.75" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="365" y="461.5" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Yes</text>
+<rect x="428" y="431" width="254" height="52" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="555" y="452.5" text-anchor="middle">Try a fast model first</text>
+<text x="555" y="471.5" font-size="13" text-anchor="middle">escalate if the check fails</text>
+<path d="M682 203L696 203Q704 203 704 195L704 41Q704 33 696 33L311 33" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#reasoning-model-decision-a)"/>
+<rect x="473.25" y="25" width="93.5" height="16" fill="#FFFFFF" stroke-width="0"/>
+<text x="520" y="37.5" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">evaluate again</text>
+</svg>

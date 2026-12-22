@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" width="720" height="272" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Division of work among the planning model, the quarantined model, and the tool gateway</title>
+<desc id="d">The user request goes to the planning model. It can propose tool calls but never reads external content, and it sends only call requests and variable names to the tool gateway. After authorization, checks, and approval, the gateway accesses business systems and external sources. External content goes only to the quarantined model, which has no tools. It extracts fields that are validated against a schema and stored in the variable store with their sources. The variable store gives the planning model only variable names. The gateway substitutes the values at execution.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="272" fill="#FFFFFF"/>
+<rect x="8" y="40" width="92" height="40" rx="20" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="54" y="65" font-size="13.5" text-anchor="middle">User request</text>
+<rect x="126" y="20" width="148" height="80" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="200" y="45" font-weight="600" text-anchor="middle">Planning model</text>
+<text x="200" y="65" font-size="12.5" text-anchor="middle">can propose tool calls</text>
+<text x="200" y="85" font-size="12.5" text-anchor="middle">no external content</text>
+<path d="M100 60L125 60" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="372" y="20" width="124" height="80" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="434" y="45" font-weight="600" text-anchor="middle">Tool gateway</text>
+<text x="434" y="65" font-size="12.5" text-anchor="middle">authorization,</text>
+<text x="434" y="85" font-size="12.5" text-anchor="middle">checks, approval</text>
+<path d="M274 60L371 60" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="321" y="35" font-size="12.5" text-anchor="middle" fill="#393939">requests with</text>
+<text x="321" y="52" font-size="12.5" text-anchor="middle" fill="#393939">variable names</text>
+<rect x="574" y="32" width="136" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="642" y="55.5" font-size="13.5" text-anchor="middle">Business systems,</text>
+<text x="642" y="74.5" font-size="13.5" text-anchor="middle">external sources</text>
+<path d="M496 60L573 60" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="574" y="184" width="136" height="60" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="642" y="209" font-size="13" font-weight="600" text-anchor="middle">Quarantined model</text>
+<text x="642" y="229" font-size="12.5" text-anchor="middle">no tools</text>
+<path d="M642 88L642 183" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="611.48" y="119" width="61.04" height="32" fill="#FFFFFF"/>
+<text x="642" y="131.5" font-size="13" text-anchor="middle" fill="#393939">external</text>
+<text x="642" y="147.5" font-size="13" text-anchor="middle" fill="#393939">content</text>
+<path d="M372 184A62 8 0 0 1 496 184V244A62 8 0 0 1 372 244Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<path d="M372 184A62 8 0 0 0 496 184" fill="none" stroke="#A8A8A8" stroke-width="1"/>
+<text x="434" y="215" font-weight="600" text-anchor="middle">Variable store</text>
+<text x="434" y="235" font-size="12.5" text-anchor="middle">records sources</text>
+<path d="M574 214L497 214" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="537" y="189" font-size="12.5" text-anchor="middle" fill="#393939">validated</text>
+<text x="537" y="206" font-size="12.5" text-anchor="middle" fill="#393939">fields</text>
+<path d="M434 176L434 101" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="391" y="122" width="86" height="32" fill="#FFFFFF"/>
+<text x="434" y="134.5" font-size="13" text-anchor="middle" fill="#393939">substituted</text>
+<text x="434" y="150.5" font-size="13" text-anchor="middle" fill="#393939">at execution</text>
+<path d="M372 214L208 214Q200 214 200 206L200 101" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<rect x="227.11" y="205.5" width="125.78" height="17" fill="#FFFFFF"/>
+<text x="290" y="218.5" font-size="13" text-anchor="middle" fill="#393939">variable names only</text>
+</svg>

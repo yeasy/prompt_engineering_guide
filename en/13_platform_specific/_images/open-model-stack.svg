@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The three layers of the open-source model stack and what to check in each</title>
+<desc id="d">The stack has three layers, from top to bottom. The application layer contains your code and tools such as LangChain; set the thinking switch and sampling parameters here according to the model card. The application sends messages through an OpenAI-compatible API to an inference framework such as Ollama, llama.cpp, vLLM, or SGLang, where you check the chat template and context length. The framework applies the chat template and passes text with special tokens to the model weights, such as Qwen, DeepSeek, or gpt-oss. Check the license and GPU memory before you choose them.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="306" fill="#FFFFFF"/>
+<text x="16" y="26" font-size="13" fill="#525252">Stack</text>
+<text x="420" y="26" font-size="13" fill="#525252">What you must check</text>
+<rect x="16" y="40" width="356" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="32" y="65" font-weight="600">Application</text>
+<text x="32" y="85" font-size="13" fill="#393939">Your code, tools such as LangChain</text>
+<path d="M372 69L419 69" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="420" y="49" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="489.0" y="74.0" font-size="13" text-anchor="middle">Thinking switch</text>
+<rect x="566" y="49" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="635.0" y="74.0" font-size="13" text-anchor="middle">Sampling parameters</text>
+<path d="M60 98L60 139" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="74" y="124" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">messages, through an OpenAI-compatible API</text>
+<rect x="16" y="140" width="356" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="32" y="165" font-weight="600">Inference framework</text>
+<text x="32" y="185" font-size="13" fill="#393939">Ollama, llama.cpp, vLLM, SGLang</text>
+<path d="M372 169L419 169" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="420" y="149" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="489.0" y="174.0" font-size="13" text-anchor="middle">Chat template</text>
+<rect x="566" y="149" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="635.0" y="174.0" font-size="13" text-anchor="middle">Context length</text>
+<path d="M60 198L60 239" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="74" y="224" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">templated text with special tokens</text>
+<rect x="16" y="240" width="356" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="32" y="265" font-weight="600">Model weights</text>
+<text x="32" y="285" font-size="13" fill="#393939">Qwen, DeepSeek, gpt-oss, and others</text>
+<path d="M372 269L419 269" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="420" y="249" width="138" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="489.0" y="274.0" font-size="13" text-anchor="middle">License terms</text>
+<rect x="566" y="249" width="138" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="635.0" y="274.0" font-size="13" text-anchor="middle">GPU memory</text>
+</svg>

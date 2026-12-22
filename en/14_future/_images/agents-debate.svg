@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Conversational collaboration: two agents discuss and a judge decides</title>
+<desc id="d">The topic goes to both agent A, which argues for, and agent B, which argues against. They discuss it for a limited number of rounds. The arguments go to the judge agent, which relies on external evidence such as test results and quoted sources and gives the final conclusion.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="226" fill="#FFFFFF"/>
+<rect x="12" y="86" width="100" height="46" rx="23.0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="62.0" y="114.0" text-anchor="middle">Topic</text>
+<rect x="608" y="86" width="100" height="46" rx="23.0" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="105.0" text-anchor="middle">Final</text>
+<text x="658.0" y="123.0" text-anchor="middle">conclusion</text>
+<rect x="172" y="20" width="160" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="252.0" y="42.5" font-weight="600" text-anchor="middle">Agent A (for)</text>
+<text x="252.0" y="61.5" font-size="12.5" text-anchor="middle">Writes or proposes</text>
+<rect x="172" y="144" width="160" height="54" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="252.0" y="166.5" font-weight="600" text-anchor="middle">Agent B (against)</text>
+<text x="252.0" y="185.5" font-size="12.5" text-anchor="middle">Reviews or challenges</text>
+<path d="M112 101L134 101Q142 101 142 93L142 55Q142 47 150 47L171 47" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M112 117L134 117Q142 117 142 125L142 163Q142 171 150 171L171 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M252 76L252 142" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#b)"/>
+<text x="262" y="113" font-size="12" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">limited rounds</text>
+<rect x="428" y="81" width="144" height="56" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="500.0" y="104.5" font-weight="600" text-anchor="middle">Judge agent</text>
+<text x="500.0" y="123.5" font-size="12.5" text-anchor="middle">Draws the conclusion</text>
+<path d="M572 109L607 109" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M332 47L452 47Q460 47 460 55L460 80" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="396" y="40" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">arguments</text>
+<path d="M332 171L452 171Q460 171 460 163L460 138" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="396" y="164" font-size="12" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">arguments</text>
+<rect x="484" y="164" width="160" height="50" rx="6" fill="#F7F8FA" stroke="#A8A8A8" stroke-width="1"/>
+<text x="564.0" y="184.5" font-weight="600" text-anchor="middle">External evidence</text>
+<text x="564.0" y="203.5" font-size="12.5" text-anchor="middle">Tests, quoted sources</text>
+<path d="M540 164L540 138" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+</svg>

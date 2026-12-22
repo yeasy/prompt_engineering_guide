@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">开源模型的三层技术栈与各层需要核对的设置</title>
+<desc id="d">从上到下分为三层。应用层包括业务代码以及 LangChain 等工具，需要按模型卡设置思考开关和采样参数。应用通过 OpenAI 兼容接口把消息发给推理框架，如 Ollama、llama.cpp、vLLM 和 SGLang，需要核对聊天模板和上下文长度。推理框架套用聊天模板，把带特殊 Token 的文本交给模型权重，如 Qwen、DeepSeek 和 gpt-oss，选用前要确认许可和显存。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="306" fill="#FFFFFF"/>
+<text x="16" y="26" font-size="13" fill="#525252">技术栈</text>
+<text x="420" y="26" font-size="13" fill="#525252">需要自己核对</text>
+<rect x="16" y="40" width="356" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="32" y="65" font-weight="600">应用</text>
+<text x="32" y="85" font-size="13" fill="#393939">业务代码、LangChain 等工具</text>
+<path d="M372 69L419 69" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="420" y="49" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="489.0" y="74.0" font-size="13" text-anchor="middle">思考开关</text>
+<rect x="566" y="49" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="635.0" y="74.0" font-size="13" text-anchor="middle">采样参数</text>
+<path d="M60 98L60 139" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="74" y="124" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">消息，经 OpenAI 兼容接口</text>
+<rect x="16" y="140" width="356" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="32" y="165" font-weight="600">推理框架</text>
+<text x="32" y="185" font-size="13" fill="#393939">Ollama、llama.cpp、vLLM、SGLang</text>
+<path d="M372 169L419 169" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="420" y="149" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="489.0" y="174.0" font-size="13" text-anchor="middle">聊天模板</text>
+<rect x="566" y="149" width="138" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="635.0" y="174.0" font-size="13" text-anchor="middle">上下文长度</text>
+<path d="M60 198L60 239" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="74" y="224" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">套用模板后的文本，含特殊 Token</text>
+<rect x="16" y="240" width="356" height="58" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="32" y="265" font-weight="600">模型权重</text>
+<text x="32" y="285" font-size="13" fill="#393939">Qwen、DeepSeek、gpt-oss 等</text>
+<path d="M372 269L419 269" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="420" y="249" width="138" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="489.0" y="274.0" font-size="13" text-anchor="middle">许可条款</text>
+<rect x="566" y="249" width="138" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="635.0" y="274.0" font-size="13" text-anchor="middle">显存能否容纳</text>
+</svg>

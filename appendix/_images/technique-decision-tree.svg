@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 626" width="720" height="626" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">提示词技术决策树</title>
+<desc id="d">先写出任务和验收标准，再依次走四步。第一步检查资料和操作：缺少资料用 RAG，要执行操作用工具调用，都不需要则直接进入下一步。第二步确定输出格式：输出由程序解析时用结构化输出，否则在提示词中写明结构和长度。第三步测试：达标则完成，定期复测；未达标则进入第四步。第四步判断主要错误类型，每次只增加一项技术：格式或判断标准用少样本，推理用思维链或推理模型，遗漏要求用提示词链，时对时错用自洽性或验证链，事实错误则回到第一步检查资料。增加技术后回到第三步复测。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F62FE"/></marker></defs>
+<rect width="720" height="626" fill="#FFFFFF"/>
+<rect x="163" y="10" width="190" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="258" y="33" text-anchor="middle">写出任务和验收标准</text>
+<rect x="34" y="68" width="676" height="130" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="34" y="228" width="676" height="88" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="34" y="346" width="676" height="74" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="34" y="458" width="676" height="158" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="50" y="129" font-weight="600">第一步</text>
+<text x="50" y="149" font-size="13" fill="#525252">资料和操作</text>
+<text x="50" y="268" font-weight="600">第二步</text>
+<text x="50" y="288" font-size="13" fill="#525252">输出格式</text>
+<text x="50" y="370" font-weight="600">第三步</text>
+<text x="50" y="390" font-size="13" fill="#525252">测试零样本</text>
+<text x="50" y="407" font-size="13" fill="#525252">提示词</text>
+<path d="M258 46L258 69" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M258 198L258 227" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M258 316L258 345" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M258 420L258 457" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M179.111 104H336.889L353 133L336.889 162H179.111L163 133Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="258" y="128.5" text-anchor="middle">缺少资料，</text>
+<text x="258" y="147.5" text-anchor="middle">或要执行操作？</text>
+<path d="M176.889 247H339.111L353 272L339.111 297H176.889L163 272Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="258" y="277" text-anchor="middle">输出由程序解析？</text>
+<path d="M175.778 360H340.222L353 383L340.222 406H175.778L163 383Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="258" y="388" text-anchor="middle">测试达标？</text>
+<rect x="490" y="80" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="590" y="100" text-anchor="middle">RAG</text>
+<path d="M353 133L360 133Q367 133 367 125L367 103Q367 95 375 95L489 95" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="396.5" y="86.5" width="60" height="17" fill="#F7F8FA"/>
+<text x="426.5" y="99.5" font-size="13" text-anchor="middle" fill="#393939">缺少资料</text>
+<rect x="490" y="118" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="590" y="138" text-anchor="middle">工具调用</text>
+<path d="M353 133L489 133" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="390" y="124.5" width="73" height="17" fill="#F7F8FA"/>
+<text x="426.5" y="137.5" font-size="13" text-anchor="middle" fill="#393939">要执行操作</text>
+<rect x="490" y="156" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="590" y="176" text-anchor="middle">直接进入第二步</text>
+<path d="M353 133L360 133Q367 133 367 141L367 163Q367 171 375 171L489 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="396.5" y="162.5" width="60" height="17" fill="#F7F8FA"/>
+<text x="426.5" y="175.5" font-size="13" text-anchor="middle" fill="#393939">都不需要</text>
+<rect x="490" y="238" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="590" y="258" text-anchor="middle">结构化输出</text>
+<path d="M353 272L360 272Q367 272 367 264L367 261Q367 253 375 253L489 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="416" y="244.5" width="21" height="17" fill="#F7F8FA"/>
+<text x="426.5" y="257.5" font-size="13" text-anchor="middle" fill="#393939">是</text>
+<rect x="490" y="276" width="200" height="30" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="590" y="296" text-anchor="middle">写明结构和长度</text>
+<path d="M353 272L360 272Q367 272 367 280L367 283Q367 291 375 291L489 291" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="416" y="282.5" width="21" height="17" fill="#F7F8FA"/>
+<text x="426.5" y="295.5" font-size="13" text-anchor="middle" fill="#393939">否</text>
+<rect x="490" y="365" width="200" height="36" rx="18" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="590" y="388" text-anchor="middle">完成，定期复测</text>
+<path d="M353 383L489 383" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="416" y="374.5" width="21" height="17" fill="#F7F8FA"/>
+<text x="426.5" y="387.5" font-size="13" text-anchor="middle" fill="#393939">是</text>
+<rect x="261.5" y="430.5" width="21" height="17" fill="#FFFFFF"/>
+<text x="272" y="443.5" font-size="13" text-anchor="middle" fill="#393939">否</text>
+<text x="50" y="484" font-weight="600">第四步</text>
+<text x="106" y="484" font-size="13" fill="#525252">判断主要的错误类型，每次只增加一项技术</text>
+<text x="111" y="521" font-size="13" text-anchor="middle">格式或判断标准</text>
+<path d="M111 528L111 551" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="50" y="552" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="111" y="581" text-anchor="middle">少样本</text>
+<text x="241.5" y="521" font-size="13" text-anchor="middle">推理</text>
+<path d="M241.5 528L241.5 551" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="180.5" y="552" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="241.5" y="572" text-anchor="middle">思维链</text>
+<text x="241.5" y="590" text-anchor="middle">或推理模型</text>
+<text x="372" y="521" font-size="13" text-anchor="middle">遗漏要求</text>
+<path d="M372 528L372 551" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="311" y="552" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="372" y="581" text-anchor="middle">提示词链</text>
+<text x="502.5" y="521" font-size="13" text-anchor="middle">时对时错</text>
+<path d="M502.5 528L502.5 551" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="441.5" y="552" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="502.5" y="572" text-anchor="middle">自洽性</text>
+<text x="502.5" y="590" text-anchor="middle">或验证链</text>
+<text x="633" y="521" font-size="13" text-anchor="middle">事实错误</text>
+<path d="M633 528L633 551" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="572" y="552" width="122" height="48" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="633" y="572" text-anchor="middle">回到第一步</text>
+<text x="633" y="590" text-anchor="middle">检查资料</text>
+<path d="M34 537L22 537Q14 537 14 529L14 391Q14 383 22 383L33 383" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="1" y="430.5" width="32" height="17" fill="#FFFFFF"/>
+<text x="17" y="443.5" font-size="12" text-anchor="middle" fill="#393939">复测</text>
+</svg>
