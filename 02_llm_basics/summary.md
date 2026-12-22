@@ -1,101 +1,36 @@
 ## 本章小结
 
-本章介绍了大语言模型的基础知识，它们是理解和实践提示词工程的前提。要点如下。
+**模型根据上下文逐个生成 Token，输入的内容、所选的型号、参数和上下文长度都会影响结果；这些选择都要用自己的样本检验。**
 
-### 关键概念
-
-- **语言建模**：模型通过预测“下一个 Token”来学习语言规律
-- **Token**：模型处理文本的基本单位，影响成本计算和长度限制
-- **Transformer**：现代大语言模型的核心架构，通过注意力机制处理语言
-- **上下文窗口**：模型单次推理能处理的最大 Token 数量
-
-### 核心要点
-
-1. **模型工作原理**
-   - 大语言模型本质是复杂的“下一词预测器”
-   - Transformer 的注意力机制使模型能理解长距离依赖
-   - 预训练获得通用能力，微调实现指令遵循
-   - 涌现能力使大模型具备小模型不具备的高级功能
-
-2. **主流模型特点**
-
-   | 模型系列 | 核心优势 | 提示词特点 |
-   |----------|----------|------------|
-   | OpenAI GPT | 生态完善，推理能力强 | 系统提示词、函数调用 |
-   | Claude | 安全性高，长上下文 | XML 标签、预填充 |
-   | Gemini | 原生多模态，超长上下文 | 多模态混合提示 |
-   | Llama | 开源可控，社区活跃 | 特定模板格式 |
-
-3. **模型参数作用**
-   - **Temperature**：调整概率分布的形状（0 = 贪婪解码；<1 锐化；=1 为模型原始分布；>1 摊平分布）
-   - **Top-p**：核采样，限制采样范围
-   - **Max Tokens**：限制输出长度
-   - **惩罚参数**：控制重复程度
-
-4. **上下文窗口管理**
-   - 信息位置影响关注度（开头和结尾更重要）
-   - 长上下文面临“迷失在中间”问题
-   - 需要有效的历史管理和压缩策略
-   - Token 预算规划是提示词设计的重要环节
-
-### 与提示词工程的关联
-
-模型原理与提示词设计的对应关系如下：
-
-| 模型原理 | 设计启示 |
-|----------|----------|
-| 条件概率分布 | 提示词是调控输出分布的条件 |
-| 模式匹配 | 用提示词激活相关知识 |
-| Token 机制 | 表达简洁 |
-| 注意力分布 | 合理安排信息的位置 |
-| 采样参数 | 按任务选择参数 |
-| 上下文限制 | 有效组织信息 |
-
-### 实践建议
-
-1. **了解所用模型**：熟悉目标模型的特性、长处和限制
-2. **参数先固定后调优**：从推荐参数开始，基于效果逐步调整
-3. **Token 意识**：在设计提示词时考虑 Token 成本
-4. **结构化长内容**：使用清晰的格式组织复杂信息
-5. **测试多模型**：重要应用在多个模型上验证效果
+- **工作原理（2.1）**：模型续写的是概率高的文本，不会自行核实事实，所以要给足资料，并写明信息缺失时怎么办。
+- **主流模型（2.2）**：先定合格标准，再用同一组样本比较型号、推理强度和成本，并准备备用型号。
+- **参数与输出控制（2.3）**：采样参数只影响变化的多少，许多推理模型已不支持；输出上限要为推理留出余量，程序要检查是否截断。
+- **上下文窗口（2.4）**：能放下不等于能用好，长资料放在问题之前，只保留所需内容，并按实际长度测试。
 
 ### 延伸阅读
 
 #### 2.1 原理与架构
 
-- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) - Transformer 架构的原始论文
-- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) - Transformer 可视化详解
-- [What Is ChatGPT Doing… and Why Does It Work?](https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/) - Stephen Wolfram 的深入解析
-- [Emergent Abilities of Large Language Models](https://arxiv.org/abs/2206.07682) - 涌现能力研究论文
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762)：Transformer 的原始论文
+- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)：用图解说明 Transformer
+- [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)：InstructGPT 论文
+- [Emergent Abilities of Large Language Models](https://arxiv.org/abs/2206.07682) 与 [Are Emergent Abilities of Large Language Models a Mirage?](https://arxiv.org/abs/2304.15004)：对涌现能力的两种看法
 
 #### 2.2 主流模型
 
-- [OpenAI Models](https://developers.openai.com/api/docs/models) - OpenAI 模型官方文档
-- [Anthropic Claude Models](https://platform.claude.com/docs/en/models/overview) - Claude 模型官方文档
-- [Google Gemini Models](https://ai.google.dev/gemini-api/docs/models) - Gemini 模型官方文档
-- [Meta Llama](https://developer.meta.com/ai/docs/overview/) - Llama 开源模型官网
-- [Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard) - 开源模型排行榜
+- [OpenAI](https://developers.openai.com/api/docs/models)、[Claude](https://platform.claude.com/docs/en/models/overview)、[Gemini](https://aistudio.google.com/docs/models)、[Meta](https://dev.meta.ai/docs/models)：各家官方模型目录
 
 #### 2.3 参数与控制
 
-- [OpenAI API Reference](https://platform.openai.com/docs/api-reference/chat/create) - OpenAI 参数完整说明
-- [Anthropic API Reference](https://platform.claude.com/docs/en/api/messages) - Claude 参数完整说明
-- [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751) - 温度、top-p 等采样策略的经典分析论文
+- [OpenAI Chat Completions API 参考](https://developers.openai.com/api/reference/resources/chat)、[Claude Messages API 参考](https://platform.claude.com/docs/en/api/messages)：参数的取值范围和适用条件
+- [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751)：提出核采样的论文
 
 #### 2.4 上下文窗口
 
-- [Lost in the Middle](https://arxiv.org/abs/2307.03172) - 长上下文中位置效应的研究论文
-- [Leave No Context Behind](https://arxiv.org/abs/2404.07143) - Google 提出的 Infini-attention 无限上下文技术论文
-- [Anthropic Context Windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) - Claude 上下文窗口最佳实践
-
-### 下一章预告
-
-[第三章](../03_prompt_structure/README.md)将进入提示词设计的实践环节，详细介绍提示词的基本结构，包括核心组成要素、指令设计原则、上下文提供策略和输出格式定义，帮助读者掌握构建有效提示词的基本技能。
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172)：信息位置对长上下文任务的影响
+- [Context Rot](https://www.trychroma.com/research/context-rot)：输入长度对 18 个模型的影响
+- [Claude 上下文窗口文档](https://platform.claude.com/docs/en/build-with-claude/context-windows)：窗口的计算方式和超限处理
 
 ---
 
 [下一章：提示词的基本结构 →](../03_prompt_structure/README.md)
-
----
-
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/prompt_engineering_guide/issues) 或 [PR](https://github.com/yeasy/prompt_engineering_guide/pulls)。

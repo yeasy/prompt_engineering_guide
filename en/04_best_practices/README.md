@@ -1,27 +1,14 @@
 # Chapter 4: Prompt Design Best Practices
 
-This chapter covers five aspects of prompt design. It examines how to write precise instructions, organize information, assign roles, test and revise prompts, and define system-level behavior. The examples draw on provider guidance, published research, and practical experience.
+A role can change the tone of an answer without making it more accurate. Delimiters reduce misreading but don't stop malicious instructions. A prompt that works on one model may fail on another. Advice from provider guides and research papers holds only under certain conditions, so it should not be adopted wholesale.
 
-These patterns can save time and help avoid common errors. Adapt them to the task and test them with the model in use.
+This chapter explains how to write clear prompts and how to organize long prompts and system prompts. For each technique, it says what the technique does and where it stops working. Testing makes the final decision: prepare cases, run them several times, and compare versions.
 
----
+## Chapter Map
 
-## Chapter Objectives
-
-- Understand the chapter's core concepts and when to apply them.
-- Learn reusable prompt and workflow patterns.
-- Apply these methods to your own tasks.
-
-## Prerequisites
-
-- Read the previous chapter or equivalent introductory material.
-- For code examples, you should have a basic understanding of programming and API calls.
-
-## Chapter Contents
-
-- [4.1 Clarity and Specificity](4.1_clarity_specificity.md)
-- [4.2 Delimiters and Structured Prompts](4.2_delimiters.md)
-- [4.3 Assigning Roles and Personas](4.3_role_setting.md)
-- [4.4 Iterative Refinement and Testing Methods](4.4_iteration.md)
-- [4.5 System Prompt Design](4.5_system_prompt_design.md)
+- [4.1 Clarity and Specificity](4.1_clarity_specificity.md): Removing ambiguity and turning requirements into conditions you can check.
+- [4.2 Delimiters and Structured Prompts](4.2_delimiters.md): Separating parts with tags and headings, and why delimiters are not a security boundary.
+- [4.3 Assigning Roles and Personas](4.3_role_setting.md): What a role can and cannot change, and how to write a useful one.
+- [4.4 Iterative Refinement and Testing Methods](4.4_iteration.md): Building a test set, running it repeatedly, diagnosing problems, and catching regressions.
+- [4.5 System Prompt Design](4.5_system_prompt_design.md): What belongs in a system prompt, how to order it, and how to manage project instructions in files.
 - [Chapter Summary](summary.md)
