@@ -34,14 +34,11 @@ A prompt combines instructions, context, and examples to guide a model toward a 
 
 ### Core Skills Map
 
-```text
-Prompt Engineer Skills Map
-├── Communication: Express intent clearly, precisely, and in a structured way
-├── Model knowledge: Understand the characteristics and limitations of different models
-├── Systems thinking: Design complex workflows with multiple steps and modules
-├── Iterative improvement: Refine prompts continuously through testing and feedback
-└── Domain expertise: Apply prompt engineering in depth within a specific field
-```
+- Communication: Express intent clearly, precisely, and in a structured way.
+- Model knowledge: Understand the characteristics and limitations of different models.
+- Systems thinking: Design complex workflows with multiple steps and modules.
+- Iterative improvement: Refine prompts continuously through testing and feedback.
+- Domain expertise: Apply prompt engineering in depth within a specific field.
 
 ### Further Reading
 

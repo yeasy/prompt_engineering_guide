@@ -48,16 +48,14 @@ Chain-of-thought prompting and its variants can improve performance on complex t
 
 ### Choosing a Reasoning Strategy
 
-```text
-Task characteristic                 Recommended strategy
-─────────────────────────────────────────────────────────
-Standard reasoning task             Zero-shot CoT
-Specific format requirements        Few-shot CoT
-High accuracy requirements          Self-consistency
-Exploratory problem                 Tree of Thoughts
-Can be refined iteratively          Recursive self-improvement
-Large problem that can be divided   Decomposition and composition
-```
+| Task characteristic | Recommended strategy |
+|----------|----------|
+| Standard reasoning task | Zero-shot CoT |
+| Specific format requirements | Few-shot CoT |
+| High accuracy requirements | Self-consistency |
+| Exploratory problem | Tree of Thoughts |
+| Can be refined iteratively | Recursive self-improvement |
+| Large problem that can be divided | Decomposition and composition |
 
 ### Practical Tips
 

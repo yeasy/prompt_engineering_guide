@@ -42,16 +42,14 @@ Prompt design depends on how the model predicts tokens, the capabilities of the 
 
 The following table connects model behavior to prompt design.
 
-```text
-Model Principle          → Implication for Prompt Design
-─────────────────────
-Conditional probability  → The prompt conditions the output distribution.
-Pattern matching         → Write prompts that activate relevant knowledge.
-Tokenization             → Use concise, efficient wording.
-Attention distribution   → Place information strategically.
-Sampling parameters      → Choose settings that suit the task.
-Context limits           → Organize information efficiently.
-```
+| Model principle | Implication for prompt design |
+|----------|----------|
+| Conditional probability | The prompt conditions the output distribution |
+| Pattern matching | Write prompts that activate relevant knowledge |
+| Tokenization | Use concise wording |
+| Attention distribution | Place information strategically |
+| Sampling parameters | Choose settings that suit the task |
+| Context limits | Organize information efficiently |
 
 ### Practical Recommendations
 

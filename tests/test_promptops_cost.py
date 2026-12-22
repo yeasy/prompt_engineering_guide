@@ -28,3 +28,52 @@ class PromptOpsCostTests(unittest.TestCase):
                 self.assertEqual(costs[2:], [new_input, output])
                 self.assertIn(f"${total:.2f}", block)
                 self.assertIn(f"{1 - total / 378:.0%}", block)
+
+
+class RiskCaseCostTests(unittest.TestCase):
+    """The risk-assessment case must price the before and after states identically."""
+
+    LINE = re.compile(
+        r"([\d,]+) × \((\d+)×\$([\d.]+) \+ (\d+)×\$([\d.]+)\) / 1000 = \$([\d,.]+)"
+    )
+
+    @staticmethod
+    def _number(text):
+        return Decimal(text.replace(",", ""))
+
+    def test_same_rates_before_and_after(self):
+        for root in (ROOT, ROOT / "en"):
+            with self.subTest(edition=root.name):
+                chapter = (root / CHAPTER).read_text(encoding="utf-8")
+                sections = [s for s in chapter.split("\n#### ") if "3800" in s]
+                self.assertEqual(len(sections), 1)
+                text = sections[0]
+                rows = self.LINE.findall(text)
+                # Baseline, then the three optimized tiers.
+                self.assertEqual(len(rows), 4, rows)
+                for requests, in_tokens, in_rate, out_tokens, out_rate, total in rows:
+                    computed = (
+                        self._number(requests)
+                        * (
+                            self._number(in_tokens) * Decimal(in_rate)
+                            + self._number(out_tokens) * Decimal(out_rate)
+                        )
+                        / 1000
+                    )
+                    self.assertEqual(computed, self._number(total))
+
+                baseline, sonnet_tier = rows[0], rows[1]
+                self.assertEqual((baseline[2], baseline[4]), (sonnet_tier[2], sonnet_tier[4]))
+
+                daily_before = self._number(baseline[5])
+                daily_after = sum(self._number(r[5]) for r in rows[1:]) + Decimal("76.5") + Decimal("135")
+                saving = (daily_before - daily_after) * 365
+                self.assertIn(f"${daily_before:,.0f}", text)
+                self.assertIn(f"${daily_after}", text)
+                self.assertIn(f"${daily_before * 365:,.0f}", text)
+                self.assertIn(f"${daily_after * 365:,.1f}", text)
+                self.assertIn(f"${saving:,.1f}", text)
+                self.assertIn(f"{saving / (daily_before * 365):.0%}", text)
+                self.assertIn(f"{saving / 100_000:.1%}", text)
+                self.assertIn(f"{(saving - 100_000) / 100_000:.1%}", text)
+                self.assertIn(f"{Decimal(100_000) / (saving / 365):.0f}", text)

@@ -50,15 +50,13 @@ The five practices in this chapter draw on official guidance from major AI provi
 
 ### Best Practices Quick Reference
 
-```text
-✓ Lead with the task: State the task directly in the first sentence.
-✓ Quantify requirements: Specify quantities, lengths, and ranges.
-✓ Use positive phrasing: Tell the model what to do rather than what to avoid.
-✓ Use delimiters: Clearly distinguish the parts of the prompt.
-✓ Provide examples: The most effective way to eliminate ambiguity.
-✓ Define a role: Focus the model on a professional perspective and style.
-✓ Test iteratively: Keep refining the prompt until the results are satisfactory.
-```
+- Lead with the task: State the task directly in the first sentence.
+- Quantify requirements: Specify quantities, lengths, and ranges.
+- Use positive phrasing: Tell the model what to do, not only what to avoid.
+- Use delimiters: Clearly distinguish the parts of the prompt.
+- Provide examples: Use them to eliminate ambiguity.
+- Define a role: Establish a professional perspective and style.
+- Test iteratively: Keep refining the prompt until the results are satisfactory.
 
 ### Common Problems and Solutions
 

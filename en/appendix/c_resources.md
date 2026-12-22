@@ -17,8 +17,8 @@ OpenAI’s official open-source repository of code examples.
 
 ### C.1.2 Anthropic
 
-**[Claude Prompt Engineering Interactive Tutorial](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)**
-A detailed tutorial covering basic through advanced techniques, with particular attention to using XML tags to specify constraints.
+**[Anthropic's Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)**
+Anthropic’s official interactive tutorial, with 9 chapters and exercises that progress from basic prompt structure to complex prompts. It was written for Claude 3-era models and is no longer maintained. Where it differs from the best practices below, follow the latter.
 
 **[Claude Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**
 Anthropic’s official collection of prompting best practices and examples. The former standalone Prompt Library page is now part of this page.

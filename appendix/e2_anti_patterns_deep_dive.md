@@ -10,49 +10,15 @@
 
 **原因 1：对模型能力的误解**
 
-```text
-反模式：假设模型能够"自己理解"复杂意图
-症状："给我写个游戏"→ 模型返回的不是用户期望的游戏
+开发者容易以为模型能领会没有写出来的意图。例如只写一句“给我写个游戏”，开发者觉得“游戏”已经说得很清楚，模型却不知道要 2D 还是 3D、什么风格，只能猜一种常见情况，结果与预期不符。模型只能依据收到的信息作答，关键条件必须写出来。
 
-为什么发生：
-- 开发者认为"游戏"是明确的概念
-- 但模型不知道用户想要 2D 还是 3D、什么游戏风格等
-- 模型会猜测最常见的情况（比如文本冒险游戏）
+**原因 2：指令过多**
 
-正确认识：
-模型不能读心。它只能根据给定的信息生成概率最高的文本。
-```
-
-**原因 2：认知负荷过重**
-
-```text
-反模式：在一个提示词中堆砌 10+ 条指令
-症状：模型遗漏了某些指令，或输出混乱
-
-为什么发生：
-- 提示词设计者在急于完成任务
-- 没有时间逐步测试和优化
-- 试图用一个"万能"提示词解决所有问题
-
-认知科学的启示：
-人类短期记忆容量约 7±2 个元素。模型也有类似的限制。
-超过这个限制，后续信息会被忽视或优先级降低。
-```
+为了赶进度，设计者常把十几条要求塞进一个“万能”提示词，结果模型漏掉其中几条，或者输出混乱。[IFScale 基准测试](https://arxiv.org/abs/2507.11538) 用一项报告写作任务考察了 20 个模型：指令越多，遵循率越低，而且模型偏向执行靠前的指令；同时给出 500 条指令时，表现最好的模型也只满足了 68%。应删去可有可无的要求，把其余的按重要性排列，或拆成几步完成。
 
 **原因 3：缺乏迭代测试**
 
-```text
-反模式：一次性设计提示词，无测试就投入生产
-症状：上线后才发现有大量失败案例
-
-为什么发生：
-- 时间压力
-- 对测试的重要性认识不足
-- 没有建立标准的评估流程
-
-教训：
-提示词就像代码，需要测试。仅有好的意图是不够的。
-```
+提示词写完不测试就上线，失败案例要到用户使用时才暴露。常见原因是时间紧、低估了测试的作用，或者没有固定的评估流程。提示词和代码一样，每次修改后都要用同一组用例验证。
 
 ---
 
@@ -62,97 +28,54 @@
 
 #### 原理分析
 
-```text
-问题症状：
-❌ "尊敬的 AI 助手，我诚心诚意地请求你...请你务必..."
+典型写法是“尊敬的 AI 助手，我诚心诚意地请求你……请你务必……”。客套话和反复强调不增加任何信息，却占用 Token，还会把真正的任务推到后面。强调过多，模型也难以分辨哪些要求更重要。此外，模型往往会模仿提示词的文风，啰嗦的提示词容易换来啰嗦的回答。
 
-后果：
-1. Token 浪费：礼貌词汇占用 20-30% 的上下文
-2. 注意力分散：模型的"注意力"被肤浅的措辞削弱
-3. 样式学习错误：模型会学习输出冗长的回复
-```
-
-#### 原理
-
-在 Transformer 模型中，每个词都会获得一定的“注意力权重”（attention weight）。
-
-```text
-示例：
-"请你一定要，务必，千万不要忘记，必须写出..."
-
-权重分配：
-- "请" → 低权重（表客气）
-- "你" → 中等权重（代词）
-- "一定要/务必/千万" → 中等但重复，浪费！
-- "写出" → 关键动词，但权重被前面的修饰词稀释
-
-如果简化为：
-"请写出..."
-
-权重分配：
-- "请" → 低权重
-- "写出" → 高权重（关键动词立即出现）
-```
+“请你一定要、务必、千万不要忘记写出……”可以直接改为“请写出……”，要求没有减少，任务更清楚。
 
 #### 修复方案
 
-```python
+以下脚本统计强调词、客套话和背景铺垫的数量，用来找出值得精简的提示词：
 
-# 反模式检测脚本
+```python
+EMPHASIS_WORDS = ("务必", "必须", "一定", "千万", "重要")
+POLITE_WORDS = ("尊敬的", "亲爱的", "希望你能", "拜托", "麻烦你", "谢谢")
+BACKSTORY_WORDS = ("我今天", "你知道吗", "对我特别重要")
+
+
+def count_words(prompt: str, words: tuple[str, ...]) -> int:
+    return sum(prompt.count(word) for word in words)
+
 
 def detect_over_prompting(prompt: str) -> dict:
-    """检测过度限定问题"""
-
-    indicators = {
-        "冗余词语重复": 0,
-        "过度礼貌": 0,
-        "不必要的背景故事": 0,
+    """检测冗余与过度限定。强调词允许出现一次，其余每出现一次计 1 分。"""
+    details = {
+        "强调词堆叠": max(0, count_words(prompt, EMPHASIS_WORDS) - 1),
+        "客套话": count_words(prompt, POLITE_WORDS),
+        "背景铺垫": count_words(prompt, BACKSTORY_WORDS),
     }
+    return {"score": sum(details.values()), "details": details}
 
-    # 检测重复的强调词
-    emphasis_words = [
-        "务必", "必须", "一定", "千万", "重要",
-        "请", "拜托", "麻烦", "谢谢"
-    ]
-
-    for word in emphasis_words:
-        count = prompt.count(word)
-        if count > 1:
-            indicators["冗余词语重复"] += count - 1
-
-    # 检测长度和复杂性
-    sentences = prompt.split("。")
-    if len(sentences) > 3 and "但" not in prompt:
-        indicators["不必要的背景故事"] += len(sentences) - 3
-
-    # 检查是否过度礼貌
-    if prompt.count("请") > 2 or prompt.count("谢谢") > 0:
-        indicators["过度礼貌"] += 1
-
-    return {
-        "score": sum(indicators.values()),
-        "details": indicators,
-        "suggestion": "建议精简冗余词汇，直接陈述核心需求"
-    }
-
-
-# 使用示例
 
 bad_prompt = """尊敬的 AI 助手，我今天遇到了一个问题，
 希望你能帮我。请务必、一定、千万记住...写一个 Python 函数..."""
 
 result = detect_over_prompting(bad_prompt)
 print(f"冗余度计数: {result['score']}")
-print(f"建议: {result['suggestion']}")
+print(result["details"])
 ```
+
+运行结果如下：
+
+```text
+冗余度计数: 5
+{'强调词堆叠': 2, '客套话': 2, '背景铺垫': 1}
+```
+
+三个强调词各出现一次，合在一起仍然是堆叠，因此应统计总数，不能只看单个词是否重复。词表无法覆盖所有说法，分数只用来提醒人工复查。
 
 #### 正确做法
 
-```text
-✓ "写一个 Python 函数，功能是..."
-✓ "按照以下要求完成任务：..."
-✓ 用短句、直接动词、清晰结构
-```
+用直接的动词开头，写短句，按结构列出要求，例如“写一个 Python 函数，功能是……”或“按照以下要求完成任务：……”。
 
 ---
 
@@ -160,132 +83,44 @@ print(f"建议: {result['suggestion']}")
 
 #### 原理分析
 
-```text
-问题症状：
-❌ "不要用第一人称，不要用长句子，不要..."
+“不要用第一人称，不要用长句子，不要……”只排除了几种写法，没有说明应该怎么写，模型仍要自己猜测。禁止的内容也会随指令进入上下文，要求“不要输出 Markdown”时，提示词本身就写满了 Markdown 术语和符号。[Anthropic 的提示词指南](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#control-the-format-of-responses) 建议告诉模型该做什么：把“不要在回答中使用 Markdown”改为“用流畅连贯的段落作答”。
 
-为什么失败：
-研究显示，模型在看到单词"不要"后，
-会激活这个单词相关的概念，导致模型实际上倾向于做这些事。
-
-这叫"文字激活效应"（Priming Effect）
-```
-
-#### 心理学解释
-
-```text
-当我们说"不要想象一只蓝色的大象"时，
-人们脑海中第一反应是什么？
-→ 大象！（越不让想，越会想）
-
-LLM 有类似的倾向：
-- "不要输出 Markdown" → 模型被激活"Markdown"这个概念
-- 模型开始生成 Markdown 的概率反而上升
-```
+负向指令并非不能使用。安全边界、禁用词等要求本来就是否定的，直接写明更清楚，但应与正面要求配合。
 
 #### 实验验证
 
+不同模型遵循负向指令的程度不同，应当实测。以下函数多次运行同一提示词，统计输出中出现 Markdown 的比例，`generate` 是应用自己的模型调用函数：
+
 ```python
-import json
+import re
 
-# 实验：对比两种提示词的结果
+MARKDOWN_PATTERN = re.compile(r"^#{1,6} |\*\*|^[-*] |\[[^\]]+\]\([^)]+\)", re.MULTILINE)
 
-prompts = {
-    "negative_instruction": """
-    不要使用 markdown 格式，不要使用 # 标题，
-    不要使用 ** 加粗，不要使用列表。
-    请写一个关于 Python 的简介。
-    """,
-
-    "positive_instruction": """
-    用纯文本格式写一个关于 Python 的简介。
-    使用段落，用行号分隔不同的要点。
-    """
+PROMPTS = {
+    "负向": "不要使用 markdown 格式，不要使用标题、加粗和列表。请写一个关于 Python 的简介。",
+    "正向": "用两到三个连贯的自然段写一个关于 Python 的简介，输出纯文本。",
 }
 
-def test_formatting_compliance(prompt, llm):
-    """测试格式遵循率"""
-    response = llm.generate(prompt)
 
-    has_markdown = any([
-        "# " in response,
-        "**" in response,
-        "- " in response.split("\n")[0],
-        "[" in response and "](" in response
-    ])
-
-    return {
-        "prompt_type": prompt,
-        "has_markdown": has_markdown,
-        "response_snippet": response[:100]
-    }
-
-# 结果通常显示：
-
-# negative_instruction: has_markdown = True (40% 概率)
-
-# positive_instruction: has_markdown = True (5% 概率)
-
+def markdown_rate(prompt: str, generate, runs: int = 20) -> float:
+    hits = sum(bool(MARKDOWN_PATTERN.search(generate(prompt))) for _ in range(runs))
+    return hits / runs
 ```
+
+分别计算 `PROMPTS` 中两种写法的比例，保留更稳定的一种。
 
 #### 修复方案
 
-```python
-class InstructionFormatter:
-    """指令格式优化器"""
+把限制改写为可执行的目标。这种改写需要理解原意，难以靠替换词语自动完成：
 
-    @staticmethod
-    def convert_negative_to_positive(instruction: str) -> str:
-        """将负向指令转换为正向指令"""
-
-        conversions = {
-            "不要使用": "使用",
-            "避免": "确保",
-            "不能": "应该",
-            "千万别": "务必",
-            "绝对不要": "必须"
-        }
-
-        result = instruction
-        for negative, positive in conversions.items():
-            if negative in instruction:
-                # 找到负向指令的具体内容
-                result = result.replace(
-                    f"{negative} X",
-                    f"{positive} 不使用 X"
-                )
-
-        return result
-
-    @staticmethod
-    def reframe_restriction(restriction: str) -> str:
-        """重新表述限制条件为正向目标"""
-
-        examples = {
-            "不要太长": "控制在 100 字以内",
-            "不要不清楚": "确保表达清晰",
-            "不要离题": "保持话题相关",
-            "不要重复": "每个点只提一次",
-        }
-
-        for restrict, positive in examples.items():
-            restriction = restriction.replace(restrict, positive)
-
-        return restriction
-
-# 修复前后对比
-
-before = """不要用第一人称，不要用长句子，
-不要带有感情色彩，不要输出任何 markdown"""
-
-formatter = InstructionFormatter()
-after = formatter.convert_negative_to_positive(before)
-
-print("修复前:")
-print(before)
-print("\n修复后:")
-print(after)
-```
+| 负向写法 | 正向写法 |
+|----------|----------|
+| 不要太长 | 控制在 100 字以内 |
+| 不要用第一人称 | 使用第三人称 |
+| 不要用长句子 | 每句不超过 30 字 |
+| 不要带有感情色彩 | 只陈述事实，语气平实 |
+| 不要离题 | 只回答与订单有关的问题 |
+| 不要重复 | 每个要点只写一次 |
 
 ---
 
@@ -293,110 +128,42 @@ print(after)
 
 #### 问题分析
 
-```text
-症状：用一个提示词完成 10+ 个任务
-❌ "请阅读这 10 份财报、翻译成中文、写摘要、评分、制作 HTML..."
-
-为什么失败：
-1. Token 限制：指令堆积，留给输出的空间减少
-2. 优先级混乱：模型不知道哪个任务最重要
-3. 格式冲突：多个不同格式要求可能相互干扰
-4. 错误级联：第一步错误会影响后续步骤
-```
+典型写法是“请阅读这 10 份财报、翻译成中文、写摘要、评分、制作 HTML……”。任务堆在一起会带来四个问题：输入和指令占用上下文，留给输出的空间变少；模型难以判断哪项任务更重要；几种格式要求互相干扰；前一步出错，后面的结果也跟着出错，而且难以定位。
 
 #### 任务复杂度分析
 
+以下脚本按句子识别任务类型，并根据任务数量给出建议：
+
 ```python
-class TaskComplexityAnalyzer:
-    """任务复杂度分析器"""
+import re
 
-    def analyze_prompt(self, prompt: str) -> dict:
-        """分析提示词的任务复杂度"""
-
-        # 统计任务数量
-        task_indicators = [
-            "请",
-            "然后",
-            "接着",
-            "随后",
-            "最后",
-            "同时",
-            "并且"
-        ]
-
-        task_count = sum(1 for indicator in task_indicators
-                        if indicator in prompt)
-
-        # 统计格式要求数量
-        format_keywords = [
-            "json",
-            "csv",
-            "表格",
-            "列表",
-            "段落",
-            "要点",
-            "代码"
-        ]
-
-        format_count = sum(1 for keyword in format_keywords
-                          if keyword in prompt)
-
-        # 计算复杂度分数
-        complexity_score = task_count + format_count * 1.5
-
-        recommendation = self._get_recommendation(complexity_score)
-
-        return {
-            "task_count": task_count,
-            "format_requirements": format_count,
-            "complexity_score": complexity_score,
-            "recommendation": recommendation
-        }
-
-    def _get_recommendation(self, score: float) -> str:
-        if score <= 2:
-            return "✓ 可以单次处理"
-        elif score <= 5:
-            return "⚠️ 可能需要分解"
-        else:
-            return "❌ 强烈建议使用提示词链"
-
-    def suggest_decomposition(self, prompt: str) -> list:
-        """建议如何分解任务"""
-
-        # 识别任务边界
-        tasks = []
-
-        task_keywords = ["请", "然后", "接着", "最后"]
-        parts = prompt.split("。")
-
-        for i, part in enumerate(parts):
-            for keyword in task_keywords:
-                if keyword in part:
-                    tasks.append({
-                        "step": i + 1,
-                        "content": part.strip(),
-                        "type": self._classify_task(part)
-                    })
-                    break
-
-        return tasks
-
-    def _classify_task(self, task_text: str) -> str:
-        """分类任务类型"""
-        if any(w in task_text for w in ["翻译", "转换", "改写"]):
-            return "转换"
-        elif any(w in task_text for w in ["摘要", "总结", "概括"]):
-            return "摘要"
-        elif any(w in task_text for w in ["分析", "评价", "评分"]):
-            return "分析"
-        else:
-            return "其他"
+TASK_WORDS = {
+    "转换": ("翻译", "转换", "改写"),
+    "摘要": ("摘要", "总结", "概括"),
+    "分析": ("分析", "评估", "评价", "打分"),
+    "生成": ("网页", "图表", "报告"),
+}
 
 
-# 使用示例
+def split_tasks(prompt: str) -> list[tuple[str, str]]:
+    """逐句识别任务，返回（类型，原句）。"""
+    tasks = []
+    for sentence in re.split(r"[。；\n]+", prompt):
+        for kind, words in TASK_WORDS.items():
+            if any(word in sentence for word in words):
+                tasks.append((kind, sentence.strip()))
+                break
+    return tasks
 
-analyzer = TaskComplexityAnalyzer()
+
+def recommend(prompt: str) -> str:
+    count = len(split_tasks(prompt))
+    if count <= 1:
+        return "可以单次处理"
+    if count <= 3:
+        return "考虑分解"
+    return "建议使用提示词链"
+
 
 god_prompt = """请阅读这 10 份财报。
 然后将它们翻译成中文。
@@ -404,93 +171,54 @@ god_prompt = """请阅读这 10 份财报。
 同时评估其情感倾向并打分。
 最后将这些汇总成一个带柱状图的 HTML 网页。"""
 
-analysis = analyzer.analyze_prompt(god_prompt)
-print(f"复杂度: {analysis['complexity_score']}")
-print(f"建议: {analysis['recommendation']}")
+print(recommend(god_prompt))
+for step, (kind, sentence) in enumerate(split_tasks(god_prompt), 1):
+    print(f"步骤 {step}（{kind}）：{sentence}")
+```
 
-decomposition = analyzer.suggest_decomposition(god_prompt)
-print("\n建议的分解步骤:")
-for task in decomposition:
-    print(f"步骤 {task['step']} ({task['type']}): {task['content'][:50]}...")
+运行结果如下：
+
+```text
+建议使用提示词链
+步骤 1（转换）：然后将它们翻译成中文
+步骤 2（摘要）：接着对每一份写个 200 字摘要
+步骤 3（分析）：同时评估其情感倾向并打分
+步骤 4（生成）：最后将这些汇总成一个带柱状图的 HTML 网页
 ```
 
 #### 修复方案：提示词链
 
+把每项任务交给单独的提示词，前一步的输出作为后一步的输入：
+
 ```python
+import json
 
-# 修复：使用提示词链
 
-class FinancialReportProcessor:
-    """财务报告处理器（使用链式处理）"""
-
-    def __init__(self, llm_client):
-        self.llm = llm_client
-        self.results = {}
-
-    def process_report(self, report_text: str) -> dict:
-        """处理单个报告"""
-
-        # 步骤 1: 翻译
-        translation = self._translate(report_text)
-        self.results["translation"] = translation
-
-        # 步骤 2: 摘要
-        summary = self._summarize(translation)
-        self.results["summary"] = summary
-
-        # 步骤 3: 分析情感和评分
-        analysis = self._analyze(summary)
-        self.results["analysis"] = analysis
-
-        return self.results
-
-    def _translate(self, text: str) -> str:
-        """单独的翻译步骤"""
-        prompt = f"""请将以下财务报告翻译成中文。
-保持专业术语和格式。
-
-原文：
-{text}"""
-
-        return self.llm.generate(prompt)
-
-    def _summarize(self, text: str) -> str:
-        """单独的摘要步骤"""
-        prompt = f"""请用 200 字总结以下财务报告的关键要点：
-
-{text}"""
-
-        return self.llm.generate(prompt)
-
-    def _analyze(self, text: str) -> dict:
-        """单独的分析步骤"""
-        prompt = f"""分析以下财务报告摘要：
+def process_report(report_text: str, generate) -> dict:
+    """依次翻译、摘要和分析一份财报。"""
+    translation = generate(
+        f"请将以下财务报告翻译成中文。\n保持专业术语和格式。\n\n原文：\n{report_text}"
+    )
+    summary = generate(
+        f"请用 200 字总结以下财务报告的关键要点：\n\n{translation}"
+    )
+    analysis = generate(f"""分析以下财务报告摘要：
 1. 情感倾向（正面/中立/负面）
 2. 风险评级（1-5 分，5 分风险最高）
 
 摘要：
-{text}
+{summary}
 
-请返回 JSON 格式：
-{{"sentiment": "...", "risk_score": ...}}"""
-
-        response = self.llm.generate(prompt)
-        return json.loads(response)
-
-    def batch_process(self, reports: list) -> dict:
-        """批量处理多个报告"""
-        results = {}
-        for i, report in enumerate(reports):
-            results[f"report_{i+1}"] = self.process_report(report)
-
-        return results
-
-
-# 使用
-
-processor = FinancialReportProcessor(llm_client)
-all_results = processor.batch_process(reports)
+只返回 JSON：
+{{"sentiment": "...", "risk_score": ...}}""")
+    return {
+        "translation": translation,
+        "summary": summary,
+        "analysis": json.loads(analysis),
+    }
 ```
+
+对 10 份财报分别调用这个函数，再用普通代码把结果填入 HTML 模板。每一步的输出都可以单独检查，出错时只需重做这一步。
 
 ---
 
@@ -501,21 +229,19 @@ all_results = processor.batch_process(reports)
 **自查清单**：
 - [ ] 是否要求模型生成基于空格对齐的 ASCII 艺术？
 - [ ] 是否强制要求特定的缩进或特殊字符模式？
-- [ ] 替代方案：使用 JSON、YAML、Markdown 等标准格式
+- [ ] 能否改用 JSON、YAML、Markdown 等标准格式？
 
-**诊断代码**：
+以下函数查找对缩进和对齐的硬性要求：
+
 ```python
+import re
+
+RIGID_PATTERNS = (r"缩进.*个空格", r"空格.*对齐", r"固定.*格式")
+
+
 def check_rigid_formatting(prompt: str) -> bool:
-    """检测是否有过于严格的格式要求"""
-
-    rigid_patterns = [
-        r"缩进.*个空格",
-        r"must.*align",
-        r"空格.*对齐",
-        r"固定.*格式",
-    ]
-
-    return any(re.search(p, prompt) for p in rigid_patterns)
+    """检测是否有过于严格的格式要求。"""
+    return any(re.search(pattern, prompt) for pattern in RIGID_PATTERNS)
 ```
 
 #### 反模式 5：缺乏退路
@@ -525,83 +251,46 @@ def check_rigid_formatting(prompt: str) -> bool:
 - [ ] 是否明确告诉模型什么时候可以说“我不知道”？
 - [ ] 是否设置了错误情况下的降级方案？
 
-**诊断代码**：
+以下函数检查提示词是否写明了无法作答时怎么办：
+
 ```python
+ESCAPE_WORDS = ("找不到", "未找到", "不知道", "不确定", "不清楚", "无法", "资料不足", "null")
+
+
 def check_escape_hatch(prompt: str) -> bool:
-    """检查是否提供了逃生通路"""
-
-    escape_keywords = [
-        "如果找不到",
-        "如果不知道",
-        "如果无法",
-        "返回 null",
-        "return None",
-        "not found",
-        "unclear"
-    ]
-
-    has_escape = any(kw in prompt for kw in escape_keywords)
-    return has_escape
+    """检查是否提供了退路。"""
+    return any(word in prompt for word in ESCAPE_WORDS)
 ```
 
-#### 反模式 6-8 的通用诊断框架
+#### 反模式 6-8 的自查清单
+
+这三种反模式无法只凭提示词的字面判断，需要结合请求结构和数据来源检查：
+
+- [ ] 系统提示词中是否混入了本次请求的临时任务或数据？（反模式 6）
+- [ ] 少样本示例是否正确、一致，并且覆盖了不同情况？（反模式 7）
+- [ ] 检索结果是否经过筛选，每一段都与问题有关？（反模式 8）
+
+#### 汇总诊断
+
+把前面的检查合在一起，就能对提示词做一次快速筛查：
 
 ```python
-class AntiPatternDiagnostics:
-    """反模式诊断工具"""
+import re
 
-    def diagnose_all(self, prompt: str) -> dict:
-        """全面诊断提示词中的反模式"""
 
-        results = {
-            "over_prompting": self._check_over_prompting(prompt),
-            "negative_first": self._check_negative_first(prompt),
-            "god_prompt": self._check_god_prompt(prompt),
-            "rigid_formatting": self._check_rigid_formatting(prompt),
-            "no_escape": self._check_no_escape(prompt),
-            "context_pollution": self._check_context_pollution(prompt),
-        }
-
-        # 计算总体健康分数
-        results["health_score"] = self._calculate_health_score(results)
-        results["recommendations"] = self._generate_recommendations(results)
-
-        return results
-
-    def _calculate_health_score(self, results: dict) -> float:
-        """计算提示词的健康分数（0-100）"""
-        issues = sum(1 for k, v in results.items()
-                    if k != "health_score" and v.get("severity", 0) > 0)
-        return max(0, 100 - issues * 10)
-
-    def _generate_recommendations(self, results: dict) -> list:
-        """基于诊断结果生成改进建议"""
-        recommendations = []
-
-        for issue_type, issue_data in results.items():
-            if issue_type == "health_score":  # 已在上一行写入，是 float 而非诊断字典
-                continue
-            if issue_data.get("severity", 0) > 0:
-                recommendations.append({
-                    "issue": issue_type,
-                    "severity": issue_data["severity"],
-                    "suggestion": issue_data.get("suggestion", "")
-                })
-
-        return sorted(recommendations, key=lambda x: x["severity"], reverse=True)
-
-    def _check_over_prompting(self, prompt: str) -> dict:
-        # 实现检测逻辑；返回值必须含 severity（0 表示未命中）与 suggestion，
-        # 否则 _calculate_health_score / _generate_recommendations 会在 None 上取值
-        return {"severity": 0, "suggestion": ""}
-
-    def _check_negative_first(self, prompt: str) -> dict:
-        # 实现检测逻辑
-        return {"severity": 0, "suggestion": ""}
-
-    # ... 其他检测方法（_check_god_prompt、_check_rigid_formatting、
-    # _check_no_escape、_check_context_pollution，返回结构同上）
+def diagnose(prompt: str) -> list[str]:
+    """返回命中的反模式。沿用前文定义的各检查函数。"""
+    checks = {
+        "冗余与过度限定": detect_over_prompting(prompt)["score"] >= 2,
+        "负向指令优先": len(re.findall(r"不要|不能|禁止", prompt)) >= 3,
+        "单次调用的超载": len(split_tasks(prompt)) > 3,
+        "格式要求过死": check_rigid_formatting(prompt),
+        "缺乏退路": not check_escape_hatch(prompt),
+    }
+    return [name for name, hit in checks.items() if hit]
 ```
+
+命中说明值得复查，不代表提示词一定有问题；没有命中，也不能代替用真实用例测试。
 
 ---
 
@@ -609,36 +298,37 @@ class AntiPatternDiagnostics:
 
 ### 快速检查表
 
-```text
-【设计阶段】
-□ 是否清晰定义了任务？
-□ 是否有具体的成功标准？
-□ 是否考虑了边界情况？
+**设计阶段**
 
-【指令阶段】
-□ 是否避免了冗余措辞？
-□ 是否用正向而非负向指令？
-□ 是否字数控制在合理范围（通常 < 500 字）？
-□ 是否将复杂任务分解为步骤？
-□ 是否明确了输出格式？
+- [ ] 是否清晰定义了任务？
+- [ ] 是否有具体的成功标准？
+- [ ] 是否考虑了边界情况？
 
-【上下文阶段】
-□ 是否只包含了相关信息？
-□ 是否标记了外部数据的边界？
-□ 是否移除了冗余的背景故事？
-□ 是否提供了足够的示例？
+**指令阶段**
 
-【安全性阶段】
-□ 是否有明确的权限限制？
-□ 是否有错误处理的逃生通路？
-□ 是否防护了提示词注入风险？
+- [ ] 是否避免了冗余措辞？
+- [ ] 是否写明了应该怎么做，而不只是禁止什么？
+- [ ] 是否删去了不影响结果的内容？
+- [ ] 是否将复杂任务分解为步骤？
+- [ ] 是否明确了输出格式？
 
-【测试阶段】
-□ 是否在 5+ 个测试用例上运行？
-□ 是否测试了边界情况？
-□ 是否检查了格式一致性？
-□ 是否评估了成功率？
-```
+**上下文阶段**
+
+- [ ] 是否只包含了相关信息？
+- [ ] 是否标记了外部数据的边界？
+- [ ] 需要示例时，示例是否足够且有代表性？
+
+**安全性阶段**
+
+- [ ] 是否由程序而不只是提示词限制权限？
+- [ ] 是否说明了无法完成任务时怎么办？
+- [ ] 是否防护了提示词注入风险？
+
+**测试阶段**
+
+- [ ] 是否在至少 5 个测试用例上运行，并覆盖边界情况？
+- [ ] 是否检查了格式一致性？
+- [ ] 是否统计了成功率？
 
 ### 健康度评分表
 
@@ -647,8 +337,7 @@ class AntiPatternDiagnostics:
 | 简洁度 | 无冗余 | 最少冗余 | 有明显冗余 | 严重冗余 |
 | 指令清晰度 | 一句话清楚 | 需读 2 遍 | 需读多遍 | 无法理解 |
 | 格式合理性 | 使用标准格式 | 格式明确 | 格式模糊 | 无格式 |
-| 容错能力 | 有 3+ 个逃口 | 有 1-2 个 | 几乎没有 | 完全没有 |
-| 整体评分 | 85+ | 70-84 | 50-69 | <50 |
+| 容错能力 | 主要异常都有处理办法 | 处理了部分异常 | 只有笼统说明 | 完全没有 |
 
 ---
 
@@ -676,18 +365,17 @@ class AntiPatternDiagnostics:
 
 #### 问题诊断
 
-```text
-检测到的反模式：
-✗ 过度措辞（"亲爱的"、"务必"、"千万"）
-✗ 负向指令优先（"不要问太多问题"）
-✗ 指令堆积（一个提示词承载多个角色）
-✗ 冗余强调（"专业的、礼貌的、简洁的、准确的"重复）
-✗ 过多背景信息（100 行数据库）
+用 E.10 的 `diagnose` 检查，这段提示词命中三项：
 
-诊断得分: 50/100（6 项检测命中 5 项，按 100 - 命中数 × 10 计算）
-```
+- **冗余与过度限定**：“亲爱的”“希望你能帮我”以及四处“务必、一定、千万”都不影响任务。
+- **负向指令优先**：连用三个“不要”，却没有说明回答应写多长、包含什么。
+- **缺乏退路**：没有说明查不到答案或问题含糊时怎么办。
+
+还有两处需要人工判断。100 行产品数据没有经过筛选，属于上下文污染；用户输入直接写在系统规则中间，数据与指令没有分开。
 
 #### 修复版本
+
+修复后的系统提示词如下，用户问题改由 `user` 消息传入：
 
 ```xml
 <system>
@@ -724,11 +412,13 @@ class AntiPatternDiagnostics:
 
 | 指标 | 原始版 | 修复版 |
 |------|--------|--------|
-| 字数 | 350 | 180 |
-| 冗余度 | 高 | 低 |
-| 清晰度 | 中 | 高 |
-| 一致性 | 低 | 高 |
-| 诊断分数 | 50 | 100 |
+| `diagnose` 命中项 | 3 | 0 |
+| 回答长度 | 未规定 | 100 字以内 |
+| 操作范围 | 未规定 | 列明可行与不可行的操作 |
+| 无法回答时 | 未规定 | 追问或转交专家 |
+| 用户输入 | 混在系统规则中 | 由 `user` 消息传入 |
+
+修复是否有效，仍要用同一组客服问题比较两个版本的回答。
 
 ---
 
@@ -736,32 +426,19 @@ class AntiPatternDiagnostics:
 
 ### 历史视角
 
-```text
-2022年：
-"最佳实践" - 使用详细的少样本示例
-原因：模型较弱，需要更多引导
+以少样本为例。早期模型理解指令的能力较弱，常要靠大量详细的示例引导。后来的模型往往只看指令就能完成同样的任务，过多的示例反而占用上下文，还可能使输出过度模仿示例。
 
-2024年：
-"反模式" - 过多示例会减弱模型能力
-原因：现在的模型足够强，过度示例反而混淆
-
-启示：
-随着模型的进化，我们的策略也需要进化。
-不要固守"我以前的最佳实践"，而要不断测试和适应。
-```
+思维链也是如此。普通模型可能需要“请逐步思考”的提示，推理模型会自行展开推理，再写这类指令往往多余。因此，不能把过去有效的写法当成固定规则，更换模型后要重新测试。
 
 ### 适应新模型的检查表
 
-```text
-当升级到新模型时：
+升级到新模型时，按以下顺序检查：
 
-□ 重新测试所有现有提示词
-□ 尝试减少示例数量（新模型可能需要更少）
-□ 尝试简化指令（新模型可能能理解更复杂的意图）
-□ 评估性能是否有改进
-□ 更新评估标准
-□ 文档化新的最佳实践
-```
+1. 用现有提示词和测试集跑一遍，记录基线结果。
+2. 逐项减少示例、简化指令，每次只改一处，观察质量是否下降。
+3. 对照新模型的官方提示词指南，移除已经失效或不再需要的写法。
+4. 比较质量、费用和延迟，决定是否切换。
+5. 更新评估标准，并记录改动及原因。
 
 ---
 

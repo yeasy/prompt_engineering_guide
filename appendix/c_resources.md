@@ -17,8 +17,8 @@ GPT 系列模型的提示词使用最佳实践。
 
 ### C.1.2 Anthropic
 
-**[Claude Prompt Engineering Interactive Tutorial](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)**
-提供从基础到高级（尤其是 XML 标签约束）的详尽教程。
+**[Anthropic's Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)**
+官方互动教程，共 9 章并附练习，从提示词的基本结构讲到复杂提示词。教程按 Claude 3 时代的模型编写，已停止维护；与下面的最佳实践不一致时，以后者为准。
 
 **[Claude Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)**
 官方的提示词最佳实践与示例合集；原先独立的 Prompt Library 页面已并入此页。
