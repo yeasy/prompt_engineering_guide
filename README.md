@@ -10,11 +10,11 @@
 
 ## 关于本书
 
-大语言模型（Large Language Models, LLMs）已成为推动各行业变革的核心力量。无论是 [OpenAI 的 GPT 系列](https://chatgpt.com/)、[Anthropic 的 Claude](https://anthropic.com/claude)、[Google 的 Gemini](https://gemini.google.com/)，还是众多开源模型，这些 AI 系统正在改变人们的工作方式、创作流程和解决问题的思路。
+[OpenAI 的 GPT 系列](https://chatgpt.com/)、[Anthropic 的 Claude](https://claude.com/product/overview)、[Google 的 Gemini](https://gemini.google.com/) 以及众多开放权重模型，正在改变人们工作、创作和解决问题的方式。
 
-然而，仅有访问权限并不足以发挥这些模型的全部潜力。**提示词工程**是一门新兴学科，它连接人类意图与 AI 能力。一个精心设计的提示词可以将模糊的想法转化为精确的输出，将复杂的任务分解为可执行的步骤，将潜在的错误降到最低。
+同一个模型，任务写得是否清楚，结果可能相差很大。**提示词工程**研究怎样把笼统的想法写成明确的指令：说明期望的结果，把复杂任务分成几步，并减少出错的可能。
 
-本书系统介绍提示词工程的核心概念、技术原理、实用技巧和高级策略，内容从基础的提示词结构设计，到高级的思维链推理、多模态提示、智能体（Agent）系统构建，再到企业级的提示词运维最佳实践，引导读者逐步掌握这门技能。
+本书介绍提示词为什么有效、怎样设计，从提示词的基本结构讲起，再到思维链推理、多模态输入和智能体（Agent）设计，最后讨论企业如何在生产环境中管理提示词。
 
 ## 从哪里开始
 
@@ -27,9 +27,9 @@
 <summary>按方向选读</summary>
 
 - **AI 初学者** · 读第 1–5 章，练习提示词结构、指令设计和少样本示例。
-- **开发与数据实践** · 读第 1–3 章和第 6–10 章，学习推理策略、任务分解、工具调用、检索增强和多模态提示。需要测试和评估时可查阅[第 12 章](https://yeasy.gitbook.io/prompt_engineering_guide/di-si-bu-fen-jin-jie-yu-zhan-wang/12_automated_pe)。
-- **内容创作与知识工作** · 先读第 1–3 章，再读[第十章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/10_multimodal)的多模态提示和[第 14 章](https://yeasy.gitbook.io/prompt_engineering_guide/di-si-bu-fen-jin-jie-yu-zhan-wang/14_future)的行业案例。
-- **产品与企业应用** · 先读第 1–3 章，再从[第十一章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/11_safety_reliability)读到第 13 章，了解安全治理、提示词运维和跨平台适配。
+- **开发与数据实践** · 读第 1–3 章和第 6–10 章，学习推理策略、任务分解、工具调用、检索增强和多模态提示。需要测试和评估时可查阅[第十二章](https://yeasy.gitbook.io/prompt_engineering_guide/di-si-bu-fen-jin-jie-yu-zhan-wang/12_automated_pe)。
+- **内容创作与知识工作** · 先读第 1–3 章，再读[第十章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/10_multimodal)的多模态提示和[第十四章](https://yeasy.gitbook.io/prompt_engineering_guide/di-si-bu-fen-jin-jie-yu-zhan-wang/14_future)的行业案例。
+- **产品与企业应用** · 先读第 1–3 章，再从[第十一章](https://yeasy.gitbook.io/prompt_engineering_guide/di-san-bu-fen-gao-ji-ying-yong-pian/11_safety_reliability)读到第十三章，了解安全治理、提示词运维和跨平台适配。
 
 </details>
 
