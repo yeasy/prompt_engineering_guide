@@ -104,6 +104,19 @@ class ExamplePackageTests(unittest.TestCase):
                     self.assertTrue(case["input"])
                     assert_value_matches_schema(self, case["expected"], schema)
 
+    def test_grounded_qa_requires_json_booleans(self):
+        package = PACKAGES_ROOT / "grounded_qa"
+        grade = load_grader(package / "grader.py").grade
+        for case in load_cases(package / "cases.jsonl"):
+            expected = case["expected"]
+            self.assertTrue(grade(expected, expected)["pass"])
+            for change in ({"abstained": int(expected["abstained"])}, {"answer": None},
+                           {"citations": [True]}, {"extra": "value"}):
+                with self.subTest(case=case["id"], change=change):
+                    result = grade({**expected, **change}, expected)
+                    self.assertFalse(result["pass"])
+                    self.assertEqual(result["score"], 0.0)
+
     def test_graders_are_offline_deterministic_and_reject_negative_predictions(self):
         forbidden_imports = {"openai", "anthropic", "google", "requests", "httpx", "socket", "subprocess"}
         for name in PACKAGE_NAMES:

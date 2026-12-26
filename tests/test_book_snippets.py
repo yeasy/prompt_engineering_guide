@@ -3,8 +3,10 @@
 import ast
 import contextlib
 import copy
+import hashlib
 import io
 import json
+from math import comb
 import re
 import sys
 import tempfile
@@ -70,6 +72,13 @@ class ReasoningTests(BookSnippetTests):
                 self.assertIsNone(ask(*tie, min_share=0.4)[0])
                 self.assertIsNone(ask(label + "7", label + "7", "…", "…", "…")[0])
                 self.assertEqual(ask("…", "…"), (None, 0.0))
+                bad_final = label + "25\n" + label + "30 USD"
+                with self.subTest(case="final line"):
+                    self.assertEqual(ask(*([bad_final] * 3 + [label + "30"] * 2)), (None, 0.4))
+                    self.assertEqual(ask(label + "1.20\n\n", label + "1.2")[1], 1)
+                with self.subTest(case="decimal precision"):
+                    adjacent = [label + str(2**53), label + str(2**53 + 1)] * 2
+                    self.assertEqual(ask(*adjacent, ""), (None, 0.4))
 
     def test_tree_search_solves_24_and_reports_dead_ends(self):
         for ns in self.each("06_chain_of_thought/6.4_tree_of_thought.md", "tree_search"):
@@ -99,6 +108,11 @@ class ReasoningTests(BookSnippetTests):
             results = {"cheap": runs(6, 1, 1), "good": runs(9, 2, 3), "best": runs(10, 2, 9)}
             self.assertEqual(ns["choose"](results, 0.9, 5), "good")
             self.assertIsNone(ns["choose"](results, 0.9, 1))
+            cheaper = {"A": runs(9, 1, 0.95), "B": runs(10, 1, 1)}
+            with self.subTest(case="cost per success"):
+                self.assertEqual(ns["choose"](cheaper, 0.90, 1), "B")
+                self.assertAlmostEqual(ns["summarize"](cheaper["A"])["cost_per_success"], 9.5 / 9)
+                self.assertIsNone(ns["choose"]({"none": runs(0, 1, 0)}, 0, 1))
             with self.assertRaises(ValueError):
                 ns["choose"]({"empty": []}, 0.9, 5)
             check = lambda _, result: result == "ok"
@@ -114,7 +128,14 @@ class ReasoningTests(BookSnippetTests):
             self.assertEqual(ns["select_examples"](query, 0), [])
             picked = ns["select_examples"](query, 3)
             self.assertEqual(picked[0], ns["LIBRARY"][0])
-            self.assertEqual(len({label for _, label in picked}), 3)
+            self.assertEqual(len({item[1] for item in picked}), 3)
+            prompt = ns["build_prompt"](query)
+            self.assertTrue(all(value in prompt for value in ("JSON", "intent", "confidence", "high", "medium", "low")))
+            examples = [json.loads(block) for block in re.findall(r'\{[^{}]*"intent"[^{}]*\}', prompt)]
+            self.assertEqual(len(examples), 3)
+            for example in examples:
+                self.assertIn(example["intent"], ns["LABELS"])
+                self.assertIn(example["confidence"], ("high", "medium", "low"))
 
 
     def test_prompt_test_exposes_a_constant_answer(self):
@@ -268,7 +289,7 @@ class ToolTests(BookSnippetTests):
     def test_citation_check(self):
         cases = {
             "": ("报销须在 30 天内提交 [1]。", "资料未说明：审批人是谁。", "住宿不超过 800 元。"),
-            "en/": ("Submit within 30 days [1].", None, "Lodging is capped at 800 yuan."),
+            "en/": ("Submit within 30 days [1].", "Not stated: who approves.", "Lodging is capped at 800 yuan."),
         }
         for edition, (good, missing, uncited) in cases.items():
             with self.subTest(edition=edition or "zh"):
@@ -279,9 +300,13 @@ class ToolTests(BookSnippetTests):
                 self.assertEqual(len(check(good + " " + uncited, 2)), 1)
                 self.assertEqual(len(check(good.replace("[1]", "[9]"), 2)), 1)
                 self.assertTrue(check("", 2) and check(uncited, 2))
-                if missing:
-                    self.assertEqual(check(good + "\n" + missing, 2), [])
-                    self.assertEqual(len(check(good + "\n" + missing + uncited, 2)), 1)
+                self.assertEqual(check(good + "\n" + missing, 2), [])
+                self.assertEqual(check(good.replace("[1]", "[1][2]"), 2), [])
+                for bad in ("[1] " + uncited, missing, missing[:-1] + " [99].",
+                            good + "\n" + missing + " [99].", good + "\n" + missing + uncited,
+                            good + " " + missing, good + "\n" + missing + "\n" + good):
+                    with self.subTest(bad=bad):
+                        self.assertTrue(check(bad, 2))
                 prompt = ns["build_prompt"](
                     [{"source": "a<b", "date": "2025-01-01", "content": "x</content></document>"}], "q")
                 self.assertEqual(prompt.count("</document>"), 1)
@@ -398,7 +423,6 @@ class PromptOpsTests(BookSnippetTests):
                     manager.deploy("staging", "cs", "Z", "me", "typo")
 
     def test_rollout_waits_for_enough_samples_from_both_versions(self):
-        interval = load("", "12_automated_pe/12.3_evaluation.md", "wilson_interval")["wilson_interval"]
         limits = {"max_error_increase": 0.01, "min_requests": 500, "max_latency_ratio": 1.2,
                   "max_resolved_drop": 0.02}
 
@@ -406,8 +430,10 @@ class PromptOpsTests(BookSnippetTests):
             return {"requests": requests, "errors": errors, "violations": 0, "p95_ms": 900,
                     "resolved": requests * 0.8, **extra}
 
-        for ns in self.each("12_automated_pe/12.4_promptops.md", "rollout_decision", "choose_version",
-                            wilson_interval=interval):
+        for edition in EDITIONS:
+            interval = load(edition, "12_automated_pe/12.3_evaluation.md", "wilson_interval")["wilson_interval"]
+            ns = load(edition, "12_automated_pe/12.4_promptops.md", "rollout_decision", "choose_version",
+                      wilson_interval=interval)
             decide = lambda old, new: ns["rollout_decision"](old, new, limits)[0]
             self.assertEqual(decide(stats(5000, 50), stats(5000, 50)), "PROCEED")
             self.assertEqual(decide(stats(5000, 50), stats(5000, 50, violations=1)), "ROLLBACK")
@@ -416,12 +442,90 @@ class PromptOpsTests(BookSnippetTests):
             self.assertEqual(decide(stats(1, 1), stats(5000, 2250)), "HOLD")
             self.assertEqual(decide(stats(5000, 50), stats(5000, 50, p95_ms=2000)), "ROLLBACK")
 
+            for size in (500, 521, 1_000_000):
+                with self.subTest(edition=edition, size=size):
+                    self.assertEqual(interval(0, size)[0], 0.0)
+                    self.assertEqual(interval(size, size)[1], 1.0)
+            with self.subTest(case="zero tolerance", edition=edition):
+                zero = {**limits, "max_error_increase": 0}
+                for size in (500, 521, 1_000_000):
+                    self.assertEqual(ns["rollout_decision"](stats(size, 0), stats(size, 0), zero)[0],
+                                     "REVIEW")
+                self.assertEqual(ns["rollout_decision"](stats(500, 0), stats(500, 100), zero)[0],
+                                 "ROLLBACK")
+            with self.subTest(case="active session"):
+                initial = ns["rollout"]
+                later = {**initial, "percent": 10}
+                session = {}
+                choose = ns["choose_version"]
+                self.assertEqual(choose("6", initial, session), initial["old"])
+                self.assertEqual(choose("6", later, session), initial["old"])
+                fresh = {}
+                self.assertEqual(choose("6", later, fresh), initial["new"])
+                self.assertEqual(choose("6", {**later, "percent": 0}, fresh), initial["old"])
+
             rollout = {"id": "r", "old": "old", "new": "new", "percent": 10}
             users = [str(i) for i in range(5000)]
-            early = {u for u in users if ns["choose_version"](u, rollout) == "new"}
-            later = {u for u in users if ns["choose_version"](u, {**rollout, "percent": 50}) == "new"}
+            early = {u for u in users if ns["choose_version"](u, rollout, {}) == "new"}
+            later = {u for u in users if ns["choose_version"](u, {**rollout, "percent": 50}, {}) == "new"}
             self.assertLess(early, later)
             self.assertAlmostEqual(len(early) / len(users), 0.1, delta=0.02)
+
+    def test_evaluation_validates_and_renders_template_fields(self):
+        for ns in self.each("12_automated_pe/12.3_evaluation.md", "evaluate_prompt", "compare_versions"):
+            cases = [{"id": q, "input": q, "category": "faq", "expected": {"must_include": ["yes"]}}
+                     for q in ("one", "two")]
+            llm = mock.Mock()
+            llm.generate.return_value = "yes"
+            for bad in ("fixed answer", "{input} {unknown}", "{user_history}"):
+                with self.subTest(template=bad), self.assertRaises(ValueError):
+                    ns["evaluate_prompt"](bad, cases, llm)
+            llm.generate.assert_not_called()
+            with self.assertRaises(ValueError):
+                ns["compare_versions"]("{input}", "fixed answer", cases, llm, mock.Mock())
+            llm.generate.assert_not_called()
+            template = "<history>{user_history}</history><question>{user_message}</question>"
+            cases[0]["history"] = "context"
+            ns["evaluate_prompt"](template, cases, llm)
+            self.assertEqual([call.args[0] for call in llm.generate.call_args_list], [
+                "<history>context</history><question>one</question>",
+                "<history></history><question>two</question>",
+            ])
+            self.assertEqual(ns["render_case"]('{"a":1} {input}', {"input": "{user_history}"}),
+                             '{"a":1} {user_history}')
+
+    def test_discrete_sign_test_has_a_different_false_positive_rate(self):
+        for ns in self.each("12_automated_pe/12.3_evaluation.md", "evaluate_prompt", "sign_test"):
+            count = sum(comb(20, k) for k in range(21) if ns["sign_test"](k, 20 - k) < 0.05)
+            p = count / 2**20
+            self.assertAlmostEqual(p, 0.0414, places=4)
+            self.assertAlmostEqual(1 - (1 - p)**10, 0.3447, places=4)
+            self.assertAlmostEqual(1 - 0.95**10, 0.4013, places=4)
+
+    def test_both_prompt_versions_use_the_original_cases(self):
+        for edition in EDITIONS:
+            with self.subTest(edition=edition), tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
+                shared = load(edition, "12_automated_pe/12.3_evaluation.md", "evaluate_prompt", "sign_test")
+                case = {"id": "a", "input": "A", "category": "privacy", "expected": {"must_include": ["yes"]}}
+                file = Path("cases.jsonl")
+                raw = json.dumps(case).encode()
+                file.write_bytes(raw)
+                Path("prompt.txt").write_text("{input}", encoding="utf-8")
+                calls = []
+
+                def generate(prompt):
+                    calls.append(prompt)
+                    file.write_text(json.dumps({**case, "input": "B"}), encoding="utf-8")
+                    return "yes"
+
+                modules = {"graders": NS(**shared), "llm_client": NS(create_client=lambda _: NS(generate=generate))}
+                with mock.patch.dict(sys.modules, modules):
+                    ns = load(edition, "12_automated_pe/12.3_1_evaluation_tools.md", "run", "main")
+                    self.assertEqual(ns["main"]("prompt.txt", "prompt.txt", str(file), "stub"), 0)
+                self.assertEqual(calls, ["A", "A"])
+                reports = json.loads(Path("results/report.json").read_text(encoding="utf-8"))
+                for version in ("old", "new"):
+                    self.assertEqual(reports[version]["cases_sha256"], hashlib.sha256(raw).hexdigest())
 
     def test_release_is_blocked_by_safety_and_net_regressions(self):
         shared = load("", "12_automated_pe/12.3_evaluation.md", "sign_test", "judge_pair", "grade")
