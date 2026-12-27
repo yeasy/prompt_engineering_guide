@@ -422,13 +422,44 @@ class PromptOpsTests(BookSnippetTests):
                 with self.assertRaises(FileNotFoundError):
                     manager.deploy("staging", "cs", "Z", "me", "typo")
 
+    def test_rollout_requires_healthy_versions_and_valid_measurements(self):
+        limits = {"max_error_rate": 0.05, "max_error_increase": 0.01, "min_requests": 500,
+                  "max_latency_ratio": 1.2, "max_resolved_drop": 0.02}
+        ok = {"requests": 5000, "errors": 50, "violations": 0, "p95_ms": 900, "resolved": 4000}
+        outage = {**ok, "errors": 5000, "resolved": 0}
+        for edition in EDITIONS:
+            interval = load(edition, "12_automated_pe/12.3_evaluation.md", "wilson_interval")["wilson_interval"]
+            decide = load(edition, "12_automated_pe/12.4_promptops.md", "rollout_decision",
+                          wilson_interval=interval)["rollout_decision"]
+            with self.subTest(edition=edition, case="outage"):
+                self.assertEqual(decide(outage, outage, limits)[0], "HOLD")
+                self.assertEqual(decide(ok, outage, limits)[0], "ROLLBACK")
+            # A relative margin alone would allow 5.5% when the baseline is 5%.
+            near_limit = {**ok, "requests": 100000, "errors": 5000, "resolved": 80000}
+            with self.subTest(edition=edition, case="absolute cap"):
+                self.assertEqual(decide(near_limit, {**near_limit, "errors": 5500}, limits)[0], "ROLLBACK")
+            for field in ok:
+                bad = {**ok, field: float("nan")}
+                with self.subTest(edition=edition, metric=field):
+                    self.assertEqual(decide(ok, bad, limits)[0], "HOLD")
+                    self.assertEqual(decide(bad, ok, limits)[0], "HOLD")
+            for field in limits:
+                with self.subTest(edition=edition, limit=field):
+                    self.assertEqual(decide(ok, ok, {**limits, field: float("nan")})[0], "HOLD")
+            for bad in ({"max_error_rate": 1}, {"min_requests": 0}, {"max_latency_ratio": float("inf")},
+                        {"max_resolved_drop": -1}, {"max_error_increase": True}):
+                with self.subTest(edition=edition, limits=bad):
+                    self.assertEqual(decide(ok, ok, {**limits, **bad})[0], "HOLD")
+            self.assertEqual(decide(ok, ok, {})[0], "HOLD")
+            self.assertEqual(decide({}, {**ok, "violations": 1}, {})[0], "ROLLBACK")
+
     def test_rollout_waits_for_enough_samples_from_both_versions(self):
-        limits = {"max_error_increase": 0.01, "min_requests": 500, "max_latency_ratio": 1.2,
+        limits = {"max_error_rate": 0.05, "max_error_increase": 0.01, "min_requests": 500, "max_latency_ratio": 1.2,
                   "max_resolved_drop": 0.02}
 
         def stats(requests, errors, **extra):
             return {"requests": requests, "errors": errors, "violations": 0, "p95_ms": 900,
-                    "resolved": requests * 0.8, **extra}
+                    "resolved": min(requests - errors, int(requests * 0.8)), **extra}
 
         for edition in EDITIONS:
             interval = load(edition, "12_automated_pe/12.3_evaluation.md", "wilson_interval")["wilson_interval"]
