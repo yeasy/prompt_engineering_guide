@@ -6,7 +6,7 @@
 
 [全书目录（GitHub）](https://github.com/yeasy/prompt_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/prompt_engineering_guide/releases/latest)
 
-<img src="_images/cover.jpg" width="210" alt="大模型提示词工程指南封面">
+<img src="cover.jpg" width="210" alt="大模型提示词工程指南封面">
 
 ## 关于本书
 
